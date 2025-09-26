@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import InnerLayout from "@/components/InnerLayout";
+import Providers from "@/lib/providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,19 +21,19 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  
 }: Readonly<{
   children: React.ReactNode;
-  
 }>) {
-  
   return (
-    <html lang={"bs"}>
+    <html lang={"rs"}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-full flex-col antialiased`}
       >
         <NextIntlClientProvider>
-          <InnerLayout>{children}</InnerLayout>
+          <Providers>
+            <main>{children}</main>
+            <div id="modal-root"></div>
+          </Providers>
         </NextIntlClientProvider>
       </body>
     </html>
