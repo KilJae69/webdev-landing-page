@@ -3,17 +3,14 @@
 
 @theme {
   /* ───────────  Accent Palette ─────────── */
-  --color-primary-accent: #e26a2c; 
-  --color-primary-accent-dark: #c25928; 
-  --color-primary-accent-light: #f5c6a5; 
+  --light-blue-accent: #9eb8e4;
+  --light-peach-accent:#f4cdbf;
 
-  /* ─────────── Neutral Base Palette ─────────── */
-  --color-primary: #2a2d34; 
-  --color-primary-light: #4b4f5a; 
-  --color-primary-lighter: #8a8e9b; 
+   --space-container-min: 16px;    /* mobile gutter */
+  --space-container-ideal: 4vw;   /* scales with viewport */
+  --space-container-max: 40px;    /* desktop gutter cap */
 
-  --color-secondary-bg: #faf8f2; 
-  --color-paragraph-light: #a0a3ab; 
+
   --text-h1: clamp(2rem, 1.2083rem + 3.9583vw, 4.375rem);
   --text-h2: clamp(1.5rem, 0.7708rem + 2.3958vw, 2.6875rem);
   --text-subtitle: clamp(0.75rem, 0.6667rem + 0.4167vw, 1rem);
@@ -23,6 +20,7 @@
   --animate-marquee: marquee 20s infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
 }
+
 
 
 @utility text-subtitle {
@@ -51,3 +49,37 @@
   @apply bg-gradient-to-tr from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-lighter)] bg-clip-text text-transparent;
 }
 
+
+
+/* Base container: 1600px */
+@utility container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-container-min), var(--space-container-ideal), var(--space-container-max));
+}
+
+/* Wide container: 1920px */
+@utility container-wide {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-container-min), var(--space-container-ideal), var(--space-container-max));
+}
+
+
+
+@utility bg-hero {
+  background:
+    /* blue spot (top-right) */
+    radial-gradient(800px 80% at 600px 10%,
+      oklch(0.82 0.07 254 / 0.84) 0%,
+      oklch(0.82 0.07 254 / 0.58) 35%,
+      transparent 55%
+    ),
+    /* peach base (subtle vertical depth) */
+    linear-gradient(180deg,
+      oklch(0.95 0.07 40) 0%,
+      oklch(0.98 0.03 35) 100%
+    );
+}
