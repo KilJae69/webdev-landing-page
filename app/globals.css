@@ -40,6 +40,16 @@
   --filter-gray-light: brightness(0) invert(99%) sepia(12%) saturate(332%) hue-rotate(229deg) brightness(119%) contrast(89%);
   --filter-error: brightness(0) invert(32%) sepia(86%) saturate(5432%) hue-rotate(337deg) brightness(96%) contrast(103%);
   --filter-dark: brightness(0);
+
+  /* Breakpoints */
+  --breakpoint-xxs: 400px;
+  --breakpoint-xs: 500px;
+  --breakpoint-sm: 650px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-laptop: 1450px;
+  --breakpoint-fullhd: 1921px;
 }
 
 /* OSNOVNI STILOVI */

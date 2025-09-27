@@ -1,44 +1,18 @@
-import Link from "next/link";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
-
-const footerMenuData = [
-  {
-    id: 1,
-    href: "/politika-privatnosti/",
-    label: "Politika privatnosti",
-  },
-  {
-    id: 2,
-    href: "/opsti-uslovi-poslovanja/",
-    label: "Opšti uslovi poslovanja",
-  },
-  {
-    id: 3,
-    href: "/impressum/",
-    label: "Impressum",
-  },
-];
+import SocialRowDesktop from "@/components/layout/components/social-row-desktop";
+import CopyrightRow from "@/components/layout/components/copyright-row";
+import SocialRowMobile from "@/components/layout/components/social-row-mobile";
 
 export default function Footer() {
   return (
-    <footer className="bg-black">
+    <footer className="xs:pt-[25px] bg-black pb-[25px]">
       <div className="container-wide">
         <div className="h-[200px] overflow-hidden">
           <TextHoverEffect text="AVELON" />
         </div>
-
-        <nav className="flex items-center justify-center gap-[20px]">
-          {footerMenuData.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={item.href}
-                className="text-white font-bold pb-[50px] pt-[25px] block"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </nav>
+        <SocialRowDesktop />
+        <CopyrightRow />
+        <SocialRowMobile />
       </div>
     </footer>
   );

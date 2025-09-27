@@ -1,5 +1,8 @@
 {
   "HomePage": {
     "title": "Pozdrav  svite"
+  },
+  "Footer": {
+    "copy": "© Avelon. 2025"
   }
 }
