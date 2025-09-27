@@ -173,6 +173,9 @@
     transition: width 0.3s ease;
 
   }
+  .title-before-white::before {
+    background: white;
+  }
 
   .title-before:hover::before {
     width: 100%;
@@ -183,6 +186,11 @@
       height: 5px;
     }
   }
+  .title-before-left::before {
+    left: 0;
+    transform: translateX(0);
+  }
+
   .section-margin {
     @apply my-[80px] lg:my-[120px]
   }
@@ -257,4 +265,8 @@
   .linear-gradient-dark {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.40) 0%, rgba(0, 0, 0, 0.30) 100%);
   }
+  .linear-gradient-darker {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.70) 100%);
+  }
+
 }
