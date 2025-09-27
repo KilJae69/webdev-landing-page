@@ -175,7 +175,7 @@
   .title-before-white::before {
     background: white;
   }
-  
+
   .title-before:hover::before {
     width: 100%;
   }
@@ -184,6 +184,10 @@
       width: 60px;
       height: 5px;
     }
+  }
+  .title-before-left::before {
+    left: 0;
+    transform: translateX(0);
   }
 
   .section-margin {
