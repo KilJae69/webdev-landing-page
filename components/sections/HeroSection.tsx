@@ -3,15 +3,11 @@
 import dynamic from "next/dynamic";
 import { useMediaPredicate } from "react-media-hook";
 
-
-
 import CTA from "../common/CTA";
-
 
 import BeamBenefits from "../BeamBenefits";
 import { FadeIn } from "../common/FadeIn";
 import { SplittingText } from "../ui/shadcn-io/splitting-text";
-
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
@@ -42,7 +38,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="bg-hero relative isolate grid min-h-[100svh] w-full pt-24 lg:pt-48  px-4"
+      className="bg-hero relative isolate grid min-h-[100svh] w-full px-4 pt-24 lg:pt-38"
     >
       {/* <SpotlightCard
         className="size-full"
@@ -58,7 +54,7 @@ export default function HeroSection() {
             text="VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA"
             type="words"
             inView={true}
-            className="text-h1"
+            className="text-h1 font-black"
             motionVariants={{
               initial: { opacity: 0, x: 100 },
               animate: { opacity: 1, x: 0 },
@@ -84,8 +80,8 @@ export default function HeroSection() {
         </div>
 
         {/* Benefits (secondary info below the fold of hero) */}
-        <FadeIn className="hero-overlay  absolute right-0 bottom-0 left-0 mt-14 w-full pt-2 pb-6 lg:py-6">
-          <h2 className="mb-6 font-semibold px-4  lg:text-3xl tracking-widest text-primary">
+        <FadeIn className="absolute right-0 bottom-0 left-0 mt-14 w-full bg-black/20 pt-2 pb-6 lg:py-6">
+          <h2 className="mb-6 px-4 font-semibold text-white lg:text-3xl">
             <SplittingText
               text={" Šta medijska prisutnost donosi Vašem biznisu?"}
             />
