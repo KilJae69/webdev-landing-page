@@ -1,42 +1,45 @@
-'use client'
+"use client";
 
-import { createContext, useContext } from 'react'
-import { m, useReducedMotion } from 'motion/react'
+import { createContext, useContext } from "react";
+import { m, useReducedMotion } from "motion/react";
 
-const FadeInStaggerContext = createContext(false)
+const FadeInStaggerContext = createContext(false);
 
-const viewport = { once: true, margin: '0px 0px -50px' }
+const viewport = { once: true, margin: "0px 0px -50px" };
 
-type Direction = 'up' | 'down' | 'left' | 'right';
+type Direction = "up" | "down" | "left" | "right";
 
 interface FadeInProps extends React.ComponentPropsWithoutRef<typeof m.div> {
   direction?: Direction;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
 export function FadeIn({
-  direction = 'up', // Default to 'up'
+  ref,
+  direction = "up", // Default to 'up'
   ...props
 }: FadeInProps) {
-  const shouldReduceMotion = useReducedMotion()
-  const isInStaggerGroup = useContext(FadeInStaggerContext)
+  const shouldReduceMotion = useReducedMotion();
+  const isInStaggerGroup = useContext(FadeInStaggerContext);
 
   const getDirection = () => {
     switch (direction) {
-      case 'up':
+      case "up":
         return { y: shouldReduceMotion ? 0 : 100, x: 0 };
-      case 'down':
+      case "down":
         return { y: shouldReduceMotion ? 0 : -100, x: 0 };
-      case 'left':
+      case "left":
         return { x: shouldReduceMotion ? 0 : 100, y: 0 };
-      case 'right':
+      case "right":
         return { x: shouldReduceMotion ? 0 : -100, y: 0 };
       default:
         return { y: 0, x: 0 };
     }
-  }
+  };
 
   return (
     <m.div
+      ref={ref}
       variants={{
         hidden: { opacity: shouldReduceMotion ? 1 : 0, ...getDirection() },
         visible: { opacity: 1, y: 0, x: 0 },
@@ -45,30 +48,32 @@ export function FadeIn({
       {...(isInStaggerGroup
         ? {}
         : {
-            initial: 'hidden',
-            whileInView: shouldReduceMotion ? 'visible' : 'visible',
+            initial: "hidden",
+            whileInView: shouldReduceMotion ? "visible" : "visible",
             viewport,
           })}
       {...props}
     />
-  )
+  );
 }
 
 export function FadeInStagger({
   faster = false,
   ...props
 }: React.ComponentPropsWithoutRef<typeof m.div> & { faster?: boolean }) {
-  const shouldReduceMotion = useReducedMotion()
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <FadeInStaggerContext.Provider value={true}>
       <m.div
         initial="hidden"
-        whileInView={shouldReduceMotion ? 'visible' : 'visible'}
+        whileInView={shouldReduceMotion ? "visible" : "visible"}
         viewport={viewport}
-        transition={{ staggerChildren: shouldReduceMotion ? 0 : (faster ? 0.12 : 0.4) }}
+        transition={{
+          staggerChildren: shouldReduceMotion ? 0 : faster ? 0.12 : 0.4,
+        }}
         {...props}
       />
     </FadeInStaggerContext.Provider>
-  )
+  );
 }
