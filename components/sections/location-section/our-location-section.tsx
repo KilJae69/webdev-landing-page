@@ -12,9 +12,9 @@ export default function OurLocationSection() {
         src={locationMain}
         alt="location background"
         fill
-        className="absolute inset-0 z-0 object-cover"
+        className="pointer-events-none absolute inset-0 z-0 object-cover"
       />
-      <div className="linear-gradient-dark absolute inset-0 z-10 h-full w-full" />
+      <div className="linear-gradient-dark pointer-events-none absolute inset-0 z-10 h-full w-full" />
       <div className="container h-[650px]">
         <div className="mx-auto flex h-full w-full max-w-4xl flex-col items-end">
           <LocationGallery />
