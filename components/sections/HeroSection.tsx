@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { useMediaPredicate } from "react-media-hook";
 import { SplittingText } from "@/components/ui/shadcn-io/splitting-text";
 
+import CTA from "../common/CTA";
+
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
 });
@@ -59,6 +61,14 @@ export default function HeroSection() {
             veću vidljivost, maksimalnu prepoznatljivost i besprekornu poslovnu
             reputaciju.
           </p>
+          {/* Keep your defaults (no props) */}
+
+
+{/* Custom brand colors (peach bg, dark text, blue ripple) */}
+
+
+{/* Inverted base + custom hover bg */}
+<CTA href="/contact" rippleColor="var(--color-primary)" disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."/>
         </div>
       </SpotlightCard>
     </section>
