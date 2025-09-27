@@ -235,7 +235,9 @@
   .filter-text {
     filter: var(--filter-text);
   }
-
+  .filter-dark {
+    filter:var(--filter-dark);
+  }
   .filter-gray {
     filter: var(--filter-gray);
   }
@@ -250,5 +252,8 @@
 
   .filter-error {
     filter: var(--filter-error);
+  }
+  .linear-gradient-dark {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.40) 0%, rgba(0, 0, 0, 0.30) 100%);
   }
 }

@@ -1,6 +1,7 @@
 import HeroSection from "@/components/sections/HeroSection";
 import FaqSection from "@/components/sections/faq-section";
 import ContactSection from "@/components/sections/contact-section/contact-section";
+import OurLocationSection from "@/components/sections/location-section/our-location-section";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <HeroSection />
       {/*<HeroSection />*/}
       <ContactSection />
+      <OurLocationSection />
       <FaqSection />
     </>
   );
