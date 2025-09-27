@@ -57,7 +57,8 @@ export default function HeroSection() {
             className="text-primary"
             texts={["POVERENJA", "UPITA", "KLIJENATA"]}
           />{" "}
-          KROZ PRISUSTVO U MEDIJIMA
+          KROZ PRISUSTVO U <Highlighter action="underline" color="var(--color-primary)">
+            MEDIJIMA</Highlighter>
           {/* <SplittingText
             text="VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA"
             type="words"
