@@ -40,8 +40,52 @@
       }
     }
   },
-  "IncreaseTrustSection": {
-    "title": "POVEĆAJ POVERENJE SVOJIH POTENCIJALNIH KLIJENATA"
-    
+    "IncreaseTrustSection": {
+    "title": "POVEĆAJ POVERENJE SVOJIH POTENCIJALNIH KLIJENATA",
+
+    "intro": {
+      "q1": "Zašto neki biznisi lako pridobiju nove klijente i unapređuju svoje poslovanje, dok drugi imaju velike poteškoće da povećaju svoje prihode?",
+      "why": "Razlika se krije u poverenju potencijalnih klijenata. U većini slučajeva, ključ je u tome koliko klijent veruje i kojim argumentima opravdava svoju kupovinu i saradnju.",
+      "q2": "Ali, kako možete povećati poverenje svoje ciljne grupe?",
+      "how": "Jedan od najboljih načina da izgradite veće poverenje kod potencijalnih klijenata, ali i budućih zaposlenih, jeste prisustvo u poznatim stručnim i opštim medijima. Kada ste tamo prisutni sa svojim biznisom i ekspertizom, ljudi iz Vaše ciljne grupe će Vam znatno više verovati i lakše će postati Vaši zadovoljni klijenti."
+    },
+
+    "compare": {
+      "without": {
+        "title": "Vaš biznis bez članaka u medijima:",
+        "items": [
+          "Skoro nikakva vidljivost u Vašoj ciljnoj grupi",
+          "Loši ili nikakvi rezultati u Google pretragama",
+          "Potencijalnim klijentima nedostaje poverenje",
+          "Vaši potencijalni klijenti odlaze konkurenciji",
+          "Teško pronalazite nove zaposlene",
+          "Ne možete da skalirate Vaš biznis"
+        ]
+      },
+      "with": {
+        "title": "Vaš biznis sa medijskom prisutnošću:",
+        "items": [
+          "Visoka vidljivost u ciljnoj grupi",
+          "SEO članci sa vrhunskim pozicijama u pretragama"
+        ]
+      }
+    },
+
+    "benefits": {
+      "title": "Rezultati koje donosi medijsko prisustvo:",
+      "items": [
+        "Potencijalni klijenti Vam veruju",
+        "Više upita od ljudi koji su već uvereni u Vas i Vaš biznis",
+        "Klijenti spremni da plate više"
+      ]
+    },
+
+    "closing": "Tokom poslednjih godina pomogli smo brojnim biznisima da se pozicioniraju u različitim stručnim i vodećim medijima, čime su pridobili više klijenata i povećali svoje prihode.",
+    "closingCtaLead": "Prijavite se sada za besplatan prvi razgovor i saznajte da li možemo pomoći i Vama.",
+
+    "cta": {
+      "label": "PRIJAVITE SE ZA BESPLATNE KONSULTACIJE",
+      "disclaimer": "Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+    }
   }
 }
