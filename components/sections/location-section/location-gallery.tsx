@@ -15,22 +15,25 @@ export default function LocationGallery() {
 
   const galleryItems = [
     {
-      src: locationMain,
-      alt: "Main location view",
-      width: 800,
-      height: 600,
+      import: locationMain,
+      src: locationMain.src,
+      alt: "Lokacija",
+      width: 1659,
+      height: 1620,
     },
     {
-      src: location2,
-      alt: "Location view 2",
-      width: 800,
-      height: 600,
+      import: location2,
+      src: location2.src,
+      alt: "Ured",
+      width: 1141,
+      height: 1136,
     },
     {
-      src: location3,
-      alt: "Location view 3",
-      width: 800,
-      height: 600,
+      import: location3,
+      src: location3.src,
+      alt: "Ured",
+      width: 1000,
+      height: 750,
     },
   ];
 
@@ -38,12 +41,12 @@ export default function LocationGallery() {
     <div className="w-full" ref={mainRef}>
       {isLoaded ? (
         <GalleryComponent withCaption>
-          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {galleryItems.map((image, index) => (
               <div key={index} className="w-full">
                 <ItemComponent
-                  original={image.src}
-                  thumbnail={image.src}
+                  original={image.src} // Now this is a string URL
+                  thumbnail={image.src} // Now this is a string URL
                   width={image.width}
                   height={image.height}
                   alt={image.alt}
@@ -52,10 +55,10 @@ export default function LocationGallery() {
                     <div
                       ref={ref}
                       onClick={open}
-                      className="group relative h-[200px] w-full cursor-pointer overflow-hidden rounded-lg sm:h-[250px] lg:h-[300px]"
+                      className="group relative h-[200px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]"
                     >
                       <Image
-                        src={image.src}
+                        src={image.import} // Use the original import for Next.js Image
                         alt={image.alt}
                         fill
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -68,12 +71,12 @@ export default function LocationGallery() {
           </div>
         </GalleryComponent>
       ) : (
-        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {galleryItems.map((image, index) => (
             <div key={index} className="w-full">
-              <div className="group relative h-[200px] w-full cursor-pointer overflow-hidden rounded-lg sm:h-[250px] lg:h-[300px]">
+              <div className="group relative h-[200px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]">
                 <Image
-                  src={image.src}
+                  src={image.import} // Use the original import for Next.js Image
                   alt={image.alt}
                   fill
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
