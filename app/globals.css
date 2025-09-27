@@ -134,6 +134,27 @@
     );
 }
 @layer utilities {
+  .title-before {
+    display: inline-block;
+    position: relative;
+  }
+
+  .title-before::before {
+    content: "";
+    width: 80px;
+    height: 8px;
+    background: black;
+    position: absolute;
+    left: 50%;
+    top: -25px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+
+  .title-before:hover::before {
+    width: 100%;
+  }
+
   .section-margin {
     @apply my-[60px] lg:my-[100px]
   }
