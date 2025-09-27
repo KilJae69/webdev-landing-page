@@ -61,7 +61,7 @@ export default function LocationGallery() {
                         src={image.import} // Use the original import for Next.js Image
                         alt={image.alt}
                         fill
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-300 will-change-transform group-hover:scale-105"
                       />
                     </div>
                   )}

@@ -3,11 +3,16 @@ import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils";
 import { m } from "motion/react";
 
-const AnimatedArrow = ({ delay = 0, isVertical = false }) => {
+const AnimatedArrow = ({
+  delay = 0,
+  isVertical = false,
+  rootMargin = "0px 0px -50px 0px",
+  threshold = 0.3,
+}) => {
   const { ref, inView } = useInView({
-    threshold: 0.3,
+    threshold: threshold,
     triggerOnce: true,
-    rootMargin: "0px 0px -50px 0px",
+    rootMargin: rootMargin,
   });
 
   return (

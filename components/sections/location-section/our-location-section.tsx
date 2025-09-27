@@ -15,8 +15,8 @@ export default function OurLocationSection() {
         className="pointer-events-none absolute inset-0 z-0 object-cover"
       />
       <div className="linear-gradient-dark pointer-events-none absolute inset-0 z-10 h-full w-full" />
-      <div className="container h-[650px] bg-yellow-600">
-        <div className="mx-auto flex h-full w-full max-w-4xl flex-col justify-end">
+      <div className="container h-[650px]">
+        <div className="mx-auto flex h-full w-full max-w-5xl flex-col justify-end">
           <LocationGallery />
           <div className="relative z-20 grid w-full bg-white p-[15px] sm:grid-cols-2 sm:grid-rows-2 sm:pt-[15px] sm:pl-[25px] md:pt-[25px] md:pl-[50px]">
             <div className="flex items-start gap-[10px] p-[10px] md:p-[20px]">
