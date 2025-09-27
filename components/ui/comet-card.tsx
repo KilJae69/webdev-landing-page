@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import {
-  motion,
+  m,
   useMotionValue,
   useSpring,
   useTransform,
@@ -10,8 +10,8 @@ import {
 import { cn } from "@/lib/utils";
 
 export const CometCard = ({
-  rotateDepth = 17.5,
-  translateDepth = 20,
+  rotateDepth = 5.5,
+  translateDepth = 5,
   className,
   children,
 }: {
@@ -80,7 +80,7 @@ export const CometCard = ({
 
   return (
     <div className={cn("perspective-distant transform-3d", className)}>
-      <motion.div
+      <m.div
         ref={ref}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -90,7 +90,7 @@ export const CometCard = ({
           translateX,
           translateY,
           boxShadow:
-            "rgba(0, 0, 0, 0.01) 0px 520px 146px 0px, rgba(0, 0, 0, 0.04) 0px 333px 133px 0px, rgba(0, 0, 0, 0.26) 0px 83px 83px 0px, rgba(0, 0, 0, 0.29) 0px 21px 46px 0px",
+            "rgba(0, 0, 0, 0.01) 0px 40px 50px 0px, rgba(0, 0, 0, 0.04) 0px 44px 44px 0px, rgba(0, 0, 0, 0.26) 0px 28px 28px 0px, rgba(0, 0, 0, 0.29) 0px 8px 16px 0px",
         }}
         initial={{ scale: 1, z: 0 }}
         whileHover={{
@@ -101,7 +101,7 @@ export const CometCard = ({
         className="relative rounded-2xl"
       >
         {children}
-        <motion.div
+        <m.div
           className="pointer-events-none absolute inset-0 z-50 h-full w-full rounded-[16px] mix-blend-overlay"
           style={{
             background: glareBackground,
@@ -109,7 +109,7 @@ export const CometCard = ({
           }}
           transition={{ duration: 0.2 }}
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 };
