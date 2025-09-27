@@ -87,6 +87,12 @@
   color: var(--color-paragraph-light);
 }
 
+@utility text-outline {
+  color: transparent; /* hide fill, show only the stroke */
+  -webkit-text-stroke: var(--outline-width, 2px) var(--outline-color, var(--outline-color-default));
+  text-stroke: var(--outline-width, 2px) var(--outline-color, var(--outline-color-default)); /* harmless fallback */
+}
+
 /* 3) Example non-typography utilities */
 @utility text-gradient {
   @apply bg-gradient-to-tr from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-lighter)] bg-clip-text text-transparent;
