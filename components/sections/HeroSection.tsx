@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useMediaPredicate } from "react-media-hook";
-import { SplittingText } from "@/components/ui/shadcn-io/splitting-text";
+
 import {
   Newspaper,
   SearchCheck, // if you prefer simpler, import { Search as SearchIcon }
@@ -13,61 +13,13 @@ import {
 import CTA from "../common/CTA";
 import { FC } from "react";
 import { Highlighter } from "../ui/highlighter";
+import { MorphingText } from "../ui/morphing-text";
+
+import BeamBenefits from "../BeamBenefits";
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
 });
-
-type Benefit = {
-  title: string;
-  body: string;
-  Icon: FC<React.SVGProps<SVGSVGElement>>;
-};
-
-const benefits: Benefit[] = [
-  {
-    title: "Mediji o vašem radu",
-    body: "Stručni i vodeći mediji izveštavaju o Vašem radu i o tome šta Vi i Vaš biznis radite za svoje klijente.",
-    Icon: Newspaper,
-  },
-  {
-    title: "SEO vidljivost i kredibilitet",
-    body: "Potencijalni klijenti prilikom pretrage nailaze na SEO članke i izveštaje koji potvrđuju Vašu stručnost.",
-    Icon: SearchCheck, // or Search
-  },
-  {
-    title: "Više upita, brže dogovaranje",
-    body: "Pojačano poverenje ciljne grupe dovodi do više upita i bržeg zaključivanja saradnje.",
-    Icon: Handshake,
-  },
-];
-
-export function Benefits() {
-  return (
-    <ul className="mt-6 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
-      {benefits.map(({ title, body, Icon }) => (
-        <li
-          key={title}
-          className="border-weak bg-surface-1/30 rounded-xl border p-5 shadow-sm"
-        >
-          <div className="flex flex-col items-center gap-4">
-            {/* Decorative icon: hide from screen readers, text carries meaning */}
-            <span
-              aria-hidden="true"
-              className="bg-primary/15 inline-flex size-16 shrink-0 items-center justify-center rounded-lg"
-            >
-              <Icon className="text-primary size-12" strokeWidth={2} />
-            </span>
-            <div className="text-center">
-              <h3 className="text-lg leading-snug font-semibold">{title}</h3>
-              <p className="text-muted-foreground mt-1">{body}</p>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function HeroSection() {
   const canHover = useMediaPredicate("(hover: hover) and (pointer: fine)"); // desktop-like inputs
@@ -136,8 +88,8 @@ export default function HeroSection() {
         </div>
 
         {/* Benefits (secondary info below the fold of hero) */}
-        <div className="mx-auto mt-14 max-w-[95rem]">
-          <h2 className="text-h2 font-semibold text-balance">
+        <div className="hero-overlay absolute right-0 bottom-0 left-0 mt-14 w-full pt-2 pb-6  lg:py-6">
+          <h2 className="mb-6 font-semibold text-balance">
             Šta{" "}
             <Highlighter action="underline" color="var(--color-primary)">
               medijska prisutnost
@@ -148,7 +100,7 @@ export default function HeroSection() {
             </Highlighter>
           </h2>
 
-          <Benefits />
+          <BeamBenefits />
         </div>
       </div>
       {/* </SpotlightCard> */}
