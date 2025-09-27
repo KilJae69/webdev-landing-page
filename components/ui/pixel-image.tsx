@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-
+import Image, { StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 
 type Grid = {
@@ -20,23 +20,53 @@ const DEFAULT_GRIDS: Record<string, Grid> = {
 type PredefinedGridKey = keyof typeof DEFAULT_GRIDS;
 
 interface PixelImageProps {
-  src: string;
+  /** next/image supports either a URL string or a StaticImport */
+  src: string | StaticImageData;
+  alt?: string;
+
+  /** Use one of the predefined grids (default: 6x4) */
   grid?: PredefinedGridKey;
+
+  /** Or pass a custom grid; must be within 1..16 for rows/cols */
   customGrid?: Grid;
+
+  /** Enables grayscale → color animation */
   grayscaleAnimation?: boolean;
-  pixelFadeInDuration?: number; // in ms
-  maxAnimationDelay?: number; // in ms
-  colorRevealDelay?: number; // in ms
+
+  /** Fade-in duration for each pixel piece (ms) */
+  pixelFadeInDuration?: number;
+
+  /** Max random delay for pixel fade-in start (ms) */
+  maxAnimationDelay?: number;
+
+  /** Delay before color is revealed (ms) */
+  colorRevealDelay?: number;
+
+  /** Optional next/image props */
+  priority?: boolean;
+  blurDataURL?: string;
+
+  /** Tailwind/extra classes for the container */
+  containerClassName?: string;
 }
 
+/**
+ * PixelImage (next/image version)
+ * - Uses a grid of absolutely-positioned "pieces" with clip-path
+ * - Each piece is a next/image <Image fill /> that animates in
+ */
 export const PixelImage = ({
   src,
+  alt = "Decorative image",
   grid = "6x4",
   grayscaleAnimation = true,
   pixelFadeInDuration = 1000,
   maxAnimationDelay = 1200,
   colorRevealDelay = 1300,
   customGrid,
+  priority = false,
+  blurDataURL,
+  containerClassName,
 }: PixelImageProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showColor, setShowColor] = useState(false);
@@ -45,9 +75,9 @@ export const PixelImage = ({
   const MAX_GRID = 16;
 
   const { rows, cols } = useMemo(() => {
-    const isValidGrid = (grid?: Grid) => {
-      if (!grid) return false;
-      const { rows, cols } = grid;
+    const isValidGrid = (g?: Grid) => {
+      if (!g) return false;
+      const { rows, cols } = g;
       return (
         Number.isInteger(rows) &&
         Number.isInteger(cols) &&
@@ -58,14 +88,12 @@ export const PixelImage = ({
       );
     };
 
-    return isValidGrid(customGrid) ? customGrid! : DEFAULT_GRIDS[grid];
+    return isValidGrid(customGrid) ? (customGrid as Grid) : DEFAULT_GRIDS[grid];
   }, [customGrid, grid]);
 
   useEffect(() => {
     setIsVisible(true);
-    const colorTimeout = setTimeout(() => {
-      setShowColor(true);
-    }, colorRevealDelay);
+    const colorTimeout = setTimeout(() => setShowColor(true), colorRevealDelay);
     return () => clearTimeout(colorTimeout);
   }, [colorRevealDelay]);
 
@@ -83,21 +111,24 @@ export const PixelImage = ({
       )`;
 
       const delay = Math.random() * maxAnimationDelay;
-      return {
-        clipPath,
-        delay,
-      };
+      return { clipPath, delay };
     });
   }, [rows, cols, maxAnimationDelay]);
 
   return (
-    <div className="relative h-72 w-72 select-none md:h-96 md:w-96">
+    <div
+      className={cn(
+        // Keep your default footprint; next/image fill relies on a positioned parent
+        "relative  select-none aspect-square min-h-[280px]",
+        containerClassName
+      )}
+    >
       {pieces.map((piece, index) => (
         <div
           key={index}
           className={cn(
             "absolute inset-0 transition-all ease-out",
-            isVisible ? "opacity-100" : "opacity-0",
+            isVisible ? "opacity-100" : "opacity-0"
           )}
           style={{
             clipPath: piece.clipPath,
@@ -105,19 +136,23 @@ export const PixelImage = ({
             transitionDuration: `${pixelFadeInDuration}ms`,
           }}
         >
-          <img
+          <Image
             src={src}
-            alt={`Pixel image piece ${index + 1}`}
+            alt={`${alt} – piece ${index + 1}`}
+            fill
+            sizes="(min-width: 768px) 24rem, 18rem" /* md:w-96 (24rem), else 18rem */
+            priority={priority}
+            placeholder={blurDataURL ? "blur" : "empty"}
+            blurDataURL={blurDataURL}
             className={cn(
-              "z-1 rounded-[2.5rem] object-cover",
-              grayscaleAnimation && (showColor ? "grayscale-0" : "grayscale"),
+              "z-[1] rounded-[2.5rem] object-cover",
+              grayscaleAnimation && (showColor ? "grayscale-0" : "grayscale")
             )}
             style={{
               transition: grayscaleAnimation
                 ? `filter ${pixelFadeInDuration}ms cubic-bezier(0.4, 0, 0.2, 1)`
                 : "none",
             }}
-            loading={"lazy"}
             draggable={false}
           />
         </div>

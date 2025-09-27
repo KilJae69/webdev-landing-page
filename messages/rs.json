@@ -12,5 +12,24 @@
   "ContactSection": {
     "title": "KONTAKTIRAJTE NAS",
     "subtitle": "Kako možete aplicirati za saradnju? Zbog velike potražnje, nažalost nismo u mogućnosti da prihvatimo sve zainteresovane. Zato je potrebno da prođete sledeće korake kako biste se kvalifikovali za saradnju:"
+  },
+  "CompanyInMediaSection": {
+    "title": "VAŠ BIZNIS U MEDIJIMA",
+    "subtitle": "Lansiramo Vaše ime, lice i priču u relevantne stručne i opšte medije – digitalne, štampane, kao i na radio i televiziju.",
+    "intro": "Iskoristite našu mrežu od +40 novinara i naše kontakte u svetu medija i štampe najrelevantnijih stručnih i vodećih medija u regionu kako bi objavili članke, portrete i intervjue koji će Vas i Vaš biznis predstaviti širokoj ciljnoj publici.",
+    "bullets": {
+      "expert": {
+        "title": "Stručni članci i intervjui:",
+        "body": "Predstavite se kao ekspert kojeg traže vodeći mediji i na taj način pridobijte više klijenata."
+      },
+      "platforms": {
+        "title": "Primeri platformi:",
+        "body": "NTV.de, Forbes.com, BusinessInsider.de, Focus Online, WallstreetOnline i mnoge druge."
+      },
+      "seo": {
+        "title": "Neke od naših sopstvenih platformi za SEO članke:",
+        "body": "GEWINNERmagazin.de, UnternehmerJournal.de i OnlineMarketingMagazin.de, CEO-magazin.rs, Trend.com …"
+      }
+    }
   }
 }

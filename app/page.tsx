@@ -7,7 +7,7 @@ import CompanyInMediaSection from "@/components/sections/your-company-section/co
 export default function Home() {
   return (
     <>
-      <HeroSection />
+      <HeroSection /> 
       <CompanyInMediaSection/>
       <ContactSection />
       <OurLocationSection />
