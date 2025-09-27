@@ -18,8 +18,8 @@ export default function OurLocationSection() {
       <div className="container h-[650px] bg-yellow-600">
         <div className="mx-auto flex h-full w-full max-w-4xl flex-col justify-end">
           <LocationGallery />
-          <div className="relative z-20 grid w-full grid-cols-2 grid-rows-2 bg-white pt-[25px] pl-[50px]">
-            <div className="flex items-start gap-[10px] p-[20px]">
+          <div className="relative z-20 grid w-full bg-white p-[15px] sm:grid-cols-2 sm:grid-rows-2 sm:pt-[15px] sm:pl-[25px] md:pt-[25px] md:pl-[50px]">
+            <div className="flex items-start gap-[10px] p-[10px] md:p-[20px]">
               <Image
                 src={headq}
                 alt="Lokacija"
@@ -37,7 +37,7 @@ export default function OurLocationSection() {
                 <p className="text-sm text-black/70">Beograd, R.Srbija</p>
               </div>
             </div>
-            <div className="flex items-start gap-[10px] p-[20px]">
+            <div className="flex items-start gap-[10px] p-[10px] md:p-[20px]">
               <Image
                 src={phone}
                 alt="Telefon"
@@ -47,20 +47,24 @@ export default function OurLocationSection() {
               />
               <div>
                 <p className="text-sm text-black/70">
-                  <span className="inline-block min-w-[110px]">Info stol:</span>
+                  <span className="inline-block min-w-[95px] md:min-w-[110px]">
+                    Info stol:
+                  </span>
                   <a href="tel:0004444444" className="text-primary">
                     +381 555 4785
                   </a>
                 </p>
                 <p className="text-sm text-black/70">
-                  <span className="inline-block min-w-[110px]">Prodaja:</span>
+                  <span className="inline-block min-w-[95px] md:min-w-[110px]">
+                    Prodaja:
+                  </span>
                   <a href="tel:0004444444" className="text-primary">
                     +381 555 4785
                   </a>
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-[10px] p-[20px]">
+            <div className="flex items-start gap-[10px] p-[10px] md:p-[20px]">
               <Image
                 src={info}
                 alt="Info"
@@ -70,20 +74,24 @@ export default function OurLocationSection() {
               />
               <div>
                 <p className="text-sm text-black/70">
-                  <span className="inline-block min-w-[90px]">Info stol:</span>
+                  <span className="inline-block min-w-[95px] md:min-w-[110px]">
+                    Info stol:
+                  </span>
                   <a href="mailto:info@avelon.com" className="text-primary">
                     info@avelon.com
                   </a>
                 </p>
                 <p className="text-sm text-black/70">
-                  <span className="inline-block min-w-[90px]">Prodaja:</span>
+                  <span className="inline-block min-w-[95px] md:min-w-[110px]">
+                    Prodaja:
+                  </span>
                   <a href="mailto:prodaja@avelon.com" className="text-primary">
                     prodaja@avelon.com
                   </a>
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-[10px] p-[20px]">
+            <div className="flex items-start gap-[10px] p-[10px] md:p-[20px]">
               <Image
                 src={time}
                 alt="Vrijeme"
@@ -93,13 +101,15 @@ export default function OurLocationSection() {
               />
               <div>
                 <p className="text-sm text-black/70">
-                  <span className="inline-block min-w-[110px]">
+                  <span className="inline-block min-w-[95px] md:min-w-[110px]">
                     Radno vreme:
                   </span>
                   <span className="text-primary">09:00 - 17:00</span>
                 </p>
                 <p className="text-sm text-black/70">
-                  <span className="inline-block min-w-[110px]">Prodaja:</span>
+                  <span className="inline-block min-w-[95px] md:min-w-[110px]">
+                    Prodaja:
+                  </span>
                   <span className="text-primary">Celu godinu</span>
                 </p>
               </div>
