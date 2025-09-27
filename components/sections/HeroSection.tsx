@@ -91,7 +91,7 @@ export default function HeroSection() {
         {/* Benefits (secondary info below the fold of hero) */}
         <FadeIn className="absolute right-0 bottom-0 left-0 w-full bg-black/20 pt-2 pb-6 lg:py-6">
           <h2 className="mb-6 px-4 font-semibold text-white lg:text-3xl">
-            Šta <Highlighter  color="var(--color-primary)">medijska</Highlighter>
+            Šta <Highlighter action="underline"  color="var(--color-primary)">medijska</Highlighter>
             {" "}prisutnost donosi Vašem biznisu?
           </h2>
 
