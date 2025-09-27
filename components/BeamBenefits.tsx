@@ -39,7 +39,7 @@ export default function BeamBenefits() {
   return (
     <div
       className={cn(
-        "relative w-full container-wide",              // fill the container width
+        "relative w-full container-wide no-scrollbar",              // fill the container width
         "",                   // let content reach screen edges on mobile
         "overflow-x-auto lg:overflow-x-visible"
       )}

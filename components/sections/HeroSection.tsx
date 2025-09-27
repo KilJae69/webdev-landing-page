@@ -16,6 +16,8 @@ import { Highlighter } from "../ui/highlighter";
 import { MorphingText } from "../ui/morphing-text";
 
 import BeamBenefits from "../BeamBenefits";
+import { FadeIn } from "../common/FadeIn";
+import { SplittingText } from "../ui/shadcn-io/splitting-text";
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
@@ -76,20 +78,15 @@ export default function HeroSection() {
         </div>
 
         {/* Benefits (secondary info below the fold of hero) */}
-        <div className="hero-overlay absolute right-0 bottom-0 left-0 mt-14 w-full pt-2 pb-6  lg:py-6">
-          <h2 className="mb-6 font-semibold text-balance">
-            Šta{" "}
-            <Highlighter action="underline" color="var(--color-primary)">
-              medijska prisutnost
-            </Highlighter>{" "}
-            donosi{" "}
-            <Highlighter color="var(--color-primary)" action="highlight">
-              Vašem biznisu?
-            </Highlighter>
+        <FadeIn className="hero-overlay  absolute right-0 bottom-0 left-0 mt-14 w-full pt-2 pb-6 lg:py-6">
+          <h2 className="mb-6 font-semibold px-4  lg:text-3xl tracking-widest text-primary">
+            <SplittingText
+              text={" Šta medijska prisutnost donosi Vašem biznisu?"}
+            />
           </h2>
 
           <BeamBenefits />
-        </div>
+        </FadeIn>
       </div>
       {/* </SpotlightCard> */}
     </section>

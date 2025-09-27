@@ -119,6 +119,16 @@
   padding-inline: clamp(var(--space-container-min), var(--space-container-ideal), var(--space-container-max));
 }
 
+@utility no-scrollbar {
+  /* Firefox */
+  scrollbar-width: none;
+
+  /* IE/Edge (legacy) */
+  -ms-overflow-style: none;
+
+  /* WebKit (Chrome/Safari/Opera/Edge) */
+}
+
 
 
 @utility bg-hero {
@@ -137,28 +147,19 @@
 }
 
 @utility hero-overlay {
-  /* subtle vertical gradient so it "melts" into the hero */
   background:
-    linear-gradient(
-      to bottom,
-      oklch(0 0 0 / 0.06) 0%,
-      oklch(0 0 0 / 0.30) 40%,
-      oklch(0 0 0 / 0.42) 100%
-    );
-  /* slight top divider to anchor the band */
+    linear-gradient(to bottom, oklch(0 0 0 / 0.05), oklch(0 0 0 / 0.12));
   border-top: 1px solid oklch(0 0 0 / 0.10);
-  /* soft inner highlight like the reference */
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
 }
 
-/* Optional: faint edge fade across the X axis (mobile nicety) */
-@utility hero-overlay-mask {
-  mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 16px), transparent);
-}
+
 
 
 
 @layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
   .title-before {
     display: inline-block;
     position: relative;
