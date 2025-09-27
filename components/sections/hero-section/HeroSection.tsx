@@ -3,13 +3,14 @@
 import dynamic from "next/dynamic";
 import { useMediaPredicate } from "react-media-hook";
 
-import CTA from "../common/CTA";
+import CTA from "../../common/CTA";
 
-import BeamBenefits from "../BeamBenefits";
-import { FadeIn } from "../common/FadeIn";
+import BeamBenefits from "../../BeamBenefits";
+import { FadeIn } from "../../common/FadeIn";
 
-import { MorphingText } from "../ui/morphing-text";
-import { Highlighter } from "../ui/highlighter";
+import { MorphingText } from "../../ui/morphing-text";
+import { Highlighter } from "../../ui/highlighter";
+import { HeroDisplayTitle } from "./hero-display-title";
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
@@ -51,27 +52,7 @@ export default function HeroSection() {
       > */}
       {/* your hero content here */}
       <div className="container-wide mx-auto max-w-[110rem] text-center">
-        <h1 className="text-h1 font-bold">
-          VIŠE{" "}
-          <MorphingText
-            className="text-primary"
-            texts={["POVERENJA", "UPITA", "KLIJENATA"]}
-          />{" "}
-          KROZ PRISUSTVO U <Highlighter action="underline" color="var(--color-primary)">
-            MEDIJIMA</Highlighter>
-          {/* <SplittingText
-            text="VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA"
-            type="words"
-            inView={true}
-            className="text-h1 font-black"
-            motionVariants={{
-              initial: { opacity: 0, x: 100 },
-              animate: { opacity: 1, x: 0 },
-              transition: { duration: 0.5 },
-              stagger: 0.1,
-            }}
-          /> */}
-        </h1>
+      <HeroDisplayTitle/>
 
         <p className="text-muted-foreground mx-auto mt-4 max-w-[70ch] text-lg text-pretty md:text-2xl">
           Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije – za
@@ -90,9 +71,10 @@ export default function HeroSection() {
 
         {/* Benefits (secondary info below the fold of hero) */}
         <FadeIn className="absolute right-0 bottom-0 left-0 w-full bg-black/20 pt-2 pb-6 lg:py-6">
-          <h2 className="mb-6 px-4 font-semibold text-white lg:text-3xl">
-            Šta <Highlighter action="underline"  color="var(--color-primary)">medijska</Highlighter>
-            {" "}prisutnost donosi Vašem biznisu?
+          <h2 className="mb-6 px-4 font-semibold text-lg text-white lg:text-3xl">
+            <Highlighter action="underline" color="var(--color-primary)">
+              Šta medijska prisutnost donosi Vašem biznisu?
+            </Highlighter>{" "}
           </h2>
 
           <BeamBenefits />
