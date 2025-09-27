@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import {  Instrument_Sans } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Providers from "@/lib/providers";
+import Footer from "@/components/layout/footer";
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-   display: "swap",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <Providers>
             <main>{children}</main>
+            <Footer />
             <div id="modal-root"></div>
           </Providers>
         </NextIntlClientProvider>
