@@ -2,9 +2,18 @@
 @import "tw-animate-css";
 
 @theme {
+  /* Font families */
+  --font-heading: "Roboto Condensed", serif;
+  --font-body: "Roboto", sans-serif;
   /* ───────────  Accent Palette ─────────── */
   --light-blue-accent: #9eb8e4;
   --light-peach-accent:#f4cdbf;
+  --color-primary: #D0A249;
+  --color-primary-60: rgba(208, 162, 73, 0.6);
+  --color-primary-light: rgba(208, 162, 73, 0.15);
+  --color-secondary: #1A2451;
+  --color-secondary-light: #39436F;
+  --color-error: #E00505;
 
    --space-container-min: 16px;    /* mobile gutter */
   --space-container-ideal: 4vw;   /* scales with viewport */
@@ -19,9 +28,33 @@
     infinite;
   --animate-marquee: marquee 20s infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+  /* Filters */
+  --filter-primary: brightness(0) invert(71%) sepia(55%) saturate(487%) hue-rotate(355deg) brightness(87%) contrast(86%);
+  --filter-primary-dark: brightness(0) invert(17%) sepia(22%) saturate(5190%) hue-rotate(183deg) brightness(96%) contrast(97%);
+  --filter-white: brightness(0) invert(100%);
+  --filter-secondary: brightness(0) invert(10%) sepia(35%) saturate(3369%) hue-rotate(215deg) brightness(97%) contrast(94%);
+  --filter-text: brightness(0) invert(17%) sepia(4%) saturate(1130%) hue-rotate(185deg) brightness(103%) contrast(92%);
+  --filter-gray: brightness(0) invert(70%) sepia(11%) saturate(0%) hue-rotate(252deg) brightness(94%) contrast(78%);
+  --filter-gray-buttons: brightness(0) invert(94%) sepia(0%) saturate(294%) hue-rotate(171deg) brightness(91%) contrast(99%);
+  --filter-gray-light: brightness(0) invert(99%) sepia(12%) saturate(332%) hue-rotate(229deg) brightness(119%) contrast(89%);
+  --filter-error: brightness(0) invert(32%) sepia(86%) saturate(5432%) hue-rotate(337deg) brightness(96%) contrast(103%);
+  --filter-dark: brightness(0);
 }
 
+/* OSNOVNI STILOVI */
+@layer base {
+  body {
+    font-family: theme(--font-body), sans-serif;
+    font-size: 16px;
+    line-height: 1.1;
+  }
 
+
+  h1, h2, h3, h4 {
+    font-family: theme(--font-heading), sans-serif;
+  }
+}
 
 @utility text-subtitle {
   font-size: var(--text-subtitle);
@@ -82,4 +115,72 @@
       oklch(0.95 0.07 40) 0%,
       oklch(0.98 0.03 35) 100%
     );
+}
+@layer utilities {
+  .bg-primary {
+    background-color: theme(--color-primary);
+  }
+
+  .bg-primary-light {
+    background-color: theme(--color-primary-light);
+  }
+
+  .bg-secondary {
+    background-color: theme(--color-secondary);
+  }
+
+  .bg-secondary-light {
+    background-color: theme(--color-secondary-light);
+  }
+
+
+
+  .text-primary {
+    color: theme(--color-primary);
+  }
+
+  .text-error {
+    color: theme(--color-error);
+  }
+
+  .text-secondary {
+    color: theme(--color-secondary);
+  }
+
+
+  .filter-primary {
+    filter: var(--filter-primary);
+  }
+
+  .filter-primary-dark {
+    filter: var(--filter-primary-dark);
+  }
+
+  .filter-white {
+    filter: var(--filter-white);
+  }
+
+  .filter-secondary {
+    filter: var(--filter-secondary);
+  }
+
+  .filter-text {
+    filter: var(--filter-text);
+  }
+
+  .filter-gray {
+    filter: var(--filter-gray);
+  }
+
+  .filter-gray-buttons {
+    filter: var(--filter-gray-buttons);
+  }
+
+  .filter-gray-light {
+    filter: var(--filter-gray-light);
+  }
+
+  .filter-error {
+    filter: var(--filter-error);
+  }
 }

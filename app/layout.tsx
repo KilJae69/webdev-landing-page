@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { Instrument_Sans } from "next/font/google";
+import { Roboto, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import Providers from "@/lib/providers";
 import Footer from "@/components/layout/footer";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
+const roboto = Roboto({
+  variable: "--font-roboto",
+  display: "swap",
+});
+const robotoCondensed = Roboto({
+  variable: "--font-roboto_condensed",
   display: "swap",
 });
 
@@ -24,7 +27,7 @@ export default async function RootLayout({
   return (
     <html lang={"rs"}>
       <body
-        className={`${instrumentSans.className}  flex min-h-full flex-col antialiased`}
+        className={`${roboto.variable} ${robotoCondensed.variable} antialiased`}
       >
         <NextIntlClientProvider>
           <Providers>
