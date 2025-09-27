@@ -25,12 +25,10 @@ const ContactCard = ({ item }: { item: ContactCardItem }) => {
         />
       </div>
 
-      <h3 className="laptop:text-2xl text-xl leading-tight font-bold">
+      <h3 className="laptop:text-2xl mb-[15px] text-xl leading-tight font-bold">
         {item.title}
       </h3>
-      <p className="laptop:text-lg mt-auto leading-tight font-light">
-        {item.text}
-      </p>
+      <p className="laptop:text-lg leading-tight font-light">{item.text}</p>
     </div>
   );
 };
