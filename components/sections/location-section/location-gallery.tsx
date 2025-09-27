@@ -41,7 +41,7 @@ export default function LocationGallery() {
     <div className="w-full" ref={mainRef}>
       {isLoaded ? (
         <GalleryComponent withCaption>
-          <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid w-full grid-cols-3">
             {galleryItems.map((image, index) => (
               <div key={index} className="w-full">
                 <ItemComponent
@@ -55,7 +55,7 @@ export default function LocationGallery() {
                     <div
                       ref={ref}
                       onClick={open}
-                      className="group relative h-[200px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]"
+                      className="group relative h-[150px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]"
                     >
                       <Image
                         src={image.import} // Use the original import for Next.js Image
