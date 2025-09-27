@@ -7,7 +7,9 @@ import CTA from "../common/CTA";
 
 import BeamBenefits from "../BeamBenefits";
 import { FadeIn } from "../common/FadeIn";
-import { SplittingText } from "../ui/shadcn-io/splitting-text";
+
+import { MorphingText } from "../ui/morphing-text";
+import { Highlighter } from "../ui/highlighter";
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
@@ -38,7 +40,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="bg-hero relative isolate grid min-h-[100svh] w-full px-4 pt-24 lg:pt-38"
+      className="bg-hero relative isolate grid min-h-screen w-full px-4 pt-24 pb-[300px] lg:pt-38 lg:pb-[380px]"
     >
       {/* <SpotlightCard
         className="size-full"
@@ -49,8 +51,15 @@ export default function HeroSection() {
       > */}
       {/* your hero content here */}
       <div className="container-wide mx-auto max-w-[110rem] text-center">
-        <h1 className="">
-          <SplittingText
+        <h1 className="text-h1 font-bold">
+          VIŠE{" "}
+          <MorphingText
+            className="text-primary"
+            texts={["POVERENJA", "UPITA", "KLIJENATA"]}
+          />{" "}
+          KROZ PRISUSTVO U <Highlighter action="underline" color="var(--color-primary)">
+            MEDIJIMA</Highlighter>
+          {/* <SplittingText
             text="VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA"
             type="words"
             inView={true}
@@ -61,10 +70,10 @@ export default function HeroSection() {
               transition: { duration: 0.5 },
               stagger: 0.1,
             }}
-          />
+          /> */}
         </h1>
 
-        <p className="text-muted-foreground mx-auto mt-4 max-w-[70ch] text-lg text-pretty md:text-xl">
+        <p className="text-muted-foreground mx-auto mt-4 max-w-[70ch] text-lg text-pretty md:text-2xl">
           Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije – za
           veću vidljivost, maksimalnu prepoznatljivost i besprekornu poslovnu
           reputaciju.
@@ -80,11 +89,10 @@ export default function HeroSection() {
         </div>
 
         {/* Benefits (secondary info below the fold of hero) */}
-        <FadeIn className="absolute right-0 bottom-0 left-0 mt-14 w-full bg-black/20 pt-2 pb-6 lg:py-6">
+        <FadeIn className="absolute right-0 bottom-0 left-0 w-full bg-black/20 pt-2 pb-6 lg:py-6">
           <h2 className="mb-6 px-4 font-semibold text-white lg:text-3xl">
-            <SplittingText
-              text={" Šta medijska prisutnost donosi Vašem biznisu?"}
-            />
+            Šta <Highlighter  color="var(--color-primary)">medijska</Highlighter>
+            {" "}prisutnost donosi Vašem biznisu?
           </h2>
 
           <BeamBenefits />
