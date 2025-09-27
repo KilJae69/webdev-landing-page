@@ -105,7 +105,7 @@ export default function HeroSection() {
       > */}
       {/* your hero content here */}
       <div className="container-wide mx-auto max-w-[110rem] text-center">
-        <h1 className="text-outline ">
+        <h1 className="text-outline">
           <SplittingText
             text="VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA"
             type="words"
@@ -129,7 +129,8 @@ export default function HeroSection() {
         <div className="mt-8 flex justify-center">
           <CTA
             href="/contact"
-            rippleColor="var(--color-primary)"
+            label="Želim da saznam više"
+            rippleColor="var(--color-black)"
             disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
           />
         </div>

@@ -13,12 +13,12 @@ interface RippleLinkButtonProps extends Omit<LinkProps, "ref"> {
   onClick?: () => void;
 
   /** Color overrides (any valid CSS color string) */
-  bgColor?: string;          // default: from Tailwind classes
-  hoverBgColor?: string;     // default: no change
-  borderColor?: string;      // default: from Tailwind classes
-  textColor?: string;        // default: from Tailwind classes
-  hoverTextColor?: string;   // default: white
-  rippleColor?: string;      // default: #E26A2C
+  bgColor?: string; // default: from Tailwind classes
+  hoverBgColor?: string; // default: no change
+  borderColor?: string; // default: from Tailwind classes
+  textColor?: string; // default: from Tailwind classes
+  hoverTextColor?: string; // default: white
+  rippleColor?: string; // default: #E26A2C
 }
 
 export default function RippleLinkButton({
@@ -61,7 +61,7 @@ export default function RippleLinkButton({
         ripple.classList.add("ripple-enter");
       }
     },
-    []
+    [],
   );
 
   const removeRipple = useCallback(() => {
@@ -94,7 +94,7 @@ export default function RippleLinkButton({
       ripple.style.left = `${x}px`;
       ripple.style.top = `${y}px`;
     },
-    [isRippling]
+    [isRippling],
   );
 
   return (
@@ -108,16 +108,12 @@ export default function RippleLinkButton({
       onPointerUp={removeRipple}
       onPointerLeave={removeRipple}
       className={cn(
-        `
-        ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden
-        rounded-3xl border px-6 py-3 text-[1.2rem] font-semibold shadow-md
-        transition duration-[600ms]
-        `,
+        `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden border px-6 py-5 text-[1.2rem] font-bold tracking-wider uppercase shadow-md transition duration-[600ms]`,
         invert
-          ? "bg-white border-white text-primary-accent"
-          : "bg-primary-accent-light border-primary-accent text-primary-accent",
+          ? "text-primary-accent border-white bg-white"
+          : "bg-primary border-primary text-primary-accent text-white hover:border-black",
         // keep Tailwind fallbacks; CSS vars below will override if provided
-        className
+        className,
       )}
       style={
         {
