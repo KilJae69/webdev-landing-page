@@ -4,6 +4,7 @@ import RippleLinkButton from "./RippleLinkButton";
 type CTAProps = {
   href: string;
   disclaimerText?: string;
+  disclaimerTextColor?:string;
   invert?: boolean;
 
   bgColor?: string; // default: from Tailwind classes
@@ -17,6 +18,7 @@ type CTAProps = {
 
 export default function CTA({
   disclaimerText,
+  disclaimerTextColor,
   href,
   invert,
   bgColor,
@@ -43,7 +45,7 @@ export default function CTA({
         {label}
       </RippleLinkButton>
       {disclaimerText && (
-        <TextGenerateEffect className="" words={disclaimerText} />
+        <TextGenerateEffect className={disclaimerTextColor} words={disclaimerText} />
       )}
     </div>
   );

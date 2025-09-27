@@ -5,12 +5,14 @@ import OurLocationSection from "@/components/sections/location-section/our-locat
 import CompanyInMediaSection from "@/components/sections/your-company-section/company-in-media-section";
 import CollaborationSection from "@/components/sections/collaboration-section";
 import AboutUsSection from "@/components/sections/about-us-section";
+import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
       <CompanyInMediaSection />
+      <IncreaseTrustSection/>
       <AboutUsSection />
       <CollaborationSection />
       <ContactSection />

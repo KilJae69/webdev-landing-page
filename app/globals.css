@@ -81,7 +81,7 @@
 
 @utility text-h2 {
   font-size: var(--text-h2);
-  @apply font-bold text-black tracking-wide;
+  @apply font-bold  tracking-wide;
   line-height: 1.1;
 }
 
@@ -193,6 +193,9 @@
 
   .section-margin {
     @apply my-[80px] lg:my-[120px]
+  }
+  .section-padding {
+    @apply py-[80px] lg:py-[120px]
   }
   .bg-primary {
     background-color: theme(--color-primary);
