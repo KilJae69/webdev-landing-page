@@ -175,12 +175,18 @@
     top: -25px;
     transform: translateX(-50%);
     transition: width 0.3s ease;
+
   }
 
   .title-before:hover::before {
     width: 100%;
   }
-
+  @media (max-width: 992px){
+    .title-before::before {
+      width: 60px;
+      height: 5px;
+    }
+  }
   .section-margin {
     @apply my-[80px] lg:my-[120px]
   }
