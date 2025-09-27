@@ -16,6 +16,7 @@ import { Highlighter } from "../ui/highlighter";
 import { MorphingText } from "../ui/morphing-text";
 
 import BeamBenefits from "../BeamBenefits";
+import { SplittingText } from "@/components/ui/shadcn-io/splitting-text";
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
