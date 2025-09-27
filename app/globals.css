@@ -14,13 +14,14 @@
   --color-secondary: #1A2451;
   --color-secondary-light: #39436F;
   --color-error: #E00505;
+  --text-outline-color:#D0A249;
 
    --space-container-min: 16px;    /* mobile gutter */
   --space-container-ideal: 4vw;   /* scales with viewport */
   --space-container-max: 40px;    /* desktop gutter cap */
 
 
-  --text-h1: clamp(2rem, 1.2083rem + 3.9583vw, 4.375rem);
+  --text-h1: clamp(2rem, 1.2083rem + 4.3583vw, 5.375rem);
   --text-h2: clamp(2rem, 0.7708rem + 3.3958vw, 3.6875rem);
   --text-subtitle: clamp(0.75rem, 0.6667rem + 0.4167vw, 1rem);
   --text-paragraph: clamp(1rem, 2.5vw, 1.25rem);
@@ -90,8 +91,8 @@
 
 @utility text-outline {
   color: transparent; /* hide fill, show only the stroke */
-  -webkit-text-stroke: var(--outline-width, 2px) var(--outline-color, var(--outline-color-default));
-  text-stroke: var(--outline-width, 2px) var(--outline-color, var(--outline-color-default)); /* harmless fallback */
+  -webkit-text-stroke: var(--outline-width, 2px) var(--text-outline-color, var(--outline-color-default));
+  text-stroke: var(--outline-width, 2px) var(--text-outline-color, var(--outline-color-default)); /* harmless fallback */
 }
 
 /* 3) Example non-typography utilities */
