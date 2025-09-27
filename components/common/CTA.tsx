@@ -12,6 +12,7 @@ type CTAProps = {
   textColor?: string; // default: from Tailwind classes
   hoverTextColor?: string; // default: white
   rippleColor?: string;
+  label: string;
 };
 
 export default function CTA({
@@ -24,6 +25,7 @@ export default function CTA({
   textColor,
   hoverTextColor,
   rippleColor,
+  label,
 }: CTAProps) {
   return (
     <div>
@@ -38,7 +40,7 @@ export default function CTA({
         borderColor={borderColor}
         textColor={textColor}
       >
-        ŽELIM DA SAZNAM VIŠE
+        {label}
       </RippleLinkButton>
       {disclaimerText && (
         <TextGenerateEffect className="" words={disclaimerText} />

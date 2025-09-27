@@ -58,9 +58,20 @@ export default function HeroSection() {
         fadeStop={100} // long soft feather
       > */}
       {/* your hero content here */}
-      <div className="container-wide mx-auto mb-24 max-w-[110rem] text-center">
-        <h1 className="text-h1 font-bold">
-          VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA
+      <div className="container-wide mx-auto max-w-[110rem] text-center">
+        <h1 className="text-outline">
+          <SplittingText
+            text="VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA"
+            type="words"
+            inView={true}
+            className="text-h1"
+            motionVariants={{
+              initial: { opacity: 0, x: 100 },
+              animate: { opacity: 1, x: 0 },
+              transition: { duration: 0.5 },
+              stagger: 0.1,
+            }}
+          />
         </h1>
 
         <p className="text-muted-foreground mx-auto mt-4 max-w-[70ch] text-lg text-pretty md:text-xl">
@@ -72,7 +83,8 @@ export default function HeroSection() {
         <div className="mt-8 flex justify-center">
           <CTA
             href="/contact"
-            rippleColor="var(--color-primary)"
+            label="Želim da saznam više"
+            rippleColor="var(--color-black)"
             disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
           />
         </div>
