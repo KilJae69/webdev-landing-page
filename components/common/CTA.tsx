@@ -44,7 +44,7 @@ export default function CTA({
     rootMargin: "50px 0px 50px 0px",
   });
   return (
-    <div ref={ref} className="w-[475px] max-w-full">
+    <div ref={ref} className=" max-w-full">
       <RippleLinkButton
         href={href}
         invert={invert}

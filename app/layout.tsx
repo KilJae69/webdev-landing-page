@@ -4,6 +4,7 @@ import { Roboto, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import Providers from "@/lib/providers";
 import Footer from "@/components/layout/footer";
+import Header from "@/components/layout/header";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -27,10 +28,11 @@ export default async function RootLayout({
   return (
     <html lang={"rs"}>
       <body
-        className={`${roboto.variable} ${robotoCondensed.variable} antialiased`}
+        className={`${roboto.variable} ${robotoCondensed.variable} antialiased relative`}
       >
         <NextIntlClientProvider>
           <Providers>
+            <Header/>
             <main>{children}</main>
             <Footer />
             <div id="modal-root"></div>

@@ -10,7 +10,7 @@ export function HeroDisplayTitle() {
   return (
     <h1
       className={cn(
-        "mx-auto max-w-[28ch] text-start font-black",
+        " text-start font-black",
         // tight, but not negative; prevents overlaps
         "leading-[1.06]",
         // responsive size (you already have text-h1; keep using it if you prefer)
@@ -25,7 +25,7 @@ export function HeroDisplayTitle() {
 
       {/* Row 2 */}
       <span className="block">
-        <span className="text-gradient">KROZ PRISUSTVO U</span>
+        <span className="text-gradient">KROZ PRISUSTVO U</span>{" "}
         <Highlighter action="underline" color="var(--color-primary)">
           <span className="text-gradient">MEDIJIMA</span>
         </Highlighter>
