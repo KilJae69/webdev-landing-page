@@ -2,6 +2,7 @@
 
 import { Highlighter } from "@/components/ui/highlighter";
 import { MorphingTextInline } from "@/components/ui/morphing-text-inline";
+import { TypingAnimation } from "@/components/ui/typing-animation";
 import { cn } from "@/lib/utils";
 
 function Token({
@@ -41,9 +42,7 @@ export function HeroDisplayTitle() {
       <span className="block">
         <Token>VIŠE&nbsp;</Token>
         <Token className="text-primary">
-          <MorphingTextInline
-            texts={["POVERENJA", "UPITA", "KLIJENATA"]}
-          />
+          <TypingAnimation>POVERENJA</TypingAnimation>
         </Token>
       </span>
 
