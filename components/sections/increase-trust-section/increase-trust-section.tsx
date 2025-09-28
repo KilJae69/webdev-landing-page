@@ -9,7 +9,7 @@ export default function IncreaseTrustSection() {
 
   return (
     <SpotlightCard
-      className="relative z-20 size-full bg-black" // <-- bg-black here
+      className="relative z-20 size-full bg-black"
       spotlightColor="rgba(208,162,73,1)"
       spotlightMidColor="rgba(0,0,0,0.1)"
       midStop={40}
@@ -22,9 +22,8 @@ export default function IncreaseTrustSection() {
           className="absolute mx-auto max-w-[1000px]"
           fill
         />{" "} */}
-        
-        <div className="container text-white">
 
+        <div className="container text-white">
           {/* Main Heading */}
           <div className="text-center text-white">
             <h2 className="text-h2 title-before title-before-white mb-3 uppercase">
@@ -37,7 +36,6 @@ export default function IncreaseTrustSection() {
           <div>
             <p>{t("IncreaseTrustSection.intro.q1")}</p>
           </div>
-
 
           {/* CTA PART */}
           <div className="mt-10 flex justify-center lg:mt-16">

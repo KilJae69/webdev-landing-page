@@ -24,7 +24,7 @@
   --text-h1: clamp(1rem, 1.2083rem + 3.3583vw, 5.375rem);
   --text-h2: clamp(2rem, 0.7708rem + 3.3958vw, 3.6875rem);
   --text-subtitle: clamp(0.75rem, 0.6667rem + 0.4167vw, 1rem);
-  --text-paragraph: clamp(1rem, 2.5vw, 1.25rem);
+  --text-paragraph: clamp(1rem, 2.5vw, 1.15rem);
   --animate-ripple: ripple var(--duration, 2s) ease calc(var(--i, 0) * 0.2s)
     infinite;
   --animate-marquee: marquee 20s infinite linear;

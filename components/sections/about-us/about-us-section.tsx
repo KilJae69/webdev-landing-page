@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import TeamMembersSwiper from "@/components/sections/about-us/team-members-swiper";
 import CTA from "@/components/common/CTA";
+import SectionHeading from "@/components/common/section-heading";
 
 export default function AboutUsSection() {
   const t = useTranslations();
@@ -8,12 +9,12 @@ export default function AboutUsSection() {
     <section className="section-margin">
       <div className="container">
         <div className="laptop:gap-[100px] relative grid gap-[50px] xl:grid-cols-[450px_1fr]">
-          <div className="sticky top-[50px] h-[300px] text-center xl:text-left">
-            <h2 className="text-h2 title-before title-before-left mb-3 uppercase">
-              {t("About.title")}
-            </h2>
-            <p className="text-gray-600 sm:text-lg">{t("About.subtitle")}</p>
-          </div>
+          <SectionHeading
+            title={t("About.title")}
+            className="title-before-left"
+            subtitle={t("About.subtitle")}
+            containerClassName="sticky top-[50px] h-[300px] text-center xl:text-left"
+          />
           <div className="max-w-full overflow-hidden">
             <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">
               Sa trenutno oko <strong>40 saradnika</strong>, jedanaest
