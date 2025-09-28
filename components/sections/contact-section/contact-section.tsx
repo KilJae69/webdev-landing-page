@@ -32,10 +32,13 @@ export default function ContactSection() {
   const t = useTranslations();
 
   return (
-    <section className="section-margin">
+    <section className="section-padding bg-linear bg-linear-25">
       <div className="container">
-        <SectionHeading title={t("ContactSection.title")} subtitle={t("ContactSection.subtitle")}/>
-        
+        <SectionHeading
+          title={t("ContactSection.title")}
+          subtitle={t("ContactSection.subtitle")}
+        />
+
         <DesktopLayout contactData={contactData} />
         <MobileLayout contactData={contactData} />
         <div className="flex justify-center xl:mt-[75px]">

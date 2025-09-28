@@ -32,33 +32,25 @@ export default function MediaPresenceSection() {
   const t = useTranslations();
 
   return (
-    <SpotlightCard
-      className="relative z-20 size-full bg-black"
-      spotlightColor="rgba(208,162,73,1)"
-      spotlightMidColor="rgba(0,0,0,0.1)"
-      midStop={40}
-      fadeStop={100}
-    >
-      <section className="section-margin">
-        <div className="container">
-          <SectionHeading
-            title={t("MediaPresence.title")}
-            subtitle={t("MediaPresence.subtitle")}
-            className="title-before-white"
-            containerClassName="text-white"
-          />
+    <section className="section-margin section-padding bg-black">
+      <div className="container">
+        <SectionHeading
+          title={t("MediaPresence.title")}
+          subtitle={t("MediaPresence.subtitle")}
+          className="title-before-white"
+          containerClassName="text-white"
+        />
 
-          <DesktopLayout data={contactData} />
-          <div className="flex justify-center xl:mt-[75px]">
-            <CTA
-              href="/contact"
-              label="Pošaljite upit za saradnju"
-              rippleColor="var(--color-black)"
-              disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
-            />
-          </div>
+        <DesktopLayout data={contactData} />
+        <div className="flex justify-center xl:mt-[75px]">
+          <CTA
+            href="/contact"
+            label="Pošaljite upit za saradnju"
+            rippleColor="var(--color-black)"
+            disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+          />
         </div>
-      </section>
-    </SpotlightCard>
+      </div>
+    </section>
   );
 }
