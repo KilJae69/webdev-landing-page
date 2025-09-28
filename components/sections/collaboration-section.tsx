@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import location3 from "@/public/images/location3.jpg";
+import location1 from "@/public/images/location.jpg";
 import AnimatedArrow from "@/components/sections/contact-section/animated-arrow";
 import SectionHeading from "@/components/common/section-heading";
 
@@ -58,7 +58,7 @@ export default function CollaborationSection() {
   return (
     <section className="section-margin section-padding relative overflow-hidden">
       <Image
-        src={location3}
+        src={location1}
         alt="location background"
         fill
         quality={20}
