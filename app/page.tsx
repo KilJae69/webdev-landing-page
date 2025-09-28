@@ -11,7 +11,7 @@ import MediaPresenceSection from "@/components/sections/media-presence/media-pre
 export default function Home() {
   return (
     <>
-      {/*<HeroSection />*/}
+      <HeroSection />
       {/*<CompanyInMediaSection />*/}
       {/*<IncreaseTrustSection />*/}
       <MediaPresenceSection />
