@@ -13,6 +13,14 @@ export default function AboutUsSection() {
               {t("About.title")}
             </h2>
             <p className="text-gray-600 sm:text-lg">{t("About.subtitle")}</p>
+            <div className="mt-[40] hidden justify-center xl:block">
+              <CTA
+                href="/contact"
+                label="Želim da saznam više"
+                rippleColor="var(--color-black)"
+                disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+              />
+            </div>
           </div>
           <div className="max-w-full overflow-hidden">
             <p className="text-paragraph mb-[15px] text-[1.05rem] leading-relaxed md:leading-8">
@@ -35,7 +43,7 @@ export default function AboutUsSection() {
               Pored toga, u našim sopstvenim izdanjima svakodnevno izveštavamo o
               trendovima i aktuelnim vestima iz sveta biznisa.
             </p>
-            <div className="flex justify-center xl:mt-[75px]">
+            <div className="mt-[40] flex justify-center xl:hidden">
               <CTA
                 href="/contact"
                 label="Želim da saznam više"
