@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import FaqAccordion from "@/components/common/faq-accordion";
+import SectionHeading from "@/components/common/section-heading";
 
 const faqData = [
   {
@@ -39,15 +40,11 @@ export default function FaqSection() {
   return (
     <section className="section-margin">
       <div className="container">
-        {/* Section Header */}
-        <div className="mb-12 text-center">
-          <h2 className="text-h2 title-before mb-3 uppercase">
-            {t("FAQ.title")}
-          </h2>
-          <p className="mx-auto max-w-4xl text-gray-600 sm:text-lg">
-            {t("FAQ.subtitle")}
-          </p>
-        </div>
+        <SectionHeading
+          title={t("FAQ.title")}
+          subtitle={t("FAQ.subtitle")}
+          containerClassName="mb-12"
+        />
         <FaqAccordion items={faqData} />
       </div>
     </section>

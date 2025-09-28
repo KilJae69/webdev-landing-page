@@ -3,29 +3,33 @@ import { cn } from "@/lib/utils";
 type SectionHeadingProps = {
   title: string;
   subtitle?: string;
+  containerClassName?: string;
   className?: string;
+  subtitleClassName?: string;
 };
 
 export default function SectionHeading({
   className,
   title,
   subtitle,
+  containerClassName,
+  subtitleClassName,
 }: SectionHeadingProps) {
   return (
-    <div className="text-center">
-      <h2
-        className={cn(
-          // base styles first
-          "text-h2 title-before mb-3 uppercase",
-          // color LAST so it overrides any color inside text-h2/title-before
-          className,
-        )}
-      >
+    <div className={cn("text-center", containerClassName)}>
+      <h2 className={cn("text-h2 title-before mb-3 uppercase", className)}>
         {title}
       </h2>
 
       {subtitle && (
-        <p className="mx-auto max-w-4xl text-gray-600 sm:text-lg">{subtitle}</p>
+        <p
+          className={cn(
+            "text-paragraph mx-auto max-w-4xl leading-relaxed md:leading-8",
+            subtitleClassName,
+          )}
+        >
+          {subtitle}
+        </p>
       )}
     </div>
   );

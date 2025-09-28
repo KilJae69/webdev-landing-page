@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import location3 from "@/public/images/location3.jpg";
 import AnimatedArrow from "@/components/sections/contact-section/animated-arrow";
+import SectionHeading from "@/components/common/section-heading";
 
 interface CollaborationItemType {
   id: number;
@@ -65,14 +66,12 @@ export default function CollaborationSection() {
       />
       <div className="linear-gradient-darker pointer-events-none absolute inset-0 z-10 h-full w-full" />
       <div className="relative z-20 container">
-        <div className="text-center text-white">
-          <h2 className="text-h2 title-before title-before-white mb-3 text-white uppercase">
-            {t("Collaboration.title")}
-          </h2>
-          <p className="mx-auto max-w-4xl text-white sm:text-lg">
-            {t("Collaboration.subtitle")}
-          </p>
-        </div>
+        <SectionHeading
+          title={t("Collaboration.title")}
+          className="title-before-white"
+          subtitle={t("Collaboration.subtitle")}
+          containerClassName="text-white"
+        />
         <div className="mt-[50px]">
           {data.map((item, index) => (
             <div key={item.id} className="mx-auto max-w-2xl">
