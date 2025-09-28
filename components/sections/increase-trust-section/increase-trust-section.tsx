@@ -31,7 +31,7 @@ export default function IncreaseTrustSection() {
 
   return (
     <SpotlightCard
-      className="relative z-20 size-full bg-black" // <-- bg-black here
+      className="relative z-20 size-full bg-black"
       spotlightColor="rgba(208,162,73,1)"
       spotlightMidColor="rgba(0,0,0,0.1)"
       midStop={40}

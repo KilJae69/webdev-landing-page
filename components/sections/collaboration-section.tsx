@@ -47,7 +47,7 @@ const CollaborationCard = ({ item }: { item: CollaborationItemType }) => {
       </div>
       <div>
         <h3 className="pb-2 text-xl font-bold lg:text-2xl">{item.title}</h3>
-        <p>{item.desc}</p>
+        <p className="text-lg">{item.desc}</p>
       </div>
     </div>
   );
@@ -56,7 +56,7 @@ const CollaborationCard = ({ item }: { item: CollaborationItemType }) => {
 export default function CollaborationSection() {
   const t = useTranslations();
   return (
-    <section className="section-margin relative py-[80px] lg:py-[120px]">
+    <section className="relative overflow-hidden py-[80px] lg:py-[120px]">
       <Image
         src={location3}
         alt="location background"

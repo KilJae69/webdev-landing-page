@@ -82,5 +82,9 @@
       "label": "PRIJAVITE SE ZA BESPLATNE KONSULTACIJE",
       "disclaimer": "Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
     }
+  },
+  "MediaPresence": {
+    "title": "VIŠE UPITA ZAHVALJUJUĆI MEDIJSKOJ PRISUTNOSTI",
+    "subtitle": "Kada bolje razmislite — kako potencijalni klijent dolazi do Vas?\nKroz medijsku prisutnost povećavate poverenje svojih klijenata i primate više upita."
   }
 }
