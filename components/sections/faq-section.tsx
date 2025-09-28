@@ -38,7 +38,7 @@ const faqData = [
 export default function FaqSection() {
   const t = useTranslations();
   return (
-    <section className="section-margin">
+    <section className="section-padding bg-linear bg-linear-25">
       <div className="container">
         <SectionHeading
           title={t("FAQ.title")}

@@ -58,7 +58,7 @@ export default function LocationGallery() {
                       className="group relative h-[150px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]"
                     >
                       <Image
-                        src={image.import} // Use the original import for Next.js Image
+                        src={image.import}
                         alt={image.alt}
                         fill
                         className="h-full w-full object-cover transition-transform duration-300 will-change-transform group-hover:scale-105"
@@ -71,15 +71,15 @@ export default function LocationGallery() {
           </div>
         </GalleryComponent>
       ) : (
-        <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full grid-cols-3">
           {galleryItems.map((image, index) => (
             <div key={index} className="w-full">
-              <div className="group relative h-[200px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]">
+              <div className="group relative h-[150px] w-full cursor-pointer overflow-hidden sm:h-[250px] lg:h-[300px]">
                 <Image
-                  src={image.import} // Use the original import for Next.js Image
+                  src={image.import}
                   alt={image.alt}
                   fill
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-300 will-change-transform group-hover:scale-105"
                 />
               </div>
             </div>

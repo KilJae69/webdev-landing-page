@@ -1,4 +1,3 @@
-import { CometCard } from "@/components/ui/comet-card";
 import AnimatedArrow from "@/components/sections/contact-section/animated-arrow";
 import MediaCard, {
   MediaCardItem,
@@ -7,12 +6,10 @@ import MediaCard, {
 export default function DesktopLayout({ data }: { data: MediaCardItem[] }) {
   return (
     <div className="mt-[75px] hidden xl:block">
-      <div className="grid grid-cols-3 items-center gap-[150px]">
+      <div className="grid grid-cols-3 items-stretch gap-[150px]">
         {data.map((item, index) => (
           <div key={item.id} className="relative">
-            <CometCard>
-              <MediaCard item={item} />
-            </CometCard>
+            <MediaCard item={item} key={item.id} />
 
             {/* Arrow between cards (not after the last card) */}
             {index < data.length - 1 && (
