@@ -52,13 +52,13 @@ interface TeamMemberProps {
 
 const TeamMember: React.FC<TeamMemberProps> = ({ member }) => {
   return (
-    <div className="my-[15px] overflow-hidden rounded-lg bg-white shadow transition-transform">
-      <div className="relative h-[240px] w-full">
+    <div className="group my-[15px] rounded-lg bg-white shadow">
+      <div className="relative h-[240px] w-full overflow-hidden rounded-t-lg">
         <Image
           src={member.image}
           alt={member.name}
           fill
-          className="object-cover"
+          className="object-cover transition-transform will-change-transform group-hover:scale-105"
         />
       </div>
       <div className="p-4 text-center">
