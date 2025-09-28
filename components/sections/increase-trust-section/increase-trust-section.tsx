@@ -38,12 +38,19 @@ export default function IncreaseTrustSection() {
       fadeStop={100}
     >
       <section className="section-padding relative">
-        {/* <Image
-          src="/images/handshake-trans.png"
-          alt="Rukovanje"
-          className="absolute mx-auto max-w-[1000px]"
-          fill
-        />{" "} */}
+       <div className="absolute inset-0 -z-10">
+    <Image
+      src="/images/handshake-trans.png"
+      alt="Rukovanje"
+      fill
+      className="object-cover blur-xl"
+      priority
+    />
+    {/* darken it */}
+    <div className="absolute inset-0 bg-black/60" aria-hidden />
+    {/* or, for a softer vignette: */}
+    {/* <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" aria-hidden /> */}
+  </div>
 
         <div className="container text-white">
           {/* Main Heading */}
