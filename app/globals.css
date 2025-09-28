@@ -180,15 +180,21 @@
   .title-before:hover::before {
     width: 100%;
   }
+  .title-before-left::before {
+    left: 0;
+    transform: translateX(0);
+  }
   @media (max-width: 992px){
     .title-before::before {
       width: 60px;
       height: 5px;
     }
   }
-  .title-before-left::before {
-    left: 0;
-    transform: translateX(0);
+  @media (max-width: 1200px){
+    .title-before-left::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
   }
 
   .section-margin {

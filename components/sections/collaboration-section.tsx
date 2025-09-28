@@ -40,10 +40,12 @@ const CollaborationCard = ({ item }: { item: CollaborationItemType }) => {
   return (
     <div className="flex items-start justify-start gap-[20px] text-left text-white">
       <div className="bg-primary flex h-[40px] min-w-[40px] items-center justify-center rounded">
-        <span className="font-heading text-2xl font-black">{item.id}</span>
+        <span className="font-heading text-xl font-black lg:text-2xl">
+          {item.id}
+        </span>
       </div>
       <div>
-        <h3 className="pb-2 text-2xl font-bold">{item.title}</h3>
+        <h3 className="pb-2 text-xl font-bold lg:text-2xl">{item.title}</h3>
         <p>{item.desc}</p>
       </div>
     </div>

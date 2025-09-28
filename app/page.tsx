@@ -4,7 +4,7 @@ import ContactSection from "@/components/sections/contact-section/contact-sectio
 import OurLocationSection from "@/components/sections/location-section/our-location-section";
 import CompanyInMediaSection from "@/components/sections/your-company-section/company-in-media-section";
 import CollaborationSection from "@/components/sections/collaboration-section";
-import AboutUsSection from "@/components/sections/about-us-section";
+import AboutUsSection from "@/components/sections/about-us/about-us-section";
 import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section";
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <HeroSection />
       <CompanyInMediaSection />
-      <IncreaseTrustSection/>
+      <IncreaseTrustSection />
       <AboutUsSection />
       <CollaborationSection />
       <ContactSection />

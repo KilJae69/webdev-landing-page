@@ -8,12 +8,9 @@ import { CheckCircle2, Newspaper, Megaphone } from "lucide-react";
 import { FadeIn, FadeInStagger } from "@/components/common/FadeIn";
 import { FeatureItem } from "./feature-item";
 
-
-
-
 export default function CompanyInMediaSection() {
   const t = useTranslations();
-   const features = [
+  const features = [
     {
       Icon: Newspaper,
       title: t("CompanyInMediaSection.bullets.expert.title"),
@@ -39,11 +36,11 @@ export default function CompanyInMediaSection() {
       />
 
       {/* Content */}
-      <div className="grid mt-12 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left: copy */}
         <FadeInStagger className="lg:col-span-7">
           <FadeIn direction="right">
-            <p className="text-muted-foreground  text-[1.05rem] leading-relaxed text-paragraph md:leading-8">
+            <p className="text-paragraph text-[1.05rem] leading-relaxed md:leading-8">
               {t("CompanyInMediaSection.intro")}
             </p>
           </FadeIn>
@@ -51,7 +48,7 @@ export default function CompanyInMediaSection() {
           {/* Divider */}
           <div className="bg-border/60 my-6 h-px w-full" />
 
-         <ul className="space-y-6 lg:space-y-10">
+          <ul className="space-y-6 lg:space-y-10">
             {features.map((f) => (
               <FeatureItem
                 key={f.title}
