@@ -60,6 +60,22 @@
   --breakpoint-xl: 1200px;
   --breakpoint-laptop: 1450px;
   --breakpoint-fullhd: 1921px;
+
+  /* Aurora BG Styles*/
+
+   --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position:
+        50% 50%,
+        50% 50%;
+    }
+    to {
+      background-position:
+        350% 50%,
+        350% 50%;
+    }
+  }
 }
 
 /* OSNOVNI STILOVI */
@@ -107,7 +123,7 @@
 
 /* 3) Example non-typography utilities */
 @utility text-gradient {
-  @apply bg-gradient-to-tr from-[var(--color-primary)] via-[var(--color-primary-light)] to-[var(--color-primary-lighter)] bg-clip-text text-transparent;
+  @apply bg-gradient-to-tr from-white via-gray-300 to-white bg-clip-text text-transparent;
 }
 
 

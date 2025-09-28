@@ -6,11 +6,12 @@ import { useMediaPredicate } from "react-media-hook";
 import CTA from "../../common/CTA";
 
 import BeamBenefits from "../../BeamBenefits";
-import { FadeIn } from "../../common/FadeIn";
 
-import { MorphingText } from "../../ui/morphing-text";
+
+
 import { Highlighter } from "../../ui/highlighter";
 import { HeroDisplayTitle } from "./hero-display-title";
+import { AuroraBackground } from "@/components/ui/aurora-background";
 
 const SpotlightCard = dynamic(() => import("@/components/ui/spotlight-card"), {
   ssr: false,
@@ -39,22 +40,18 @@ export default function HeroSection() {
   // if (!canHover || reduceMotion) return StaticHero;
 
   return (
+    <AuroraBackground>
     <section
       id="hero"
-      className="bg-hero relative isolate grid min-h-screen w-full px-4 pt-24 pb-[300px] lg:pt-38 lg:pb-[380px]"
+      className=" relative isolate grid min-h-screen w-full px-4 pt-24 pb-[300px] lg:pt-38 lg:pb-[380px]"
     >
-      {/* <SpotlightCard
-        className="size-full"
-        spotlightColor="rgba(208,162,73,1)" // peach core
-        spotlightMidColor="rgba(0,0,0,0.1)" // blue band
-        midStop={40} // start the blue fairly close to center
-        fadeStop={100} // long soft feather
-      > */}
+
+     
       {/* your hero content here */}
       <div className="container-wide mx-auto max-w-[110rem] text-center">
       <HeroDisplayTitle/>
 
-        <p className="text-muted-foreground mx-auto mt-4 max-w-[70ch] text-lg text-pretty md:text-2xl">
+        <p className="text-white mx-auto mt-4 max-w-[70ch] text-lg text-pretty md:text-2xl">
           Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije – za
           veću vidljivost, maksimalnu prepoznatljivost i besprekornu poslovnu
           reputaciju.
@@ -70,7 +67,7 @@ export default function HeroSection() {
         </div>
 
         {/* Benefits (secondary info below the fold of hero) */}
-        <FadeIn className="absolute right-0 bottom-0 left-0 w-full bg-black/20 pt-2 pb-6 lg:py-6">
+        <div className="absolute right-0 bottom-0 left-0 w-full bg-black/20 pt-2 pb-6 lg:py-6">
           <h2 className="mb-6 px-4 font-semibold text-lg text-white lg:text-3xl">
             <Highlighter action="underline" color="var(--color-primary)">
               Šta medijska prisutnost donosi Vašem biznisu?
@@ -78,9 +75,10 @@ export default function HeroSection() {
           </h2>
 
           <BeamBenefits />
-        </FadeIn>
+        </div>
       </div>
-      {/* </SpotlightCard> */}
+     
     </section>
+      </AuroraBackground>
   );
 }
