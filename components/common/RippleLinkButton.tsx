@@ -108,10 +108,10 @@ export default function RippleLinkButton({
       onPointerUp={removeRipple}
       onPointerLeave={removeRipple}
       className={cn(
-        `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden border px-6 py-5 text-[1.2rem] font-bold tracking-wider uppercase shadow-md transition duration-[600ms]`,
+        `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden rounded px-6 py-5 text-center font-bold tracking-wider uppercase shadow-md transition duration-[600ms] lg:text-[1.2rem]`,
         invert
-          ? "text-primary-accent border-white bg-white"
-          : "bg-primary border-primary text-primary-accent text-white hover:border-black",
+          ? "text-primary-accent bg-white"
+          : "bg-primary text-primary-accent text-white",
         // keep Tailwind fallbacks; CSS vars below will override if provided
         className,
       )}

@@ -11,7 +11,7 @@ const ContactCard = ({ item }: { item: ContactCardItem }) => {
   return (
     <div
       className={cn(
-        "laptop:px-[60px] laptop:py-[40px] laptop:h-[310px] flex h-[250px] max-w-[360px] flex-col px-[30px] py-[20px] text-center shadow-2xl xl:h-[250px] xl:max-w-full xl:shadow-none",
+        "laptop:px-[60px] laptop:py-[40px] laptop:h-[310px] flex h-[250px] max-w-[360px] flex-col rounded px-[30px] py-[20px] text-center shadow-2xl xl:h-[250px] xl:max-w-full xl:shadow-none",
         item.id === 2 ? "bg-white text-black" : "bg-black text-white",
       )}
     >

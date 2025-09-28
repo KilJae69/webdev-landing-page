@@ -13,7 +13,7 @@ export default function AboutUsSection() {
             title={t("About.title")}
             className="title-before-left"
             subtitle={t("About.subtitle")}
-            containerClassName="sticky top-[50px] h-[300px] text-center xl:text-left"
+            containerClassName="xl:sticky xl:top-[50px] xl:h-[300px] text-center xl:text-left"
           />
           <div className="max-w-full overflow-hidden">
             <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">

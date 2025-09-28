@@ -56,7 +56,7 @@ const CollaborationCard = ({ item }: { item: CollaborationItemType }) => {
 export default function CollaborationSection() {
   const t = useTranslations();
   return (
-    <section className="relative overflow-hidden py-[80px] lg:py-[120px]">
+    <section className="section-margin section-padding relative overflow-hidden">
       <Image
         src={location3}
         alt="location background"

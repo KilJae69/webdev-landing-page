@@ -1,10 +1,21 @@
-import { TextGenerateEffect } from "../ui/text-generate-effect";
+"use client";
 import RippleLinkButton from "./RippleLinkButton";
+import dynamic from "next/dynamic";
+import useLazyLoad from "@/hooks/use-lazy-load";
 
+const TextGenerateEffect = dynamic(
+  () =>
+    import("@/components//ui/text-generate-effect").then(
+      (mod) => mod.TextGenerateEffect,
+    ),
+  {
+    ssr: false,
+  },
+);
 type CTAProps = {
   href: string;
   disclaimerText?: string;
-  disclaimerTextColor?:string;
+  disclaimerClassname?: string;
   invert?: boolean;
 
   bgColor?: string; // default: from Tailwind classes
@@ -18,7 +29,7 @@ type CTAProps = {
 
 export default function CTA({
   disclaimerText,
-  disclaimerTextColor,
+  disclaimerClassname,
   href,
   invert,
   bgColor,
@@ -29,8 +40,11 @@ export default function CTA({
   rippleColor,
   label,
 }: CTAProps) {
+  const { ref, isInView } = useLazyLoad({
+    rootMargin: "50px 0px 50px 0px",
+  });
   return (
-    <div>
+    <div ref={ref} className="w-[475px] max-w-full">
       <RippleLinkButton
         href={href}
         invert={invert}
@@ -44,9 +58,14 @@ export default function CTA({
       >
         {label}
       </RippleLinkButton>
-      {disclaimerText && (
-        <TextGenerateEffect className={disclaimerTextColor} words={disclaimerText} />
-      )}
+      <div className="flex h-[70px] items-end justify-center text-center sm:h-[40px]">
+        {disclaimerText && isInView && (
+          <TextGenerateEffect
+            className={disclaimerClassname}
+            words={disclaimerText}
+          />
+        )}
+      </div>
     </div>
   );
 }

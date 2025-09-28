@@ -5,25 +5,24 @@ import icoPrijava from "@/public/ico_prijava.svg";
 import CTA from "@/components/common/CTA";
 import SectionHeading from "@/components/common/section-heading";
 import DesktopLayout from "@/components/sections/media-presence/desktop-layout";
-import SpotlightCard from "@/components/ui/spotlight-card";
+import MobileLayout from "@/components/sections/media-presence/mobile-layout";
 
-const contactData = [
+const mediaData = [
   {
     id: 1,
-    title: "Prijava",
-    text: "U prvom koraku popunjavate formular kako bismo se što bolje pripremili za razgovor.",
+    title:
+      "Potencijalni klijenti istražuju i informišu se pre nego što stupe u kontakt s Vama.",
     icon: icoPrijava,
   },
   {
     id: 2,
-    title: "Analiza potencijala za medijsku prisutnost",
-    text: "U drugom koraku zajedno procenjujemo da li Vaš biznis ima potencijal da se plasira u medije.",
+    title:
+      "Ako pronađu pozitivne članke o Vama ili Vašem biznisu u stručnim i vodećim medijima, to im uliva dodatno poverenje.",
     icon: icoAnaliza,
   },
   {
     id: 3,
-    title: "Strategija",
-    text: "U trećem koraku razgovaramo o tome kako na najbolji način predstaviti Vašu ponudu i biznis u medijima.",
+    title: "Kada se uvere u Vašu stručnost, postaju Vašu klijenti.",
     icon: icoStrategija,
   },
 ];
@@ -41,13 +40,31 @@ export default function MediaPresenceSection() {
           containerClassName="text-white"
         />
 
-        <DesktopLayout data={contactData} />
-        <div className="flex justify-center xl:mt-[75px]">
+        <DesktopLayout data={mediaData} />
+        <MobileLayout data={mediaData} />
+
+        <div className="mt-[40px] text-white xl:mt-[75px]">
+          <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">
+            Ako ste prisutni u medijima koje Vaša ciljna grupa prati — i to kroz
+            pozitivne izveštaje — dobićete više upita. Istovremeno, biće Vam
+            potrebno znatno manje truda da prevaziđete primedbe, jer su ti
+            potencijalni klijenti već uvereni u Vašu vrednost.
+          </p>
+          <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">
+            Prijavite se sada za besplatan uvodni razgovor sa jednim od naših
+            stručnjaka za reputacioni menadžment i saznajte kako Vam možemo
+            pomoći da dospete u medije i izgradite veće poverenje kod svojih
+            klijenata.
+          </p>
+        </div>
+        <div className="mt-[40px] flex justify-center xl:mt-[75px]">
           <CTA
             href="/contact"
             label="Pošaljite upit za saradnju"
-            rippleColor="var(--color-black)"
+            rippleColor="var(--color-white)"
+            hoverTextColor="var-(color-black)"
             disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+            disclaimerClassname="text-white"
           />
         </div>
       </div>

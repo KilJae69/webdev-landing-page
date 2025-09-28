@@ -32,7 +32,7 @@ export default function ContactSection() {
   const t = useTranslations();
 
   return (
-    <section className="section-padding bg-linear bg-linear-25">
+    <section className="section-margin">
       <div className="container">
         <SectionHeading
           title={t("ContactSection.title")}

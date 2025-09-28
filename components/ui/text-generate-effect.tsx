@@ -7,7 +7,7 @@ export const TextGenerateEffect = ({
   words,
   className,
   filter = true,
-  duration = 0.5,
+  duration = 0.3,
 }: {
   words: string;
   className?: string;
@@ -25,8 +25,8 @@ export const TextGenerateEffect = ({
       },
       {
         duration: duration ? duration : 1,
-        delay: stagger(0.2),
-      }
+        delay: stagger(0.1),
+      },
     );
   }, [scope.current]);
 
@@ -37,7 +37,7 @@ export const TextGenerateEffect = ({
           return (
             <m.span
               key={word + idx}
-              className="  opacity-0"
+              className="opacity-0"
               style={{
                 filter: filter ? "blur(10px)" : "none",
               }}
@@ -51,12 +51,8 @@ export const TextGenerateEffect = ({
   };
 
   return (
-    <div className={cn("font-bold", className)}>
-      <div className="mt-4">
-        <div className="    leading-snug tracking-wide">
-          {renderWords()}
-        </div>
-      </div>
+    <div className={cn("leading-snug font-bold tracking-wide", className)}>
+      {renderWords()}
     </div>
   );
 };

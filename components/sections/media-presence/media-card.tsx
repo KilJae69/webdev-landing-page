@@ -3,7 +3,6 @@ import Image, { StaticImageData } from "next/image";
 export interface MediaCardItem {
   id: number;
   title: string;
-  text: string;
   icon: StaticImageData;
 }
 
@@ -11,10 +10,10 @@ const MediaCard = ({ item }: { item: MediaCardItem }) => {
   return (
     <div
       className={cn(
-        "laptop:px-[60px] laptop:py-[40px] laptop:h-[310px] flex h-[250px] max-w-[360px] flex-col bg-white px-[30px] py-[20px] text-center text-black shadow-2xl xl:h-[250px] xl:max-w-full xl:shadow-none",
+        "laptop:px-[50px] relative h-full min-h-[200px] max-w-[360px] rounded bg-white px-[20px] pt-[50px] pb-[25px] text-center text-black xl:min-h-full xl:max-w-full",
       )}
     >
-      <div className="bg-primary mx-auto mb-[15px] flex h-[60px] w-[60px] items-center justify-center rounded-full">
+      <div className="bg-primary absolute -top-[30px] left-1/2 flex h-[60px] w-[60px] -translate-x-[50%] items-center justify-center rounded-full">
         <Image
           src={item.icon}
           alt={item.title}
@@ -24,10 +23,9 @@ const MediaCard = ({ item }: { item: MediaCardItem }) => {
         />
       </div>
 
-      <h3 className="laptop:text-2xl mb-[15px] text-xl leading-tight font-bold">
+      <h3 className="leading font-body laptop:text-xl text-lg font-black">
         {item.title}
       </h3>
-      <p className="laptop:text-lg leading-tight font-light">{item.text}</p>
     </div>
   );
 };
