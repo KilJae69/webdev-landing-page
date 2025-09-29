@@ -15,11 +15,12 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      
-      <CompanyInMediaSection /> 
-      <UsInMediaSection/>
-     {/* <IncreaseTrustSection/> */}
-     <TurningClientsSection/>
+
+      <CompanyInMediaSection />
+      <IncreaseTrustSection />
+      <UsInMediaSection />
+
+      <TurningClientsSection />
       <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />
