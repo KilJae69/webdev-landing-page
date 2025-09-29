@@ -37,7 +37,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
               delay: item.id * 0.1,
               ease: "easeOut",
             }}
-            className="rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md"
+            className="rounded-lg bg-white shadow-sm transition-shadow duration-300 hover:shadow-md"
           >
             {/* Question */}
             <button

@@ -24,7 +24,7 @@ export default function Footer() {
     <footer ref={ref} className="xs:pt-[25px] bg-black pb-[25px]">
       <div className="container-wide">
         <div className="h-[200px] overflow-hidden">
-          {isInView && <TextHoverEffect text="AVELON" />}
+          {isInView && <TextHoverEffect />}
         </div>
         <SocialRowDesktop />
         <CopyrightRow />
