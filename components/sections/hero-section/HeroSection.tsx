@@ -13,7 +13,7 @@ export default function HeroSection() {
     <AuroraBackground>
       <section
         id="hero"
-        className="relative isolate grid min-h-screen w-full pt-24 pb-[300px] lg:pt-38 lg:pb-[380px]"
+        className="relative isolate overflow-hidden grid min-h-[100dvh] w-full pt-24 pb-[300px] lg:pt-38 lg:pb-[380px]"
       >
         {/* your hero content here */}
         <div className="container-wide mx-auto flex  min-h-[100dvh]  lg:min-h-auto ">
