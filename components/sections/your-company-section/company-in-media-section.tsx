@@ -31,7 +31,7 @@ export default function CompanyInMediaSection() {
   ];
 
   return (
-    <section className="section-padding bg-linear bg-linear-25">
+    <section className="section-padding">
       <div className="container">
         <div className="laptop:gap-[100px] relative grid gap-[50px] xl:grid-cols-[450px_1fr]">
           <SectionHeading
@@ -43,28 +43,26 @@ export default function CompanyInMediaSection() {
 
           <div className="max-w-full space-y-8 overflow-hidden">
             {/* Content */}
-                {/* <Image src={"/images/bussines-in-media.jpg"} width={800} height={600} alt="Media biznis"/> */}
-                <ClippedImage/>
+            {/* <Image src={"/images/bussines-in-media.jpg"} width={800} height={600} alt="Media biznis"/> */}
+            <ClippedImage />
 
-              <p className="text-paragraph  leading-relaxed md:leading-8">
-                {t("CompanyInMediaSection.intro")}
-              </p>
+            <p className="text-paragraph leading-relaxed md:leading-8">
+              {t("CompanyInMediaSection.intro")}
+            </p>
 
-              {/* Divider */}
-              <div className="line-loading w-full h-[2px] bg-primary" />
+            {/* Divider */}
+            <div className="line-loading bg-primary h-[2px] w-full" />
 
-              <ul className="space-y-6 lg:space-y-10">
-                {features.map((f) => (
-                  <FeatureItem
-                    key={f.title}
-                    Icon={f.Icon}
-                    title={f.title}
-                    body={f.body}
-                  />
-                ))}
-              </ul>
-
-          
+            <ul className="space-y-6 lg:space-y-10">
+              {features.map((f) => (
+                <FeatureItem
+                  key={f.title}
+                  Icon={f.Icon}
+                  title={f.title}
+                  body={f.body}
+                />
+              ))}
+            </ul>
 
             {/* CTA */}
             <div className="mt-10 flex justify-center lg:mt-16">
