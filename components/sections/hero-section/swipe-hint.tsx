@@ -1,17 +1,14 @@
 export default function SwipeHint() {
   return (
     <div
-      className="
-        pointer-events-none absolute -top-7 left-1/2 z-30 -translate-x-1/2
-        lg:hidden text-white/70
-      "
+      className="pointer-events-none absolute -top-10 left-1/2 z-30 -translate-x-1/2 text-white/70 lg:hidden"
       aria-hidden="true"
     >
       <div className="rounded-full bg-black/20 px-2.5 py-1 backdrop-blur-sm">
         <div className="flex items-center gap-1.5">
           {/* left chevrons */}
           <svg
-            className="size-3 opacity-80 animate-[hint-left_1.6s_ease-in-out_infinite] motion-reduce:animate-none"
+            className="size-3 animate-[hint-left_1.6s_ease-in-out_infinite] opacity-80 motion-reduce:animate-none"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -28,7 +25,7 @@ export default function SwipeHint() {
 
           {/* right chevrons */}
           <svg
-            className="size-3 opacity-80 animate-[hint-right_1.6s_ease-in-out_infinite] motion-reduce:animate-none"
+            className="size-3 animate-[hint-right_1.6s_ease-in-out_infinite] opacity-80 motion-reduce:animate-none"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

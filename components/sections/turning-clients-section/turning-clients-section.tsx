@@ -28,65 +28,68 @@ export default function TurningClientsSection() {
   const [activeStep, setActiveStep] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const previousStepRef = useRef(0);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"]
+    offset: ["start start", "end start"],
   });
 
   // Memoize steps to prevent recreating on every render
-  const steps = useMemo((): Step[] => [
-    {
-      id: "step-1",
-      numeral: "1",
-      title: t("TurningClientsSection.mainReasons.reason1.title"),
-      body: (
-        <p className="text-pretty">
-          {t("TurningClientsSection.mainReasons.reason1.explaination")}
-        </p>
-      ),
-      Icon: EyeOff,
-    },
-    {
-      id: "step-2",
-      numeral: "2",
-      title: t("TurningClientsSection.mainReasons.reason2.title"),
-      body: (
-        <p className="text-pretty">
-          {t("TurningClientsSection.mainReasons.reason2.explaination")}
-        </p>
-      ),
-      Icon: FileSearch,
-    },
-    {
-      id: "step-3",
-      numeral: "3",
-      title: t("TurningClientsSection.mainReasons.reason3.title"),
-      body: (
-        <p className="text-pretty">
-          {t("TurningClientsSection.mainReasons.reason3.explaination")}
-        </p>
-      ),
-      Icon: Award,
-    },
-    {
-      id: "step-4",
-      numeral: "✓",
-      title: t("TurningClientsSection.conclusion.title"),
-      body: (
-        <p className="text-pretty">
-          {t("TurningClientsSection.conclusion.explaination")}
-        </p>
-      ),
-      Icon: Handshake,
-    },
-  ], [t]);
+  const steps = useMemo(
+    (): Step[] => [
+      {
+        id: "step-1",
+        numeral: "1",
+        title: t("TurningClientsSection.mainReasons.reason1.title"),
+        body: (
+          <p className="text-pretty">
+            {t("TurningClientsSection.mainReasons.reason1.explaination")}
+          </p>
+        ),
+        Icon: EyeOff,
+      },
+      {
+        id: "step-2",
+        numeral: "2",
+        title: t("TurningClientsSection.mainReasons.reason2.title"),
+        body: (
+          <p className="text-pretty">
+            {t("TurningClientsSection.mainReasons.reason2.explaination")}
+          </p>
+        ),
+        Icon: FileSearch,
+      },
+      {
+        id: "step-3",
+        numeral: "3",
+        title: t("TurningClientsSection.mainReasons.reason3.title"),
+        body: (
+          <p className="text-pretty">
+            {t("TurningClientsSection.mainReasons.reason3.explaination")}
+          </p>
+        ),
+        Icon: Award,
+      },
+      {
+        id: "step-4",
+        numeral: "✓",
+        title: t("TurningClientsSection.conclusion.title"),
+        body: (
+          <p className="text-pretty">
+            {t("TurningClientsSection.conclusion.explaination")}
+          </p>
+        ),
+        Icon: Handshake,
+      },
+    ],
+    [t],
+  );
 
   // Memoize breakpoints calculation
-  const breakpoints = useMemo(() => 
-    steps.map((_, index) => index / steps.length), 
+  const breakpoints = useMemo(
+    () => steps.map((_, index) => index / steps.length),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [steps.length]
+    [steps.length],
   );
 
   // Update active step based on scroll progress
@@ -100,9 +103,9 @@ export default function TurningClientsSection() {
           }
           return acc;
         },
-        0
+        0,
       );
-      
+
       // Only update if step actually changed
       if (closestBreakpointIndex !== activeStep) {
         previousStepRef.current = activeStep;
@@ -129,14 +132,14 @@ export default function TurningClientsSection() {
       scale: 0.8,
       opacity: 0,
       rotateY: isGoingUp ? 90 : -90,
-    })
+    }),
   };
 
   // Determine scroll direction for animation
   const isGoingUp = previousStepRef.current > activeStep;
 
   return (
-    <section className="section-padding bg-linear bg-linear-25">
+    <section className="section-padding">
       <div className="container">
         <SectionHeading
           title={t("TurningClientsSection.title")}
@@ -148,7 +151,7 @@ export default function TurningClientsSection() {
           {/* Sticky left block with animated content */}
           <div className="top-24 hidden shrink-0 md:sticky md:block">
             <div
-              className="bg-primary/90 my-12 flex aspect-square size-20 items-center justify-center rounded text-white shadow-md overflow-hidden"
+              className="bg-primary/90 my-12 flex aspect-square size-20 items-center justify-center overflow-hidden rounded text-white shadow-md"
               role="status"
               aria-live="polite"
               aria-atomic="true"
@@ -166,7 +169,7 @@ export default function TurningClientsSection() {
                     type: "spring",
                     stiffness: 300,
                     damping: 20,
-                    duration: 0.5
+                    duration: 0.5,
                   }}
                 >
                   {steps[activeStep]?.numeral ?? "1"}
@@ -176,10 +179,7 @@ export default function TurningClientsSection() {
           </div>
 
           {/* Right content column */}
-          <div 
-            ref={containerRef}
-            className="w-full max-w-3xl py-2"
-          >
+          <div ref={containerRef} className="w-full max-w-3xl py-2">
             <div className="space-y-6 md:space-y-12">
               {steps.map((step, index) => (
                 <div key={step.id} className="flex flex-col items-center">
@@ -189,7 +189,6 @@ export default function TurningClientsSection() {
                       "scroll-mt-36",
                       "flex flex-col items-center text-center transition-opacity duration-200",
                     )}
-                   
                   >
                     <div className="mb-4">
                       <m.span
@@ -214,16 +213,13 @@ export default function TurningClientsSection() {
                   {/* Arrow between cards */}
                   {index < steps.length - 1 && (
                     <div className="mt-6 md:mt-12">
-                      <AnimatedArrow
-                        delay={index * 0.6}
-                        isVertical={true}
-                      />
+                      <AnimatedArrow delay={index * 0.6} isVertical={true} />
                     </div>
                   )}
                 </div>
               ))}
             </div>
-            <div className="flex mt-8 justify-center ">
+            <div className="mt-8 flex justify-center">
               <CTA
                 href="/contact"
                 label="Pošaljite upit za saradnju"
