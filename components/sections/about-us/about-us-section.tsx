@@ -19,7 +19,7 @@ export default function AboutUsSection() {
             <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">
               Sa trenutno oko <strong>40 saradnika</strong>, jedanaest
               sopstvenih magazina i kontaktima sa više od
-              <strong> 70 novinara </strong>
+              <strong> 40 novinara </strong>
               najpoznatijih medija u regiji,
               <strong> Avelon Reputation Management</strong> se već sada
               profilisao kao centralna adresa za razne biznise, eksperte, mala i

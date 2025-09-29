@@ -19,7 +19,7 @@ export default function HeroSection() {
         <div className="container-wide mx-auto flex flex-col items-start xl:flex-row">
           <HeroDisplayTitle />
 
-          <div className="mt-8 lg:pl-8">
+          <div className="mt-8 xl:pl-8">
             <p className="text-md xs:text-xl laptop:text-2xl laptop:leading-8 mx-auto max-w-3xl text-start leading-6 text-pretty text-white xl:text-center">
               Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
               za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
@@ -38,7 +38,7 @@ export default function HeroSection() {
 
           {/* Benefits (secondary info below the fold of hero) */}
           <div className="absolute right-0 bottom-0 left-0 w-full bg-black/10 pt-2 pb-6 text-center lg:py-6">
-            <div className="container-wide">
+            <div className="">
               <h2 className="mb-10 px-4 text-lg font-semibold text-white lg:text-3xl">
                 <Highlighter action="underline" color="var(--color-primary)">
                   Šta medijska prisutnost donosi Vašem biznisu?

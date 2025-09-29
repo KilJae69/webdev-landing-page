@@ -28,7 +28,7 @@ export function AnimatedListDemo({
   const list = Array.from({ length: Math.max(1, repeat) }, () => items).flat();
 
   return (
-    <div className={cn("w-full", className)}>
+    <div className={cn("w-full ", className)}>
       {title ? (
         <div className="mb-4 flex items-center gap-2">
           <Highlighter action="underline" color="var(--color-primary)">
@@ -50,7 +50,7 @@ export function AnimatedListDemo({
           ))}
         </AnimatedList>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/80 blur-3xl" />
       </div>
     </div>
   );
@@ -69,7 +69,7 @@ function AnimatedItemCard({
       className={cn(
         "relative mx-auto min-h-fit w-full cursor-pointer overflow-hidden rounded-2xl p-2 lg:p-4",
         "transition-all duration-200 ease-in-out hover:scale-[103%]",
-        "bg-white/8 ring-1 ring-white/10 backdrop-blur-[2px]",
+        // "bg-white/8 ring-1 ring-white/10 backdrop-blur-[2px]",
       )}
     >
       <div className="flex flex-row items-center gap-3">

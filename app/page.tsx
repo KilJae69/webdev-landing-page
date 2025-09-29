@@ -5,15 +5,19 @@ import OurLocationSection from "@/components/sections/location-section/our-locat
 import CompanyInMediaSection from "@/components/sections/your-company-section/company-in-media-section";
 import CollaborationSection from "@/components/sections/collaboration-section";
 import AboutUsSection from "@/components/sections/about-us/about-us-section";
-import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section";
+
 import MediaPresenceSection from "@/components/sections/media-presence/media-presence-section";
+import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section-new";
+import UsInMediaSection from "@/components/sections/us-in-media-section/us-in-media-section";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      {/*<CompanyInMediaSection />*/}
-      {/*<IncreaseTrustSection />*/}
+      
+      <CompanyInMediaSection /> 
+      <UsInMediaSection/>
+     <IncreaseTrustSection/>
       <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />

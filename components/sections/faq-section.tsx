@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import FaqAccordion from "@/components/common/faq-accordion";
 import SectionHeading from "@/components/common/section-heading";
 
+
 const faqData = [
   {
     id: 1,
@@ -46,6 +47,8 @@ export default function FaqSection() {
           containerClassName="mb-12"
         />
         <FaqAccordion items={faqData} />
+
+       
       </div>
     </section>
   );

@@ -31,13 +31,13 @@ export default function MediaPresenceSection() {
   const t = useTranslations();
 
   return (
-    <section className="section-margin section-padding bg-black">
+    <section className=" section-padding bg-black">
       <div className="container">
         <SectionHeading
           title={t("MediaPresence.title")}
           subtitle={t("MediaPresence.subtitle")}
           className="title-before-white"
-          containerClassName="text-white"
+          containerClassName="text-white "
         />
 
         <DesktopLayout data={mediaData} />

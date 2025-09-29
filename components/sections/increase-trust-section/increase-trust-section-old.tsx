@@ -30,13 +30,7 @@ export default function IncreaseTrustSection() {
   console.log(withItems);
 
   return (
-    <SpotlightCard
-      className="relative z-20 size-full bg-black"
-      spotlightColor="rgba(208,162,73,1)"
-      spotlightMidColor="rgba(0,0,0,0.1)"
-      midStop={40}
-      fadeStop={100}
-    >
+   
       <section className="section-padding relative">
        <div className="absolute inset-0 -z-10">
     <Image
@@ -47,7 +41,7 @@ export default function IncreaseTrustSection() {
       priority
     />
     {/* darken it */}
-    <div className="absolute inset-0 bg-black/60" aria-hidden />
+    <div className="absolute inset-0 bg-black/80" aria-hidden />
     {/* or, for a softer vignette: */}
     {/* <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" aria-hidden /> */}
   </div>
@@ -115,7 +109,7 @@ export default function IncreaseTrustSection() {
           {/* CTA PART */}
           <div className="mt-10 flex justify-center lg:mt-16">
             <CTA
-              disclaimerTextColor="text-white"
+              
               href="/contact"
               label="PRIJAVITE SE ZA BESPLATNE KONSULTACIJE"
               rippleColor="var(--color-black)"
@@ -124,6 +118,6 @@ export default function IncreaseTrustSection() {
           </div>
         </div>
       </section>
-    </SpotlightCard>
+    
   );
 }
