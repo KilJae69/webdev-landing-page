@@ -89,5 +89,28 @@
   },
   "UsInMediaSection":{
     "title": "MI U MEDIJIMA"
-  }
+  },
+  "TurningClientsSection": {
+    "title":"PRETVARAMO ZAINTERESOVANE U VERNE KLIJENTE",
+    "subtitle":"Tri razloga zbog kojih Vaši zainteresovani klijenti NE postaju klijenti:",
+    "mainReasons": {
+      "reason1":{
+        "title":"Vi i Vaš biznis niste vidljivi:",
+        "explaination":"Bilo da je u pitanju internet (SEO) ili štampani mediji – mnogi potencijalni klijenti ni ne znaju da postojite."
+      },
+      "reason2":{
+        "title":"Potencijalni klijenti ne pronalaze ozbiljne izvore informacija:",
+        "explaination":"Klijenti pre nego što prihvate ponudu često pretražuju na Google-u. Ako ne naiđu na pouzdane članke i izveštaje, odustaju od pretrage ili odlaze konkurenciji."
+      },
+      "reason3":{
+        "title":"Vaša stručnost se ne ističe u odnosu na druge ponuđače:",
+        "explaination":"Šta radite bolje od konkurencije i kako se razlikujete od drugih? Samo ako Vaši potencijalni klijenti to jasno razumeju, postaće stvarni klijenti."
+      }
+    },
+    "conclusion":{
+      "title": "Zaključak:",
+      "explaination":"Vaši potencijalni klijenti odlučuju se za drugog ponuđača jer nemaju poverenje u Vas i ne prepoznaju Vas kao eksperta kakav zaista jeste."
+    }
+  },
+  "cta":"POŠALJITE UPIT ZA SARADNJU"
 }

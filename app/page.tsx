@@ -9,6 +9,7 @@ import AboutUsSection from "@/components/sections/about-us/about-us-section";
 import MediaPresenceSection from "@/components/sections/media-presence/media-presence-section";
 import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section-new";
 import UsInMediaSection from "@/components/sections/us-in-media-section/us-in-media-section";
+import TurningClientsSection from "@/components/sections/turning-clients-section/turning-clients-section";
 
 export default function Home() {
   return (
@@ -17,7 +18,8 @@ export default function Home() {
       
       <CompanyInMediaSection /> 
       <UsInMediaSection/>
-     <IncreaseTrustSection/>
+     {/* <IncreaseTrustSection/> */}
+     <TurningClientsSection/>
       <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />
