@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/scroll-velocity";
 import Image from "next/image";
 
+
 const publications = [
   {
     coverSrc: "/images/gewinner-publication.png",
@@ -69,14 +70,15 @@ export default function UsInMediaSection() {
           priority
         />
       </div> */}
-      <div className="section-padding w-full bg-black">
+      <div className="section-padding w-full relative z-0 bg-black">
         <div className="container">
           <SectionHeading
             title={t("UsInMediaSection.title")}
             className="title-before-white"
-            containerClassName="mb-12 text-white"
+            containerClassName="mb-12 text-white z-30"
           />
         </div>
+        
       </div>
 
       <div className="container -mt-32 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -84,7 +86,7 @@ export default function UsInMediaSection() {
           <MediaPublicationCard key={p.title} {...p} />
         ))}
       </div>
-      <div className="mt-12 xl:mt-24 pb-[80px] lg:pb-[120px]">
+      <div className="mt-12 xl:mt-24 pb-[80px] ">
         <ScrollVelocityContainer className="w-full">
           <ScrollVelocityRow baseVelocity={6} direction={1} className="py-4">
             {logos.map((item) => (

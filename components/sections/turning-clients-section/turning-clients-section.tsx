@@ -10,7 +10,8 @@ import {
 import SectionHeading from "@/components/common/section-heading";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useScroll, m, AnimatePresence } from "motion/react";
 import AnimatedArrow from "@/components/common/animated-arrow";
 import CTA from "@/components/common/CTA";
 
@@ -25,9 +26,16 @@ type Step = {
 export default function TurningClientsSection() {
   const t = useTranslations();
   const [activeStep, setActiveStep] = useState(0);
-  const stepRefs = useRef<(HTMLElement | null)[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const previousStepRef = useRef(0);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
 
-  const steps: Step[] = [
+  // Memoize steps to prevent recreating on every render
+  const steps = useMemo((): Step[] => [
     {
       id: "step-1",
       numeral: "1",
@@ -72,44 +80,60 @@ export default function TurningClientsSection() {
       ),
       Icon: Handshake,
     },
-  ];
+  ], [t]);
 
-  const assignStepRef = useCallback((index: number) => (el: HTMLElement | null) => {
-    stepRefs.current[index] = el;
-  }, []);
-
-  useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      // Get all intersecting entries and find the one closest to top
-      const intersecting = entries.filter(entry => entry.isIntersecting);
-      
-      if (intersecting.length > 0) {
-        // Find the one with the highest position in viewport (lowest top value)
-        const closest = intersecting.reduce((prev, current) => {
-          const prevTop = prev.boundingClientRect.top;
-          const currentTop = current.boundingClientRect.top;
-          return currentTop < prevTop ? current : prev;
-        });
-
-        const index = stepRefs.current.findIndex(ref => ref === closest.target);
-        if (index !== -1) {
-          setActiveStep(index);
-        }
-      }
-    },
-    {
-      rootMargin: '0% 0px 0% 0px', // Middle 50% of viewport
-      threshold: 0.1, // Only need 10% visible to trigger
-    }
+  // Memoize breakpoints calculation
+  const breakpoints = useMemo(() => 
+    steps.map((_, index) => index / steps.length), 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [steps.length]
   );
 
-  stepRefs.current.forEach((ref) => {
-    if (ref) observer.observe(ref);
-  });
+  // Update active step based on scroll progress
+  useEffect(() => {
+    const unsubscribe = scrollYProgress.on("change", (latest) => {
+      const closestBreakpointIndex = breakpoints.reduce(
+        (acc, breakpoint, index) => {
+          const distance = Math.abs(latest - breakpoint);
+          if (distance < Math.abs(latest - breakpoints[acc])) {
+            return index;
+          }
+          return acc;
+        },
+        0
+      );
+      
+      // Only update if step actually changed
+      if (closestBreakpointIndex !== activeStep) {
+        previousStepRef.current = activeStep;
+        setActiveStep(closestBreakpointIndex);
+      }
+    });
 
-  return () => observer.disconnect();
-}, []);
+    return () => unsubscribe();
+  }, [scrollYProgress, breakpoints, activeStep]);
+
+  // Animation variants for the number block
+  const blockVariants = {
+    initial: (isGoingUp: boolean) => ({
+      scale: 0.8,
+      opacity: 0,
+      rotateY: isGoingUp ? -90 : 90,
+    }),
+    animate: {
+      scale: 1,
+      opacity: 1,
+      rotateY: 0,
+    },
+    exit: (isGoingUp: boolean) => ({
+      scale: 0.8,
+      opacity: 0,
+      rotateY: isGoingUp ? 90 : -90,
+    })
+  };
+
+  // Determine scroll direction for animation
+  const isGoingUp = previousStepRef.current > activeStep;
 
   return (
     <section className="section-padding bg-linear bg-linear-25">
@@ -121,41 +145,63 @@ export default function TurningClientsSection() {
 
         {/* Centered two-column layout */}
         <div className="mx-auto mt-12 flex max-w-6xl items-start justify-center gap-12 xl:mt-24">
-          {/* Sticky left block */}
+          {/* Sticky left block with animated content */}
           <div className="top-24 hidden shrink-0 md:sticky md:block">
             <div
-              className="bg-primary/90 mt-6 flex aspect-square size-32 items-center justify-center rounded text-white shadow-md"
+              className="bg-primary/90 my-12 flex aspect-square size-20 items-center justify-center rounded text-white shadow-md overflow-hidden"
               role="status"
               aria-live="polite"
               aria-atomic="true"
             >
-              <span className="font-heading text-5xl font-black md:text-4xl">
-                {steps[activeStep]?.numeral ?? "1"}
-              </span>
+              <AnimatePresence mode="popLayout" custom={isGoingUp}>
+                <m.span
+                  key={activeStep} // Key change triggers animation
+                  className="font-heading text-5xl font-black md:text-4xl"
+                  variants={blockVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  custom={isGoingUp}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 20,
+                    duration: 0.5
+                  }}
+                >
+                  {steps[activeStep]?.numeral ?? "1"}
+                </m.span>
+              </AnimatePresence>
             </div>
           </div>
 
           {/* Right content column */}
-          <div className="w-full max-w-3xl py-2">
+          <div 
+            ref={containerRef}
+            className="w-full max-w-3xl py-2"
+          >
             <div className="space-y-6 md:space-y-12">
               {steps.map((step, index) => (
                 <div key={step.id} className="flex flex-col items-center">
                   <article
-                    ref={assignStepRef(index)}
                     id={step.id}
                     className={cn(
                       "scroll-mt-36",
                       "flex flex-col items-center text-center transition-opacity duration-200",
-                      activeStep === index ? "opacity-100" : "opacity-60",
                     )}
+                   
                   >
                     <div className="mb-4">
-                      <span
+                      <m.span
                         className="bg-primary/10 mb-4 inline-flex size-14 shrink-0 items-center justify-center rounded-full"
                         aria-hidden="true"
+                        animate={{
+                          scale: activeStep === index ? 1.1 : 1,
+                        }}
+                        transition={{ duration: 0.3 }}
                       >
                         <step.Icon className="text-primary size-7 md:size-8" />
-                      </span>
+                      </m.span>
                       <h3 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
                         {step.title}
                       </h3>
@@ -177,7 +223,7 @@ export default function TurningClientsSection() {
                 </div>
               ))}
             </div>
-            <div className="flex justify-center xl:mt-[75px]">
+            <div className="flex mt-8 justify-center ">
               <CTA
                 href="/contact"
                 label="Pošaljite upit za saradnju"
