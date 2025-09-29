@@ -41,8 +41,8 @@ export default function BeamBenefits() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute left-0 bottom-0 z-10 h-full w-[40px] bg-gradient-to-r from-zinc-900" />
-      <div className="pointer-events-none absolute right-0 bottom-0 z-10 h-full w-[40px] bg-gradient-to-l from-zinc-900" />
+      {/* <div className="pointer-events-none absolute left-0 bottom-0 z-10 h-full w-[40px] bg-gradient-to-r from-zinc-900" />
+      <div className="pointer-events-none absolute right-0 bottom-0 z-10 h-full w-[40px] bg-gradient-to-l from-zinc-900" /> */}
       <SwipeHint /> 
       <div
         className={cn(
@@ -91,6 +91,7 @@ export default function BeamBenefits() {
               className={cn(
                 "flex max-w-[26rem] min-w-[19rem] shrink-0 flex-col items-center gap-2",
                 "lg:max-w-none lg:min-w-0",
+                i === 0 && "items-start"
               )}
             >
               <h3 className="sm:text-md text-center text-sm font-semibold tracking-widest text-white uppercase">

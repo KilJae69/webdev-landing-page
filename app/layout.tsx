@@ -10,7 +10,7 @@ const roboto = Roboto({
   variable: "--font-roboto",
   display: "swap",
 });
-const robotoCondensed = Roboto({
+const robotoCondensed = Roboto_Condensed({
   variable: "--font-roboto_condensed",
   display: "swap",
 });

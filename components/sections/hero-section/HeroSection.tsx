@@ -39,7 +39,7 @@ export default function HeroSection() {
           </div>
 
           {/* Benefits (secondary info below the fold of hero) */}
-          <div className="absolute right-0 bottom-0 left-0 w-full pt-2 pb-6 text-center lg:py-6">
+          <div className="absolute right-0 container-wide bottom-0 left-0 w-full pt-2 pb-6 text-center lg:py-6">
             <div className="">
               <h2 className="mb-10 px-4 text-lg font-semibold text-white lg:text-3xl">
                 <Highlighter action="underline" color="var(--color-primary)">
