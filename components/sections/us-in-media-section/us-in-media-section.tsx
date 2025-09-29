@@ -59,8 +59,8 @@ const logos = [
 export default function UsInMediaSection() {
   const t = useTranslations();
   return (
-    <section className="relative section-padding">
-      <div className="absolute inset-0 -z-10 opacity-10">
+    <section className="relative">
+      {/* <div className="absolute inset-0 -z-10 opacity-10">
         <Image
           src="/images/us-in-media-bg.jpg"
           alt="Rukovanje"
@@ -68,22 +68,23 @@ export default function UsInMediaSection() {
           className="object-cover mask-y-from-60%"
           priority
         />
-      </div>
-      <div className="">
+      </div> */}
+      <div className="section-padding w-full bg-black">
         <div className="container">
           <SectionHeading
             title={t("UsInMediaSection.title")}
-            containerClassName="mb-12"
+            className="title-before-white"
+            containerClassName="mb-12 text-white"
           />
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
-            {publications.map((p) => (
-              <MediaPublicationCard key={p.title} {...p} />
-            ))}
-          </div>
         </div>
       </div>
-      <div className="mt-12 xl:mt-24">
+
+      <div className="container -mt-32 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
+        {publications.map((p) => (
+          <MediaPublicationCard key={p.title} {...p} />
+        ))}
+      </div>
+      <div className="mt-12 xl:mt-24 pb-[80px] lg:pb-[120px]">
         <ScrollVelocityContainer className="w-full">
           <ScrollVelocityRow baseVelocity={6} direction={1} className="py-4">
             {logos.map((item) => (

@@ -10,8 +10,7 @@ import {
 import SectionHeading from "@/components/common/section-heading";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { useMemo } from "react";
-import { useActiveStepByRefs } from "@/hooks/use-active-step"; // keep for now; we'll revisit
+import { useCallback, useEffect, useRef, useState } from "react";
 import AnimatedArrow from "@/components/common/animated-arrow";
 import CTA from "@/components/common/CTA";
 
@@ -25,6 +24,8 @@ type Step = {
 
 export default function TurningClientsSection() {
   const t = useTranslations();
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = useRef<(HTMLElement | null)[]>([]);
 
   const steps: Step[] = [
     {
@@ -73,15 +74,42 @@ export default function TurningClientsSection() {
     },
   ];
 
-  // Refs (we’ll replace the hook after layout is approved)
-  const refs = useMemo(
-    () => steps.map(() => ({ current: null as HTMLElement | null })),
-    [steps.length],
-  );
-  const assignRef = (i: number) => (el: HTMLElement | null) =>
-    (refs[i].current = el);
+  const assignStepRef = useCallback((index: number) => (el: HTMLElement | null) => {
+    stepRefs.current[index] = el;
+  }, []);
 
-  const active = useActiveStepByRefs(refs, { pivot: 0.35 });
+  useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // Get all intersecting entries and find the one closest to top
+      const intersecting = entries.filter(entry => entry.isIntersecting);
+      
+      if (intersecting.length > 0) {
+        // Find the one with the highest position in viewport (lowest top value)
+        const closest = intersecting.reduce((prev, current) => {
+          const prevTop = prev.boundingClientRect.top;
+          const currentTop = current.boundingClientRect.top;
+          return currentTop < prevTop ? current : prev;
+        });
+
+        const index = stepRefs.current.findIndex(ref => ref === closest.target);
+        if (index !== -1) {
+          setActiveStep(index);
+        }
+      }
+    },
+    {
+      rootMargin: '0% 0px 0% 0px', // Middle 50% of viewport
+      threshold: 0.1, // Only need 10% visible to trigger
+    }
+  );
+
+  stepRefs.current.forEach((ref) => {
+    if (ref) observer.observe(ref);
+  });
+
+  return () => observer.disconnect();
+}, []);
 
   return (
     <section className="section-padding bg-linear bg-linear-25">
@@ -93,7 +121,7 @@ export default function TurningClientsSection() {
 
         {/* Centered two-column layout */}
         <div className="mx-auto mt-12 flex max-w-6xl items-start justify-center gap-12 xl:mt-24">
-          {/* Sticky left block (no fixed heights anywhere on ancestors) */}
+          {/* Sticky left block */}
           <div className="top-24 hidden shrink-0 md:sticky md:block">
             <div
               className="bg-primary/90 mt-6 flex aspect-square size-32 items-center justify-center rounded text-white shadow-md"
@@ -102,22 +130,23 @@ export default function TurningClientsSection() {
               aria-atomic="true"
             >
               <span className="font-heading text-5xl font-black md:text-4xl">
-                {steps[active]?.numeral ?? "1"}
+                {steps[activeStep]?.numeral ?? "1"}
               </span>
             </div>
           </div>
 
-          {/* Right content column (centered, readable width) */}
+          {/* Right content column */}
           <div className="w-full max-w-3xl py-2">
             <div className="space-y-6 md:space-y-12">
-              {steps.map((s, idx) => (
-                <div key={s.id} className="flex flex-col items-center">
+              {steps.map((step, index) => (
+                <div key={step.id} className="flex flex-col items-center">
                   <article
-                    id={s.id}
+                    ref={assignStepRef(index)}
+                    id={step.id}
                     className={cn(
                       "scroll-mt-36",
                       "flex flex-col items-center text-center transition-opacity duration-200",
-                      active === idx ? "opacity-100" : "opacity-60",
+                      activeStep === index ? "opacity-100" : "opacity-60",
                     )}
                   >
                     <div className="mb-4">
@@ -125,24 +154,22 @@ export default function TurningClientsSection() {
                         className="bg-primary/10 mb-4 inline-flex size-14 shrink-0 items-center justify-center rounded-full"
                         aria-hidden="true"
                       >
-                        <s.Icon className="text-primary size-7 md:size-8" />
+                        <step.Icon className="text-primary size-7 md:size-8" />
                       </span>
                       <h3 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">
-                        {s.title}
+                        {step.title}
                       </h3>
                     </div>
                     <div className="prose prose-invert max-w-none text-lg leading-relaxed">
-                      {s.body}
+                      {step.body}
                     </div>
                   </article>
 
                   {/* Arrow between cards */}
-                  {idx < steps.length - 1 && (
+                  {index < steps.length - 1 && (
                     <div className="mt-6 md:mt-12">
                       <AnimatedArrow
-                        // tweak to taste
-
-                        delay={idx * 0.6}
+                        delay={index * 0.6}
                         isVertical={true}
                       />
                     </div>
