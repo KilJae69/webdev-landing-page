@@ -1,9 +1,8 @@
 import CTA from "@/components/common/CTA";
-import SectionHeading from "@/components/common/section-heading";
-import SpotlightCard from "@/components/ui/spotlight-card";
+
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { CheckCircle, HelpCircle, MessageSquare } from "lucide-react";
+import {  HelpCircle, MessageSquare } from "lucide-react";
 import { AnimatedListDemo } from "./two-animated-lists";
 
 type QA = { q: string; a: string };
