@@ -21,7 +21,7 @@ export default function HeroSection() {
             <HeroDisplayTitle />
 
             <div className="mx-auto mt-8 xl:pl-8">
-              <p className="xs:text-xl laptop:text-2xl laptop:leading-8 mx-auto max-w-3xl text-center text-lg leading-6 text-pretty text-white lg:text-start xl:text-center">
+              <p className="xs:text-xl laptop:leading-8 mx-auto max-w-3xl text-center text-lg leading-6 text-pretty text-white lg:text-start xl:text-center">
                 Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
                 za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
                 poslovnu reputaciju.
@@ -39,7 +39,7 @@ export default function HeroSection() {
           </div>
 
           {/* Benefits (secondary info below the fold of hero) */}
-          <div className="absolute right-0 container-wide bottom-0 left-0 w-full pt-2 pb-6 text-center lg:py-6">
+          <div className="container-wide absolute right-0 bottom-0 left-0 w-full pt-2 pb-6 text-center lg:py-6">
             <div className="">
               <h2 className="mb-17 px-4 text-lg font-semibold text-white lg:text-3xl">
                 <Highlighter action="underline" color="var(--color-primary)">
