@@ -1,28 +1,27 @@
 import Image from "next/image";
-import Link from "next/link";
+import CTA from "@/components/common/CTA";
 // import CTA from "../common/CTA";
 
 export default function Header() {
   return (
-    <header className="absolute inset-0 z-50 h-fit">
+    <header className="absolute top-0 z-20 w-full">
       <div className="container-wide py-6">
-        <div className="flex w-full items-center justify-center">
-          <Link href={"/"}>
-            <Image
-              src={"/avelon.svg"}
-              alt="avelon logo"
-              className="filter-primary"
-              width={300}
-              height={200}
-            />
-          </Link>
+        <div className="flex w-full items-center justify-center md:justify-between">
+          <Image
+            src={"/avelon.svg"}
+            alt="avelon logo"
+            className="filter-primary h-auto w-[225px] object-contain lg:w-[300px]"
+            width={300}
+            height={200}
+          />
 
-          {/* <CTA
+          <CTA
             rippleColor="var(--color-white)"
             hoverTextColor="var-(color-black)"
             href="/kontakt"
             label="KONTAKTIRAJTE NAS"
-          /> */}
+            containerClassName="py-4 lg:text-[1rem] mb-4 hidden md:block"
+          />
         </div>
       </div>
     </header>

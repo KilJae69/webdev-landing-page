@@ -25,6 +25,7 @@ type CTAProps = {
   hoverTextColor?: string; // default: white
   rippleColor?: string;
   label: string;
+  containerClassName?: string;
 };
 
 export default function CTA({
@@ -39,16 +40,17 @@ export default function CTA({
   hoverTextColor,
   rippleColor,
   label,
+  containerClassName,
 }: CTAProps) {
   const { ref, isInView } = useLazyLoad({
     rootMargin: "50px 0px 50px 0px",
   });
   return (
-    <div ref={ref} className=" max-w-full">
+    <div ref={ref} className="max-w-full">
       <RippleLinkButton
         href={href}
         invert={invert}
-        className=""
+        className={containerClassName}
         hoverTextColor={hoverTextColor}
         rippleColor={rippleColor}
         bgColor={bgColor}
@@ -58,14 +60,16 @@ export default function CTA({
       >
         {label}
       </RippleLinkButton>
-      <div className="flex h-[70px] items-end justify-center text-center sm:h-[40px]">
-        {disclaimerText && isInView && (
-          <TextGenerateEffect
-            className={disclaimerClassname}
-            words={disclaimerText}
-          />
-        )}
-      </div>
+      {disclaimerText && (
+        <div className="flex h-[70px] items-end justify-center text-center sm:h-[40px]">
+          {isInView && (
+            <TextGenerateEffect
+              className={disclaimerClassname}
+              words={disclaimerText}
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 }
