@@ -12,9 +12,9 @@ export default function Header() {
             <Image
               src={"/avelon.svg"}
               alt="avelon logo"
-              className="filter-primary h-auto w-[225px] object-contain lg:w-[300px]"
-              width={300}
-              height={200}
+              className="filter-primary h-auto w-[175px] object-contain lg:w-[225px]"
+              width={275}
+              height={150}
             />
           </Link>
 
