@@ -4,11 +4,9 @@ import ClientFadeIn from "@/components/thank-you-page/client-fade-in";
 
 
 
-export const metadata = {
-  title: "Hvala na upitu",
-  description: "Vaša poruka je uspješno poslana.",
-  robots: { index: false }, // keep this page out of the index
-};
+import { metaThankYou } from "@/lib/metadata";
+import type { Metadata } from "next";
+export const metadata: Metadata = metaThankYou();
 
 export default function ThankYouPage() {
   return (

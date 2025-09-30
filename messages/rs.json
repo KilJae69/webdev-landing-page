@@ -1,6 +1,41 @@
 {
-  "HomePage": {
-    "title": "Pozdrav  svite"
+  "Meta": {
+    "home": {
+      "title": "Avelon — PR agencija",
+      "description": "Strateške komunikacije, reputacioni menadžment i PR.",
+      "ogTitle": "Avelon — PR agencija",
+      "ogDescription": "Pomažemo brendovima da izgrade i zaštite reputaciju."
+    },
+    "contact": {
+      "title": "Kontakt — Avelon",
+      "description": "Pošaljite upit, javlja se tim u roku od 2–3 radna dana.",
+      "ogTitle": "Kontaktirajte Avelon",
+      "ogDescription": "Brz odgovor i jasni sledeći koraci."
+    },
+    "thankYou": {
+      "title": "Hvala na upitu — Avelon",
+      "description": "Vaša poruka je uspešno poslata.",
+      "ogTitle": "Hvala na upitu",
+      "ogDescription": "Uskoro ćemo vam se javiti."
+    },
+    "privacy": {
+      "title": "Politika privatnosti — Avelon",
+      "description": "Saznajte kako štitimo i obrađujemo vaše podatke.",
+      "ogTitle": "Politika privatnosti",
+      "ogDescription": "Transparentnost u prikupljanju i obradi podataka."
+    },
+    "terms": {
+      "title": "Opšti uslovi poslovanja — Avelon",
+      "description": "Pravila saradnje, plaćanja i odgovornosti.",
+      "ogTitle": "Opšti uslovi poslovanja",
+      "ogDescription": "Sve što treba da znate pre saradnje."
+    },
+    "impressum": {
+      "title": "Impressum — Avelon",
+      "description": "Pravni podaci i kontakt informacije kompanije.",
+      "ogTitle": "Impressum",
+      "ogDescription": "Pravni podaci o Avelon d.o.o."
+    }
   },
   "Footer": {
     "copy": "© Avelon. 2025"

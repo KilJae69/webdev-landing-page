@@ -1,5 +1,9 @@
 import PageHeading from "@/components/common/page-heading";
 
+import type { Metadata } from "next";
+import { metaPrivacy } from "@/lib/metadata";
+export const metadata: Metadata = metaPrivacy();
+
 export default function PrivacyPage() {
   const AGENCY = "Vaša PR agencija d.o.o."; // prilagodi
   const CONTACT_EMAIL = "privacy@vasadomena.com"; // prilagodi

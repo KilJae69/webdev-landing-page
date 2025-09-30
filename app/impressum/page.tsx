@@ -1,5 +1,10 @@
 import PageHeading from "@/components/common/page-heading";
 
+import type { Metadata } from "next";
+import { metaImpressum } from "@/lib/metadata";
+export const metadata: Metadata = metaImpressum();
+
+
 export default function ImpressumPage() {
   const AGENCY = "Vaša PR agencija d.o.o."; // pravni naziv
   const LEGAL_ID = "MB: 12345678 | PIB: 109876543"; // prilagodi
