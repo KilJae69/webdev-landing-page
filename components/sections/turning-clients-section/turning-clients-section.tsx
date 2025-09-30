@@ -221,7 +221,7 @@ export default function TurningClientsSection() {
             </div>
             <div className="mt-8 flex justify-center">
               <CTA
-                href="/contact"
+                href="/kontakt"
                 label="Pošaljite upit za saradnju"
                 rippleColor="var(--color-black)"
                 disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."

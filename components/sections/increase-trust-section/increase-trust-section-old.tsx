@@ -109,7 +109,7 @@ export default function IncreaseTrustSection() {
           <div className="mt-10 flex justify-center lg:mt-16">
             <CTA
               
-              href="/contact"
+              href="/kontakt"
               label="PRIJAVITE SE ZA BESPLATNE KONSULTACIJE"
               rippleColor="var(--color-black)"
               disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."

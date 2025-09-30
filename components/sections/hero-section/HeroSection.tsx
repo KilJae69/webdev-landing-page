@@ -29,7 +29,7 @@ export default function HeroSection() {
 
               <div className="mt-8 flex justify-center text-white">
                 <CTA
-                  href="/contact"
+                  href="/kontakt"
                   label="Želim da saznam više"
                   rippleColor="var(--color-black)"
                   disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."

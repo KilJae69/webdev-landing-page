@@ -86,7 +86,7 @@ export default function UsInMediaSection() {
           <MediaPublicationCard key={p.title} {...p} />
         ))}
       </div>
-      <div className="mt-12 xl:mt-24 pb-[80px] ">
+      <div className="mt-12 xl:mt-24 pb-[40px] xl:pb-[80px]">
         <ScrollVelocityContainer className="w-full">
           <ScrollVelocityRow baseVelocity={6} direction={1} className="py-4">
             {logos.map((item) => (

@@ -59,7 +59,7 @@ export default function MediaPresenceSection() {
         </div>
         <div className="mt-[40px] flex justify-center xl:mt-[75px]">
           <CTA
-            href="/contact"
+            href="/kontakt"
             label="Pošaljite upit za saradnju"
             rippleColor="var(--color-white)"
             hoverTextColor="var-(color-black)"

@@ -21,7 +21,7 @@ export default function Footer() {
   });
 
   return (
-    <footer ref={ref} className="xs:pt-[25px] bg-black pb-[25px]">
+    <footer ref={ref} className="xs:pt-[25px] mt-auto bg-black pb-[25px]">
       <div className="container-wide">
         <div className="h-[200px] overflow-hidden">
           {isInView && <TextHoverEffect />}

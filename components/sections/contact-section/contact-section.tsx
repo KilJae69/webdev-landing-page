@@ -43,7 +43,7 @@ export default function ContactSection() {
         <MobileLayout contactData={contactData} />
         <div className="flex justify-center xl:mt-[75px]">
           <CTA
-            href="/contact"
+            href="/kontakt"
             label="Pošaljite upit za saradnju"
             rippleColor="var(--color-black)"
             disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."

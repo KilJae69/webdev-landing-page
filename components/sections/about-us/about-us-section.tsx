@@ -38,7 +38,7 @@ export default function AboutUsSection() {
             </p>
             <div className="mt-[40] flex justify-center xl:mt-[75px]">
               <CTA
-                href="/contact"
+                href="/kontakt"
                 label="Želim da saznam više"
                 rippleColor="var(--color-black)"
                 disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."

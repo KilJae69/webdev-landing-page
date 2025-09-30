@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { CheckCircle2, Newspaper, Megaphone } from "lucide-react";
 
 import { FeatureItem } from "./feature-item";
-import Image from "next/image";
+
 import ClippedImage from "./ClippedImage";
 
 export default function CompanyInMediaSection() {
@@ -67,7 +67,7 @@ export default function CompanyInMediaSection() {
             {/* CTA */}
             <div className="mt-10 flex justify-center lg:mt-16">
               <CTA
-                href="/contact"
+                href="/kontakt"
                 label="PRIJAVITE SE ZA BESPLATNE KONSULTACIJE"
                 rippleColor="var(--color-black)"
                 disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."

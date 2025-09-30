@@ -26,9 +26,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={"rs"}>
+    <html className="h-full" lang={"rs"}>
       <body
-        className={`${roboto.variable} ${robotoCondensed.variable} antialiased relative`}
+        className={`${roboto.variable} ${robotoCondensed.variable} antialiased relative flex min-h-full flex-col`}
       >
         <NextIntlClientProvider>
           <Providers>
