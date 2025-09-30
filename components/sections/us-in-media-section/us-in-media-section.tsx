@@ -88,7 +88,7 @@ export default function UsInMediaSection() {
       </div>
       <div className="mt-12 xl:mt-24 pb-[40px] xl:pb-[80px]">
         <ScrollVelocityContainer className="w-full">
-          <ScrollVelocityRow baseVelocity={6} direction={1} className="py-4">
+          <ScrollVelocityRow baseVelocity={2} direction={1} className="py-4">
             {logos.map((item) => (
               <Image
                 src={item.logoSrc}

@@ -7,7 +7,7 @@ export default function TermsPage() {
   const LAST_UPDATED = "30.09.2025";
 
   return (
-    <section>
+    <section className="section-margin">
       <PageHeading title="Opšti uslovi poslovanja" showHomeLink showContactLink />
       <div className="container mx-auto max-w-3xl px-6 py-12 prose prose-neutral prose-lg lg:prose-xl">
         <p className="text-sm text-neutral-500">Poslednje ažuriranje: {LAST_UPDATED}</p>
