@@ -10,10 +10,10 @@ import { AuroraBackground } from "@/components/ui/aurora-background";
 
 export default function HeroSection() {
   return (
-    <AuroraBackground>
+    // <AuroraBackground>
       <section
         id="hero"
-        className="fullhd:pb-[200px] fullhd:pt-64 relative w-full overflow-hidden pt-16 pb-[200px] lg:pt-48 lg:pb-[275px]"
+        className="fullhd:pb-[200px] bg-black fullhd:pt-64 relative w-full overflow-hidden pt-16 pb-[200px] lg:pt-48 lg:pb-[275px]"
       >
         {/* your hero content here */}
         <div className="container-wide mx-auto">
@@ -54,6 +54,6 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
-    </AuroraBackground>
+    // </AuroraBackground>
   );
 }
