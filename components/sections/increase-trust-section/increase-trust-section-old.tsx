@@ -4,29 +4,11 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { HelpCircle, MessageSquare } from "lucide-react";
 import { AnimatedListDemo } from "./two-animated-lists";
-import Marquee from "react-fast-marquee";
+
 import MarqueeBanner from "@/components/common/marquee-banner";
+import { li } from "motion/react-client";
 
 type QA = { q: string; a: string };
-
-const logos = [
-  {
-    logoSrc: "/images/gewinner-logo.png",
-    logoAlt: "GEWINNER Magazin logo",
-  },
-  {
-    logoSrc: "/images/untermenher-logo.png",
-    logoAlt: "Unternehmer Journal logo",
-  },
-  {
-    logoSrc: "/images/arbeitgeber-logo.png",
-    logoAlt: "Consulting Magazin logo",
-  },
-  {
-    logoSrc: "/images/business-woman-logo.png",
-    logoAlt: "Business Woman logo",
-  },
-];
 
 export default function IncreaseTrustSection() {
   const t = useTranslations();
@@ -50,9 +32,9 @@ export default function IncreaseTrustSection() {
   console.log(withItems);
 
   return (
-    <section className="pt-[80px] lg:pt-[120px] relative">
-        <div className="absolute inset-0 z-10 bg-black" aria-hidden />
-      <div className="absolute inset-0 z-20">
+    <section className="relative pt-[80px] lg:pt-[120px]">
+      <div className="absolute inset-0 z-10 bg-black" aria-hidden />
+      {/* <div className="absolute inset-0 z-20">
         <Image
           src="/images/handshake-trans.png"
           alt="Rukovanje"
@@ -60,10 +42,8 @@ export default function IncreaseTrustSection() {
           className="object-cover blur-md"
           priority
         />
-        {/* darken it */}
-        {/* or, for a softer vignette: */}
-        {/* <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" aria-hidden /> */}
-      </div>
+      
+      </div> */}
 
       <div className="relative z-30 container text-white">
         {/* Main Heading */}
@@ -108,7 +88,7 @@ export default function IncreaseTrustSection() {
             </div>
           ))}
         </dl>
-        <div className="mt-10 grid w-full gap-8 md:grid-cols-2">
+        {/* <div className="mt-10 grid w-full gap-8 md:grid-cols-2">
           <AnimatedListDemo
             title={t("IncreaseTrustSection.compare.without.title")}
             items={withoutItems}
@@ -121,6 +101,38 @@ export default function IncreaseTrustSection() {
             variant="with"
             repeat={2}
           />
+        </div> */}
+
+        <div className="relative w-full">
+          <h3 className="text-h2 text-center">
+            Da li je bitna vidljivost u medijima?
+          </h3>
+          <div className="flex flex-col md:flex-row w-full mt-24 gap-12 justify-center">
+            <div className="relative flex-1 bg-white px-6 italic text-center py-12 text-paragraph shadow-lg text-black">
+              <ul className="space-y-6 ">
+                {withoutItems.map((item) => (
+                  <li key={item}>
+                    <p>{item}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="absolute -top-12 left-1/2 -translate-x-1/2 size-24">
+                <Image src={"/icons/x-vector.svg"} fill  className="filter-primary" alt="check mark" />
+              </div>
+            </div>
+            <div className="relative flex-1 bg-primary px-6 italic text-center py-12 text-paragraph shadow-lg text-white">
+              <ul className="space-y-6 ">
+                {withItems.map((item) => (
+                  <li key={item}>
+                    <p>{item}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="absolute -top-14 left-1/2 -translate-x-1/2 size-24">
+                <Image src={"/icons/check-vector.svg"} fill  className="filter-white" alt="check mark" />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* CTA PART */}
@@ -133,7 +145,7 @@ export default function IncreaseTrustSection() {
           />
         </div>
       </div>
-         <MarqueeBanner/>
+      <MarqueeBanner />
     </section>
   );
 }
