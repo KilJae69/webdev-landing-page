@@ -22,12 +22,12 @@ export default function Home() {
 
       <TurningClientsSection />
 
-      <MediaPresenceSection />
+      {/* <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />
       <ContactSection />
       <OurLocationSection />
-      <FaqSection />
+      <FaqSection /> */}
     </>
   );
 }
