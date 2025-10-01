@@ -13,28 +13,29 @@ export default function HeroSection() {
     <AuroraBackground>
       <section
         id="hero"
-        className="fullhd:pb-[200px] fullhd:pt-64 relative isolate grid w-full overflow-hidden pt-16 lg:pt-48  pb-[200px]  lg:pb-[275px]"
+        className="fullhd:pb-[200px] fullhd:pt-64 relative w-full overflow-hidden pt-16 pb-[200px] lg:pt-48 lg:pb-[275px]"
       >
         {/* your hero content here */}
-        <div className="container-wide mx-auto flex">
-          <div className="m-auto py-[150px] lg:pt-[100px]">
+        <div className="container-wide mx-auto">
+          <div className="py-[150px] lg:pt-[100px]">
             <HeroDisplayTitle />
 
             <div className="mx-auto mt-[50px] max-w-4xl">
-              <p className="text-center  text-hero-subtitle">
+              <p className="text-hero-subtitle text-center">
                 Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
                 za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
                 poslovnu reputaciju.
               </p>
 
               <div className="mt-15 flex justify-center text-white">
-                <CTA
-                  href="/kontakt"
-                  label="Želim da saznam više"
-                  rippleColor="var(--color-black)"
-                  disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
-                  containerClassName="!w-full"
-                />
+                <div className="w-[475px] max-w-full">
+                  <CTA
+                    href="/kontakt"
+                    label="Želim da saznam više"
+                    rippleColor="var(--color-black)"
+                    disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+                  />
+                </div>
               </div>
             </div>
           </div>

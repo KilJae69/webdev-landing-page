@@ -5,20 +5,17 @@ import Link from "next/link";
 
 export default function Header() {
   return (
-    // absolute, not fixed
-    <header className="absolute inset-x-0 top-0 py-8  z-50 ">
-      <div className="container-wide h-full ">
-        <div className="flex size-full  items-center justify-center md:justify-between">
-          {/* Intrinsic sizing reserves space immediately (no layout jump) */}
+    <header className="absolute inset-x-0 top-0 z-50 py-8">
+      <div className="container-wide h-full">
+        <div className="flex size-full items-center justify-center md:justify-between">
           <Link href="/" className="block" aria-label="Avelon home">
             <Image
               src="/avelon.svg"
               alt="avelon logo"
-              width={270}         // pick your real SVG aspect ratio
+              width={270}
               height={60}
-              priority             // above the fold
-              
-              className="w-[180px] lg:w-[270px] h-auto object-contain filter-primary"
+              priority
+              className="filter-primary h-auto w-[175px] object-contain lg:w-[225px]"
             />
           </Link>
 
@@ -27,7 +24,7 @@ export default function Header() {
             hoverTextColor="var(--color-black)"
             href="/kontakt"
             label="KONTAKTIRAJTE NAS"
-            containerClassName="hidden md:block lg:text-[1rem]"
+            containerClassName="py-4 lg:text-[1rem] mb-4 hidden md:block"
           />
         </div>
       </div>

@@ -107,29 +107,39 @@ export default function IncreaseTrustSection() {
           <h3 className="text-h2 text-center">
             Da li je bitna vidljivost u medijima?
           </h3>
-          <div className="flex flex-col md:flex-row w-full mt-24 gap-12 justify-center">
-            <div className="relative flex-1 bg-white px-6 italic text-center py-12 text-paragraph shadow-lg text-black">
-              <ul className="space-y-6 ">
+          <div className="mt-24 flex w-full flex-col justify-center gap-12 md:flex-row">
+            <div className="text-paragraph relative flex-1 bg-white px-6 py-12 text-center text-black italic shadow-lg">
+              <ul className="space-y-6">
                 {withoutItems.map((item) => (
                   <li key={item}>
                     <p>{item}</p>
                   </li>
                 ))}
               </ul>
-              <div className="absolute -top-12 left-1/2 -translate-x-1/2 size-24">
-                <Image src={"/icons/x-vector.svg"} fill  className="filter-primary" alt="check mark" />
+              <div className="absolute -top-12 left-1/2 size-24 -translate-x-1/2">
+                <Image
+                  src={"/icons/x-vector.svg"}
+                  fill
+                  className="filter-primary"
+                  alt="check mark"
+                />
               </div>
             </div>
-            <div className="relative flex-1 bg-primary px-6 italic text-center py-12 text-paragraph shadow-lg text-white">
-              <ul className="space-y-6 ">
+            <div className="bg-primary text-paragraph relative flex-1 px-6 py-12 text-center text-white italic shadow-lg">
+              <ul className="space-y-6">
                 {withItems.map((item) => (
                   <li key={item}>
                     <p>{item}</p>
                   </li>
                 ))}
               </ul>
-              <div className="absolute -top-14 left-1/2 -translate-x-1/2 size-24">
-                <Image src={"/icons/check-vector.svg"} fill  className="filter-white" alt="check mark" />
+              <div className="absolute -top-14 left-1/2 size-24 -translate-x-1/2">
+                <Image
+                  src={"/icons/check-vector.svg"}
+                  fill
+                  className="filter-white"
+                  alt="check mark"
+                />
               </div>
             </div>
           </div>
