@@ -1,12 +1,8 @@
 import SectionHeading from "@/components/common/section-heading";
 import { useTranslations } from "next-intl";
 import MediaPublicationCard from "./media-publication-card";
-import {
-  ScrollVelocityContainer,
-  ScrollVelocityRow,
-} from "@/components/ui/scroll-velocity";
+import Marquee from "react-fast-marquee";
 import Image from "next/image";
-
 
 const publications = [
   {
@@ -70,7 +66,7 @@ export default function UsInMediaSection() {
           priority
         />
       </div> */}
-      <div className="section-padding w-full relative z-0 bg-black">
+      <div className="section-padding relative z-0 w-full bg-black">
         <div className="container">
           <SectionHeading
             title={t("UsInMediaSection.title")}
@@ -78,7 +74,6 @@ export default function UsInMediaSection() {
             containerClassName="mb-12 text-white z-30"
           />
         </div>
-        
       </div>
 
       <div className="container -mt-32 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -86,21 +81,25 @@ export default function UsInMediaSection() {
           <MediaPublicationCard key={p.title} {...p} />
         ))}
       </div>
-      <div className="mt-12 xl:mt-24 pb-[40px] xl:pb-[80px]">
-        <ScrollVelocityContainer className="w-full">
-          <ScrollVelocityRow baseVelocity={2} direction={1} className="py-4">
+      <div className="mt-12 pb-[40px] xl:mt-24 h-[80px]">
+        <Marquee autoFill pauseOnHover speed={60} className="mt-4 w-full   overflow-y-hidden">
+          <ul
+            role="list"
+            className="flex w-full items-center justify-between gap-20"
+          >
             {logos.map((item) => (
-              <Image
-                src={item.logoSrc}
-                alt={item.logoAlt}
-                key={item.logoSrc}
-                width={300}
-                height={200}
-                className="mr-12"
-              />
+              <li key={item.logoSrc}>
+                <Image
+                  src={item.logoSrc}
+                  alt={item.logoAlt}
+                  width={300}
+                  height={200}
+                  
+                />
+              </li>
             ))}
-          </ScrollVelocityRow>
-        </ScrollVelocityContainer>
+          </ul>
+        </Marquee>
       </div>
     </section>
   );
