@@ -9,13 +9,13 @@ import { metaHome } from "@/lib/metadata";
 
 const roboto = Roboto({
   variable: "--font-roboto",
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "900"],
   display: "swap",
   preload: true,
 });
 const robotoCondensed = Roboto_Condensed({
   variable: "--font-roboto_condensed",
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "900"],
   display: "swap",
   preload: true,
 });

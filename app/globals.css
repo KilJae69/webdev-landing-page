@@ -102,13 +102,14 @@
 
 @utility text-h1 {
   font-size: var(--text-h1);
+  font-weight: 900;
   line-height: 1.2;
   
 }
 
 @utility text-h2 {
   font-size: var(--text-h2);
-  @apply font-bold  tracking-wide;
+  @apply font-black  tracking-wide;
   line-height: 1.1;
 }
 
