@@ -6,7 +6,6 @@ import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { cn } from "@/lib/utils";
 import SwipeHint from "./sections/hero-section/swipe-hint";
 
-
 type Item = {
   title: string;
   body: string;
@@ -43,7 +42,7 @@ export default function BeamBenefits() {
     <div className="relative">
       {/* <div className="pointer-events-none absolute left-0 bottom-0 z-10 h-full w-[40px] bg-gradient-to-r from-zinc-900" />
       <div className="pointer-events-none absolute right-0 bottom-0 z-10 h-full w-[40px] bg-gradient-to-l from-zinc-900" /> */}
-      <SwipeHint /> 
+      <SwipeHint />
       <div
         className={cn(
           "no-scrollbar relative w-full", // fill the container width
@@ -91,21 +90,19 @@ export default function BeamBenefits() {
               className={cn(
                 "flex max-w-[26rem] min-w-[19rem] shrink-0 flex-col items-center gap-2",
                 "lg:max-w-none lg:min-w-0",
-                i === 0 && "xl:items-start ",
-                i ===2 && "xl:items-end"
               )}
             >
-              <h3 className={cn("sm:text-md text-center text-sm font-semibold tracking-widest text-white uppercase",
-                 i === 0 && "xl:mx-0 ",
-                i ===2 && "xl:items-end"
-              )}>
+              <h3
+                className={cn(
+                  "sm:text-md text-center text-sm font-semibold tracking-widest text-white uppercase",
+                )}
+              >
                 {title}
               </h3>
               <div
                 ref={iconRefs[i]}
-                className={cn("relative z-10 mx-auto my-2 flex size-14 items-center justify-center rounded-full bg-white/85 p-3 shadow-sm backdrop-blur md:size-16",
-                  i === 0 && "xl:mx-0 xl:ml-0",
-                  i === 2 && "xl:mx-0",
+                className={cn(
+                  "relative z-10 mx-auto my-2 flex size-14 items-center justify-center rounded-full bg-white/85 p-3 shadow-sm backdrop-blur md:size-16",
                 )}
                 aria-hidden="true"
               >
@@ -114,11 +111,12 @@ export default function BeamBenefits() {
                   strokeWidth={2}
                 />
               </div>
-              <div className="bg-surface-1/30 w-full ">
-                <p className={cn("mx-auto max-w-[310px] text-center px-2 text-sm font-semibold text-white/80",
-                  i === 0 && "xl:mx-0 xl:text-start",
-                  i === 2 && "xl:ml-auto xl:mr-0 xl:text-end",
-                )}>
+              <div className="bg-surface-1/30 w-full">
+                <p
+                  className={cn(
+                    "mx-auto max-w-[310px] px-2 text-center text-sm font-semibold text-white/80",
+                  )}
+                >
                   {body}
                 </p>
               </div>

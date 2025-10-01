@@ -14,11 +14,9 @@ export default function Header() {
             <Image
               src="/avelon.svg"
               alt="avelon logo"
-              width={260}         // pick your real SVG aspect ratio
-              height={60}
-              priority             // above the fold
-             
-              className="w-[160px] md:w-[220px] xl:w-[260px] h-auto object-contain filter-primary"
+              className="filter-primary h-auto w-[175px] object-contain lg:w-[225px]"
+              width={275}
+              height={150}
             />
           </Link>
 
