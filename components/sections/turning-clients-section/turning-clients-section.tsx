@@ -44,7 +44,9 @@ export type StepData = {
 export default function TurningClientsSection() {
   const t = useTranslations();
 
- 
+  const { ref, isInView } = useLazyLoad({
+    rootMargin: "50px 0px 50px 0px",
+  });
 
   const steps: StepData[] = [
     {
@@ -78,7 +80,7 @@ export default function TurningClientsSection() {
   ];
 
   return (
-    <section  className="section-padding">
+    <section ref={ref} className="section-padding">
       <div className="container">
         <SectionHeading
           title={t("TurningClientsSection.title")}
@@ -86,7 +88,7 @@ export default function TurningClientsSection() {
         />
 
         <div className="mx-auto mt-12 flex max-w-6xl items-start justify-center gap-12 xl:mt-24">
-          {<ScrollContent steps={steps} />}
+          {isInView && <ScrollContent steps={steps} />}
         </div>
       </div>
     </section>
