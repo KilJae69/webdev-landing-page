@@ -21,13 +21,13 @@ export default function Home() {
       <UsInMediaSection />
 
       <TurningClientsSection />
-      {/* 
+
       <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />
       <ContactSection />
       <OurLocationSection />
-      <FaqSection />   */}
+      <FaqSection />
     </>
   );
 }
