@@ -32,7 +32,7 @@ function ScrollContentFallback() {
 
 export default function ContentWrapper({ steps }: { steps: StepData[] }) {
   const { ref, isInView } = useLazyLoad({
-    rootMargin: "50px 0px 50px 0px",
+    rootMargin: "300px 0px 300px 0px",
   });
   return (
     <div

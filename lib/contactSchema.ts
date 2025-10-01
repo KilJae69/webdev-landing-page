@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-/** Letters (any locale) with optional ' or - inside words */
-const lettersWord = /^[\p{L}'-]+$/u;
 
 function normalizeUrlMaybe(value: string) {
   const v = value.trim();
@@ -15,12 +13,7 @@ export const contactFormSchema = z.object({
   responsibleFullName: z
     .string()
     .trim()
-    .min(3, "Unesite puno ime i prezime.")
-    .refine((v) => {
-      const parts = v.split(/\s+/).filter(Boolean);
-      if (parts.length < 2) return false;
-      return parts.every((p) => p.length >= 2 && lettersWord.test(p));
-    }, { message: "Unesite ime i prezime (najmanje dvije riječi)." }),
+    .min(2, "Unesite puno ime i prezime."),
   email: z.string().trim().min(1, "Email adresa je obavezna.").email("Unesite važeću email adresu."),
   phone: z
   .string()

@@ -10,7 +10,7 @@ import MediaPresenceSection from "@/components/sections/media-presence/media-pre
 
 import UsInMediaSection from "@/components/sections/us-in-media-section/us-in-media-section";
 import TurningClientsSection from "@/components/sections/turning-clients-section/turning-clients-section";
-import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section-old";
+import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section";
 
 export default function Home() {
   return (
@@ -22,6 +22,7 @@ export default function Home() {
       <UsInMediaSection />
 
       <TurningClientsSection />
+      
 
        <MediaPresenceSection />
       <AboutUsSection />

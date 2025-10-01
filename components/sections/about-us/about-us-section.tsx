@@ -36,7 +36,7 @@ export default function AboutUsSection() {
               Pored toga, u našim sopstvenim izdanjima svakodnevno izveštavamo o
               trendovima i aktuelnim vestima iz sveta biznisa.
             </p>
-            <div className="mt-[40] flex justify-center xl:mt-[75px]">
+            <div className="mt-[40] w-[475px] max-w-full mx-auto xl:mt-[75px]">
               <CTA
                 href="/kontakt"
                 label="Želim da saznam više"

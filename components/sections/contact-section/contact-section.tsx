@@ -41,7 +41,7 @@ export default function ContactSection() {
 
         <DesktopLayout contactData={contactData} />
         <MobileLayout contactData={contactData} />
-        <div className="flex justify-center xl:mt-[75px]">
+        <div className=" xl:mt-[75px] w-[475px] max-w-full mx-auto">
           <CTA
             href="/kontakt"
             label="Pošaljite upit za saradnju"

@@ -101,7 +101,7 @@ export default function ScrollContent({ steps }: { steps: StepData[] }) {
               )}
             </div>
           ))}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex  mx-auto w-[475px] max-w-full justify-center">
           <CTA
             href="/kontakt"
             label="Pošaljite upit za saradnju"

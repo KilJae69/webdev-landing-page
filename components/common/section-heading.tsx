@@ -16,7 +16,7 @@ export default function SectionHeading({
   subtitleClassName,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("text-center", containerClassName)}>
+    <div className={cn("text-center max-w-4xl mx-auto", containerClassName)}>
       <h2 className={cn("text-h2 title-before mb-3 uppercase", className)}>
         {title}
       </h2>

@@ -22,7 +22,7 @@ const logos = [
 
 export default function MarqueeBanner() {
   return (
-    <div className="mt-12  relative z-40 bg-white section-padding ">
+    <div className="  relative z-40 bg-white section-padding ">
         <Marquee autoFill pauseOnHover speed={60} className="mt-4 w-full   overflow-y-hidden">
           <ul
             role="list"
