@@ -1,8 +1,9 @@
 // components/sections/turning-clients-section.tsx
-import { getTranslations } from "next-intl/server";
+
 import SectionHeading from "@/components/common/section-heading";
 
 import ScrollContent from "./scroll-content";
+import { useTranslations } from "next-intl";
 
 
 // ✅ serializable icon key
@@ -16,8 +17,8 @@ export type StepData = {
   icon: IconKey;        // <- string instead of component
 };
 
-export default async function TurningClientsSection() {
-  const t = await getTranslations();
+export default  function TurningClientsSection() {
+  const t =  useTranslations();
 
   const steps: StepData[] = [
     {
@@ -59,7 +60,7 @@ export default async function TurningClientsSection() {
         />
 
         <div className="mx-auto mt-12 flex max-w-6xl items-start justify-center gap-12 xl:mt-24">
-          <ScrollContent steps={steps} />
+          {/* <ScrollContent steps={steps} /> */}
         </div>
 
         
