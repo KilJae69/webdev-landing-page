@@ -7,9 +7,10 @@ import CollaborationSection from "@/components/sections/collaboration-section";
 import AboutUsSection from "@/components/sections/about-us/about-us-section";
 
 import MediaPresenceSection from "@/components/sections/media-presence/media-presence-section";
-import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section-new";
+
 import UsInMediaSection from "@/components/sections/us-in-media-section/us-in-media-section";
 import TurningClientsSection from "@/components/sections/turning-clients-section/turning-clients-section";
+import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section-old";
 
 export default function Home() {
   return (
@@ -17,17 +18,17 @@ export default function Home() {
       <HeroSection />
 
       <CompanyInMediaSection />
-      {/* <IncreaseTrustSection /> */}
+      <IncreaseTrustSection /> 
       <UsInMediaSection />
 
       <TurningClientsSection />
 
-      {/* <MediaPresenceSection />
+       <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />
       <ContactSection />
       <OurLocationSection />
-      <FaqSection /> */}
+      <FaqSection /> 
     </>
   );
 }

@@ -1,8 +1,7 @@
 import SectionHeading from "@/components/common/section-heading";
 import { useTranslations } from "next-intl";
 import MediaPublicationCard from "./media-publication-card";
-import Marquee from "react-fast-marquee";
-import Image from "next/image";
+
 
 const publications = [
   {
@@ -34,24 +33,7 @@ const publications = [
   },
 ];
 
-const logos = [
-  {
-    logoSrc: "/images/gewinner-logo.png",
-    logoAlt: "GEWINNER Magazin logo",
-  },
-  {
-    logoSrc: "/images/untermenher-logo.png",
-    logoAlt: "Unternehmer Journal logo",
-  },
-  {
-    logoSrc: "/images/arbeitgeber-logo.png",
-    logoAlt: "Consulting Magazin logo",
-  },
-  {
-    logoSrc: "/images/business-woman-logo.png",
-    logoAlt: "Business Woman logo",
-  },
-];
+
 
 export default function UsInMediaSection() {
   const t = useTranslations();
@@ -81,26 +63,7 @@ export default function UsInMediaSection() {
           <MediaPublicationCard key={p.title} {...p} />
         ))}
       </div>
-      <div className="mt-12 pb-[40px] xl:mt-24 h-[80px]">
-        <Marquee autoFill pauseOnHover speed={60} className="mt-4 w-full   overflow-y-hidden">
-          <ul
-            role="list"
-            className="flex w-full items-center justify-between gap-20"
-          >
-            {logos.map((item) => (
-              <li key={item.logoSrc}>
-                <Image
-                  src={item.logoSrc}
-                  alt={item.logoAlt}
-                  width={300}
-                  height={200}
-                  
-                />
-              </li>
-            ))}
-          </ul>
-        </Marquee>
-      </div>
+      
     </section>
   );
 }
