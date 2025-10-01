@@ -13,15 +13,15 @@ export default function HeroSection() {
     <AuroraBackground>
       <section
         id="hero"
-        className="fullhd:pb-[200px] fullhd:pt-28 relative isolate grid w-full overflow-hidden pt-10 pb-[200px] lg:pt-24 lg:pb-[275px]"
+        className="fullhd:pb-[200px] fullhd:pt-64 relative isolate grid w-full overflow-hidden pt-16 lg:pt-48  pb-[200px]  lg:pb-[275px]"
       >
         {/* your hero content here */}
         <div className="container-wide mx-auto flex">
           <div className="m-auto py-[150px] lg:pt-[100px]">
             <HeroDisplayTitle />
 
-            <div className="mx-auto mt-[50px]">
-              <p className="xs:text-2xl laptop:leading-8 mx-auto max-w-4xl text-center text-lg leading-6 text-pretty text-white lg:text-start xl:text-center xl:text-3xl">
+            <div className="mx-auto mt-[50px] max-w-4xl">
+              <p className="text-center  text-hero-subtitle">
                 Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
                 za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
                 poslovnu reputaciju.

@@ -10,7 +10,7 @@ export function HeroDisplayTitle() {
   return (
     <h1
       className={cn(
-        "mx-auto text-center font-black",
+        "mx-auto text-center relative font-black ",
         // tight, but not negative; prevents overlaps
         "leading-[1.06]",
         // responsive size (you already have text-h1; keep using it if you prefer)
@@ -18,7 +18,7 @@ export function HeroDisplayTitle() {
       )}
     >
       {/* Row 1 */}
-      <span className="text-gradient block">
+      <span className="text-gradient absolute xxs:left-[1.2em] md:left-[1.7em] -top-[1.2em] block">
         VIŠE&nbsp;
         <FlipWords className="text-primary" words={words} /> <br />
       </span>
