@@ -17,16 +17,16 @@ export default function Home() {
       <HeroSection />
 
      <CompanyInMediaSection />
-      {/* <IncreaseTrustSection />
+     {/* <IncreaseTrustSection /> */}
       <UsInMediaSection />
 
-      <TurningClientsSection />
+      {/* <TurningClientsSection />
       <MediaPresenceSection />
       <AboutUsSection />
       <CollaborationSection />
       <ContactSection />
       <OurLocationSection />
-      <FaqSection />  */}
+      <FaqSection />   */}
     </>
   );
 }
