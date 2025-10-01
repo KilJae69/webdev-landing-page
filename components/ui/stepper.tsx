@@ -214,7 +214,7 @@ export default function Stepper({
                   type="button"
                   onClick={handleBack}
                   aria-label="Previous step"
-                  className={`group cursor-pointer focus-visible:ring-primary/60 inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-neutral-700 shadow-sm transition hover:bg-neutral-50 hover:shadow focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99] md:text-lg ${currentStep === 1 ? "pointer-events-none opacity-50" : ""}`}
+                  className={`group f inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-neutral-700 focus-visible:outline-none active:scale-[0.99] md:text-lg ${currentStep === 1 ? "pointer-events-none opacity-50" : ""}`}
                   {...backButtonProps}
                 >
                   {/* Left chevron */}
@@ -245,7 +245,7 @@ export default function Stepper({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next step"
-                  className="group text-md cursor-pointer bg-primary hover:bg-primary/90 focus-visible:ring-primary/60 inline-flex items-center gap-2 rounded-lg px-8 py-3 font-medium tracking-wider text-white uppercase transition focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99] md:text-xl"
+                  className="group text-md bg-primary hover:bg-primary/90 focus-visible:ring-primary/60 inline-flex cursor-pointer items-center gap-2 rounded-lg px-8 py-3 font-medium tracking-wider text-white uppercase transition focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99] md:text-xl"
                   {...nextButtonProps}
                 >
                   <span>{nextButtonText}</span>
