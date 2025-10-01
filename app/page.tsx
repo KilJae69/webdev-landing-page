@@ -16,8 +16,8 @@ export default function Home() {
     <>
       <HeroSection />
 
-      {/* <CompanyInMediaSection />
-      <IncreaseTrustSection />
+     <CompanyInMediaSection />
+      {/* <IncreaseTrustSection />
       <UsInMediaSection />
 
       <TurningClientsSection />
@@ -26,7 +26,7 @@ export default function Home() {
       <CollaborationSection />
       <ContactSection />
       <OurLocationSection />
-      <FaqSection /> */}
+      <FaqSection />  */}
     </>
   );
 }
