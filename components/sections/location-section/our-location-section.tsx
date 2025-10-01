@@ -7,7 +7,7 @@ import Image from "next/image";
 import LocationGallery from "@/components/sections/location-section/location-gallery";
 export default function OurLocationSection() {
   return (
-    <section className="relative pb-[75px]">
+    <section className="relative py-[75px] ">
       <Image
         src={locationMain}
         alt="location background"
@@ -15,7 +15,7 @@ export default function OurLocationSection() {
         className="pointer-events-none absolute inset-0 z-0 object-cover "
       />
       <div className="linear-gradient-dark pointer-events-none absolute inset-0 z-10 h-full w-full" />
-      <div className="container h-[650px]">
+      <div className="container ">
         <div className="mx-auto flex h-full w-full max-w-5xl flex-col justify-end">
           <LocationGallery />
           <div className="relative z-20 grid w-full bg-white p-[15px] sm:grid-cols-2 sm:grid-rows-2 sm:pt-[15px] sm:pl-[25px] md:pt-[25px] md:pl-[50px]">

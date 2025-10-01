@@ -330,6 +330,61 @@
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.70) 100%);
   }
 
+  /* Gold glow effects */
+.gold-glow-soft {
+  text-shadow: 
+    0 0 10px rgba(208, 162, 73, 0.6),
+    0 0 20px rgba(208, 162, 73, 0.4),
+    0 0 30px rgba(208, 162, 73, 0.2);
+}
+
+.gold-glow-medium {
+  text-shadow: 
+    0 0 15px rgba(208, 162, 73, 0.8),
+    0 0 25px rgba(208, 162, 73, 0.6),
+    0 0 35px rgba(208, 162, 73, 0.4),
+    0 0 45px rgba(208, 162, 73, 0.2);
+}
+
+.gold-glow-strong {
+  color: #D0A249;
+  text-shadow: 
+    0 0 10px #D0A249,
+    0 0 20px #D0A249,
+    0 0 30px #D0A249,
+    0 0 40px #D9B870,
+    0 0 70px #D9B870,
+    0 0 80px #D9B870,
+    0 0 100px #D9B870;
+}
+
+/* White glow effects */
+.white-glow-soft {
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(255, 255, 255, 0.4),
+    0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.white-glow-medium {
+  text-shadow: 
+    0 0 15px rgba(255, 255, 255, 0.8),
+    0 0 25px rgba(255, 255, 255, 0.6),
+    0 0 35px rgba(255, 255, 255, 0.4),
+    0 0 45px rgba(255, 255, 255, 0.2);
+}
+
+.white-glow-strong {
+  color: #ffffff;
+  text-shadow: 
+    0 0 10px #ffffff,
+    0 0 20px #ffffff,
+    0 0 30px #ffffff,
+    0 0 40px #f8fafc,
+    0 0 70px #f8fafc,
+    0 0 80px #f8fafc,
+    0 0 100px #f8fafc;
+}
 
 
   /* Clipped Image */

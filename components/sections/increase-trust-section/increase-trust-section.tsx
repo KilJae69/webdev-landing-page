@@ -3,11 +3,13 @@ import CTA from "@/components/common/CTA";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { HelpCircle, MessageSquare } from "lucide-react";
-import { AnimatedListDemo } from "./two-animated-lists";
 
 import MarqueeBanner from "@/components/common/marquee-banner";
 
 import ParallaxSection from "./parallax-section";
+import SectionHeading from "@/components/common/section-heading";
+import { Highlighter } from "@/components/ui/highlighter";
+import { FadeIn, FadeInStagger } from "@/components/common/FadeIn";
 
 type QA = { q: string; a: string };
 
@@ -45,29 +47,26 @@ export default function IncreaseTrustSection() {
           priority
           />
           
-          </div> */}
+          </div>  */}
 
         <div className="relative z-30 container text-white">
           {/* Main Heading */}
-          <div className="text-center text-white">
-            <h2 className="text-h2 title-before title-before-white mb-3 uppercase">
-              {t("IncreaseTrustSection.title")}
-            </h2>
-          </div>
+
+          <SectionHeading
+            className="title-before-white"
+            title={t("IncreaseTrustSection.title")}
+          />
 
           {/* Questions */}
 
           {/* Q&A cards */}
           <dl className="mx-auto mt-10 grid gap-6 sm:mt-12 md:grid-cols-2">
             {qa.map((item, i) => (
-              <div
-                key={i}
-                className="space-y-6 rounded-2xl bg-white/8 p-6 text-center ring-1 ring-white/10 backdrop-blur-md transition-[box-shadow,transform] hover:shadow-xl hover:shadow-black/30 motion-safe:hover:translate-y-[-1px] md:text-start"
-              >
+              <div key={i} className="space-y-6 p-6 text-center md:text-start">
                 <dt className="flex flex-col items-center gap-3 md:flex-row md:items-start">
                   <span
                     aria-hidden="true"
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20"
+                    className="bg-primary inline-flex size-12 shrink-0 items-center justify-center rounded-full"
                   >
                     <HelpCircle className="size-7 animate-pulse" />
                   </span>
@@ -76,57 +75,69 @@ export default function IncreaseTrustSection() {
                   </span>
                 </dt>
 
-                <dd className="mt-4 flex flex-col items-center gap-3 text-black md:flex-row md:items-start">
+                <dd className="mt-4 flex flex-col items-center gap-3 md:flex-row md:items-start">
                   <span
                     aria-hidden="true"
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 ring-1 ring-emerald-400/30"
+                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white"
                   >
-                    <MessageSquare className="size-7 animate-pulse" />
+                    <MessageSquare className="text-primary size-7 animate-pulse" />
                   </span>
-                  <p className="text-paragraph max-w-[62ch] text-black">
+                  <p className="text-paragraph max-w-[62ch] leading-7 text-white">
                     {item.a}
                   </p>
                 </dd>
               </div>
             ))}
           </dl>
-        
 
-          <div className="relative w-full">
-            <h3 className="text-h2 text-center">
-              Da li je bitna vidljivost u medijima?
+          <div className="relative mt-12 w-full">
+            <h3 className="text-center text-4xl">
+              Da li je bitna{" "}
+              <Highlighter color="var(--color-primary)">
+                vidljivost u medijima?
+              </Highlighter>
             </h3>
             <div className="mt-24 flex w-full flex-col justify-center gap-12 md:flex-row">
-              <div className="text-hero-subtitle relative flex-1 bg-white px-6 py-18 text-center text-black italic shadow-lg">
-                <ul className="space-y-6">
-                  {withoutItems.map((item) => (
-                    <li key={item}>
-                      <p>{item}</p>
-                    </li>
-                  ))}
-                </ul>
-                <div className="absolute -top-12 left-1/2 size-24 -translate-x-1/2">
+              <div className="text-paragraph relative flex-1 rounded bg-white px-2 py-12 text-center text-black shadow-lg md:px-6 lg:py-18">
+                <FadeInStagger>
+                  <ul className="space-y-6">
+                    {withoutItems.map((item) => (
+                      <FadeIn key={item}>
+                        <li>
+                          <p>{item}</p>
+                        </li>
+                      </FadeIn>
+                    ))}
+                  </ul>
+                </FadeInStagger>
+                <div className="bg-primary absolute -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full lg:-top-11 lg:size-22">
                   <Image
                     src={"/icons/x-vector.svg"}
-                    fill
-                    className="filter-primary"
+                    width={40}
+                    height={40}
+                    className="filter-white"
                     alt="check mark"
                   />
                 </div>
               </div>
-              <div className="bg-primary text-hero-subtitle relative flex-1 px-6 py-18 text-center text-white italic shadow-lg">
-                <ul className="space-y-6">
-                  {withItems.map((item) => (
-                    <li key={item}>
-                      <p>{item}</p>
-                    </li>
-                  ))}
-                </ul>
-                <div className="absolute -top-14 left-1/2 size-24 -translate-x-1/2">
+              <div className="bg-primary text-paragraph relative flex-1 rounded px-2 py-12 text-center text-white shadow-lg md:px-6 lg:py-18">
+                <FadeInStagger>
+                  <ul className="space-y-6">
+                    {withItems.map((item) => (
+                      <FadeIn key={item}>
+                        <li>
+                          <p>{item}</p>
+                        </li>
+                      </FadeIn>
+                    ))}
+                  </ul>
+                </FadeInStagger>
+                <div className="absolute -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full bg-white lg:-top-11 lg:size-22">
                   <Image
                     src={"/icons/check-vector.svg"}
-                    fill
-                    className="filter-white"
+                    width={40}
+                    height={40}
+                    className="filter-primary"
                     alt="check mark"
                   />
                 </div>
@@ -146,7 +157,10 @@ export default function IncreaseTrustSection() {
           </div>
         </div>
       </section>
-      <ParallaxSection imageUrl="/images/news-bcg.jpeg"></ParallaxSection>
+      <ParallaxSection imageUrl="/images/news-bcg.jpeg">
+        {" "}
+        <h3 className="text-h2">Postanite brend o kome mediji pričaju — a klijenti veruju.</h3>
+      </ParallaxSection>
       <MarqueeBanner />
     </>
   );

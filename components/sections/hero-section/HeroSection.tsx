@@ -10,11 +10,11 @@ import { AuroraBackground } from "@/components/ui/aurora-background";
 
 export default function HeroSection() {
   return (
-    // <AuroraBackground>
-      <section
-        id="hero"
-        className="fullhd:pb-[200px] bg-black fullhd:pt-64 relative w-full overflow-hidden pt-16 pb-[200px] lg:pt-48 lg:pb-[275px]"
-      >
+    <AuroraBackground>
+    <section
+    id="hero"
+    className="fullhd:pb-[200px] bg-black fullhd:pt-64 relative w-full overflow-hidden pt-16 pb-[200px] lg:pt-48 lg:pb-[275px]"
+    >
         {/* your hero content here */}
         <div className="container-wide mx-auto">
           <div className="py-[150px] lg:pt-[100px]">
@@ -32,7 +32,8 @@ export default function HeroSection() {
                   <CTA
                     href="/kontakt"
                     label="Želim da saznam više"
-                    rippleColor="var(--color-black)"
+                    rippleColor="var(--color-white)"
+                    hoverTextColor="var(--color-black)"
                     disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
                   />
                 </div>
@@ -54,6 +55,6 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
-    // </AuroraBackground>
+  </AuroraBackground>
   );
 }

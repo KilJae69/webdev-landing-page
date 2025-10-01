@@ -30,7 +30,7 @@ export default function TextArea({
             alt={label || "Textarea Icon"}
             width={24}
             height={24}
-            className="absolute top-[20px] left-[20px] z-10 h-[24px] w-[24px] object-contain"
+            className="absolute top-[20px] filter-primary left-[20px] z-10 h-[24px] w-[24px] object-contain"
           />
         )}
 
