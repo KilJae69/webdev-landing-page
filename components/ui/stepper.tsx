@@ -14,7 +14,6 @@ import { UseFormTrigger } from "react-hook-form";
 import StatusButton from "./status-button";
 import { Contact } from "@/lib/contactSchema";
 
-
 interface StepperProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   isSubmitting: boolean;
@@ -77,9 +76,7 @@ export default function Stepper({
   const validateCurrentStep = async () => {
     if (!stepFields.length || currentStep > stepFields.length) return true;
 
-    const fieldsToValidate = stepFields[
-      currentStep - 1
-    ] as (keyof Contact)[];
+    const fieldsToValidate = stepFields[currentStep - 1] as (keyof Contact)[];
     setAttemptedNext(true);
     return await trigger(fieldsToValidate);
   };
@@ -106,7 +103,7 @@ export default function Stepper({
     if (!isValid) return;
 
     if (!isLastStep) {
-      setDirection(1);
+      setDirection(-1);
       updateStep(currentStep + 1);
       scrollToFormTop();
     }
@@ -114,7 +111,7 @@ export default function Stepper({
 
   const handleBack = () => {
     if (currentStep > 1) {
-      setDirection(-1);
+      setDirection(1);
       updateStep(currentStep - 1);
       scrollToFormTop();
     }
@@ -146,9 +143,7 @@ export default function Stepper({
   // Check if current step has errors
   const currentStepHasErrors = () => {
     if (!stepFields.length || !attemptedNext) return false;
-    const currentFields = stepFields[
-      currentStep - 1
-    ] as (keyof Contact)[];
+    const currentFields = stepFields[currentStep - 1] as (keyof Contact)[];
     return currentFields.some((field) => errors[field]);
   };
 
@@ -201,10 +196,10 @@ export default function Stepper({
         </StepContentWrapper>
 
         {!isCompleted && (
-          <div className={`px-1 pb-8 md:px-8 relative z-10 ${footerClassName}`}>
-            <div className="min-h-[40px]   bg-transparent">
+          <div className={`relative z-10 px-1 pb-8 md:px-8 ${footerClassName}`}>
+            <div className="flex min-h-[22px] bg-transparent">
               {currentStepHasErrors() && (
-                <div className="my-4 text-sm text-red-500">
+                <div className="absolute -top-4 my-4 text-sm text-red-500">
                   Molimo da ispravite unose prije narednog koraka.
                 </div>
               )}
@@ -218,19 +213,29 @@ export default function Stepper({
                 <button
                   type="button"
                   onClick={handleBack}
-                  className={`cursor-pointer rounded px-4 py-2 transition duration-350 ${
-                    currentStep === 1
-                      ? "pointer-events-none opacity-50"
-                      : "text-neutral-700 hover:text-neutral-900"
-                  }`}
+                  aria-label="Previous step"
+                  className={`group cursor-pointer focus-visible:ring-primary/60 inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-neutral-700 shadow-sm transition hover:bg-neutral-50 hover:shadow focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99] md:text-lg ${currentStep === 1 ? "pointer-events-none opacity-50" : ""}`}
                   {...backButtonProps}
                 >
-                  {backButtonText}
+                  {/* Left chevron */}
+                  <svg
+                    className="-ml-1 size-5 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                  <span className="tracking-wide">{backButtonText}</span>
                 </button>
               )}
               {isLastStep ? (
                 <StatusButton
-                  className="w-[200px]"
+                  className="w-[200px] uppercase"
                   onReset={handleInternalReset}
                   isSubmitting={isSubmitting}
                   isSubmitSuccessful={isSubmitSuccessful}
@@ -239,10 +244,24 @@ export default function Stepper({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="text-md bg-primary hover:bg-primary/80 flex cursor-pointer items-center justify-center rounded-lg px-4 py-2 font-medium tracking-wider text-white transition duration-350 active:ring-2 md:text-xl"
+                  aria-label="Next step"
+                  className="group text-md cursor-pointer bg-primary hover:bg-primary/90 focus-visible:ring-primary/60 inline-flex items-center gap-2 rounded-lg px-8 py-3 font-medium tracking-wider text-white uppercase transition focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99] md:text-xl"
                   {...nextButtonProps}
                 >
-                  {nextButtonText}
+                  <span>{nextButtonText}</span>
+                  {/* Right chevron */}
+                  <svg
+                    className="-mr-1 size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
                 </button>
               )}
             </div>
@@ -386,17 +405,29 @@ function StepIndicator({
     >
       <m.div
         variants={{
-          inactive: { scale: 1, backgroundColor: "#f2f2f2", color: "var(--color-primary)" },
-          active: { scale: 1, backgroundColor: "#d0a24999", color: "var(--color-primary)" },
-          complete: { scale: 1, backgroundColor: "var(--color-primary)", color: "var(--color-primary)" },
+          inactive: {
+            scale: 1,
+            backgroundColor: "#f2f2f2",
+            color: "var(--color-primary)",
+          },
+          active: {
+            scale: 1,
+            backgroundColor: "#d0a24999",
+            color: "var(--color-primary)",
+          },
+          complete: {
+            scale: 1,
+            backgroundColor: "var(--color-primary)",
+            color: "var(--color-primary)",
+          },
         }}
         transition={{ duration: 0.3 }}
-        className="flex size-8 md:size-12 items-center justify-center rounded-lg font-semibold"
+        className="flex size-8 items-center justify-center rounded-lg font-semibold md:size-12"
       >
         {status === "complete" ? (
-          <CheckIcon className="size-4 md:size-6 text-white" />
+          <CheckIcon className="size-4 text-white md:size-6" />
         ) : status === "active" ? (
-          <div className="size-3 md:size-4 rounded-full bg-white" />
+          <div className="size-3 rounded-full bg-white md:size-4" />
         ) : (
           <span className="text-sm md:text-lg">{step}</span>
         )}

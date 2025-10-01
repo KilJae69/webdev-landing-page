@@ -11,9 +11,9 @@ export default function PrivacyPage() {
   const LAST_UPDATED = "30.09.2025"; // osveži po potrebi
 
   return (
-    <section className="section-margin">
+    <section className="mb-[80px]">
       <PageHeading title="Politika privatnosti" showHomeLink showContactLink />
-      <div className="container mx-auto max-w-3xl px-6 py-12 prose prose-lg lg:prose-xl prose-headings:scroll-mt-28">
+      <div className="container mx-auto max-w-3xl px-6 py-12 prose prose-lg lg:prose-xl ">
         <p className="text-sm text-neutral-500">Poslednje ažuriranje: {LAST_UPDATED}</p>
 
         <h2>1. Uvod</h2>

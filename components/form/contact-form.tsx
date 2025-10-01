@@ -52,7 +52,7 @@ console.log(data);
 };
 
   return (
-    <form className="rounded-md" onSubmit={handleSubmit(onSubmit)}>
+    <form className="rounded-md " onSubmit={handleSubmit(onSubmit)}>
       <Stepper
         isSubmitting={isSubmitting}
         isSubmitSuccessful={isSubmitSuccessful}
@@ -62,6 +62,7 @@ console.log(data);
         stepFields={stepFields as any}
         trigger={trigger as any}
         errors={errors as any}
+        contentClassName="min-h-[298px]"
       >
         {/* Step 1 */}
         <Step>
@@ -70,7 +71,7 @@ console.log(data);
               <span className="font-semibold">Podaci o</span>{" "}
               <span className="text-primary font-semibold">firmi</span>
             </h3>
-            <div className="space-y-8">
+            <div className="space-y-12 ">
               <TextInput
                 icon={"/icons/company.svg"}
                 label="Naziv firme *"
@@ -95,7 +96,7 @@ console.log(data);
               <span className="font-semibold">Odgovorna</span>{" "}
               <span className="text-primary font-semibold">osoba</span>
             </h3>
-            <div className="space-y-8">
+            <div className="space-y-12">
               <TextInput
                 icon={"/icons/user.svg"}
                 label="Ime i prezime *"
@@ -121,7 +122,7 @@ console.log(data);
               <span className="font-semibold">Kontakt</span>{" "}
               <span className="text-primary font-semibold">telefon</span>
             </h3>
-            <div className="space-y-8">
+            <div className="space-y-12">
               <TextInput
                 icon={"/icons/phone.svg"}
                 label="Broj telefona *"
@@ -134,7 +135,7 @@ console.log(data);
                 icon={"/icons/message.svg"}
                 label="Poruka (opcionalno)"
                 placeholder="Kako vam možemo pomoći?"
-                textareaClassName="min-h-[100px]"
+                textareaClassName="min-h-[200px]"
               />
             </div>
           </div>

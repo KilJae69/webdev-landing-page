@@ -22,7 +22,7 @@ export default function TextInput({
 }: TextInputProps) {
   console.log(error);
   return (
-    <div className={cn("relative flex flex-col", wrapperClassName)}>
+    <div className={cn("relative ", wrapperClassName)}>
       <div className="relative">
         {icon && (
           <Image
@@ -71,7 +71,7 @@ export default function TextInput({
       <p
         role="alert"
         className={cn(
-          "mt-1 min-h-[16px] text-[12px]", // reserves space
+          " absolute -bottom-6 text-xs", // reserves space
           error ? "text-red-500" : "invisible", // keep height when no error
         )}
       >

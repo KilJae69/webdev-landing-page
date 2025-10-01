@@ -9,11 +9,15 @@ import { metaHome } from "@/lib/metadata";
 
 const roboto = Roboto({
   variable: "--font-roboto",
+  weight: ["400", "500", "700"],
   display: "swap",
+  preload: true,
 });
 const robotoCondensed = Roboto_Condensed({
   variable: "--font-roboto_condensed",
+  weight: ["400", "500", "700"],
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = metaHome();
@@ -26,11 +30,11 @@ export default async function RootLayout({
   return (
     <html className="h-full" lang={"rs"}>
       <body
-        className={`${roboto.variable} ${robotoCondensed.variable} antialiased relative flex min-h-full flex-col`}
+        className={`${roboto.variable} ${robotoCondensed.variable} relative flex min-h-full flex-col antialiased`}
       >
         <NextIntlClientProvider>
           <Providers>
-            <Header/>
+            <Header />
             <main>{children}</main>
             <Footer />
             <div id="modal-root"></div>

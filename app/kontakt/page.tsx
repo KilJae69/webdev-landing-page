@@ -7,7 +7,7 @@ export const metadata: Metadata = metaContact();
 
 export default function ContactPage() {
   return (
-    <section>
+    <section className="pb-[80px]">
       <PageHeading title="Kontaktirajte nas" showHomeLink />
       <div className="container">
         <ContactForm />

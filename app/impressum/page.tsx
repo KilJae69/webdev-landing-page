@@ -16,7 +16,7 @@ export default function ImpressumPage() {
   const LAST_UPDATED = "30.09.2025";
 
   return (
-    <section className="section-margin">
+    <section className="mb-[80px]">
       <PageHeading title="Impressum" showHomeLink showContactLink />
       <div className="prose-lg lg:prose-xl prose prose-neutral container mx-auto max-w-3xl px-6 py-12">
         <p className="text-sm text-neutral-500">

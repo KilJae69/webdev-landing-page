@@ -21,7 +21,7 @@ export default function HeroSection() {
             <HeroDisplayTitle />
 
             <div className="mx-auto mt-8 xl:pl-8">
-              <p className="xs:text-xl laptop:leading-8 mx-auto max-w-3xl text-center text-lg leading-6 text-pretty text-white lg:text-start xl:text-center">
+              <p className="xs:text-xl laptop:leading-8 mx-auto max-w-3xl text-center text-lg leading-6 text-pretty text-white">
                 Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
                 za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
                 poslovnu reputaciju.
@@ -33,6 +33,7 @@ export default function HeroSection() {
                   label="Želim da saznam više"
                   rippleColor="var(--color-black)"
                   disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+                  containerClassName="!w-full"
                 />
               </div>
             </div>

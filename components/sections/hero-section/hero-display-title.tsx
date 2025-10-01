@@ -10,7 +10,7 @@ export function HeroDisplayTitle() {
   return (
     <h1
       className={cn(
-        " text-center lg:text-start mx-auto font-black",
+        " text-center xl:text-start mx-auto font-black",
         // tight, but not negative; prevents overlaps
         "leading-[1.06]",
         // responsive size (you already have text-h1; keep using it if you prefer)

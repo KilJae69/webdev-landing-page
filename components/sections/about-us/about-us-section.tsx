@@ -42,6 +42,7 @@ export default function AboutUsSection() {
                 label="Želim da saznam više"
                 rippleColor="var(--color-black)"
                 disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+                disclaimerClassname="!text-black"
               />
             </div>
           </div>

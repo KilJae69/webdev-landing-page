@@ -26,7 +26,7 @@ export default function StatusButton({
       type="submit"
       disabled={isSubmitting}
       className={cn(
-        "group relative h-12 w-full cursor-pointer overflow-hidden rounded-md bg-primary px-6 text-lg font-semibold text-white transition-colors duration-300 hover:bg-primary/80 disabled:opacity-80 disabled:hover:bg-primary",
+        "group relative h-12 w-full cursor-pointer overflow-hidden rounded-md bg-primary px-3 xs:px-6 text-md md:text-lg font-semibold text-white transition-colors duration-300 hover:bg-primary/80 disabled:opacity-80 disabled:hover:bg-primary",
         className
       )}
     >

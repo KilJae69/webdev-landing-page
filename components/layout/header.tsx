@@ -1,29 +1,33 @@
+// components/layout/header.tsx
 import Image from "next/image";
 import CTA from "@/components/common/CTA";
 import Link from "next/link";
-// import CTA from "../common/CTA";
 
 export default function Header() {
   return (
-    <header className="absolute top-0 z-20 w-full">
-      <div className="container-wide py-6">
-        <div className="flex w-full items-center justify-center md:justify-between">
-          <Link href={"/"}>
+    // absolute, not fixed
+    <header className="absolute inset-x-0 top-0 z-50 py-6">
+      <div className="container-wide h-full">
+        <div className="flex h-full w-full items-center justify-center md:justify-between">
+          {/* Intrinsic sizing reserves space immediately (no layout jump) */}
+          <Link href="/" className="block" aria-label="Avelon home">
             <Image
-              src={"/avelon.svg"}
+              src="/avelon.svg"
               alt="avelon logo"
-              className="filter-primary h-auto w-[225px] object-contain lg:w-[300px]"
-              width={300}
-              height={200}
+              width={260}         // pick your real SVG aspect ratio
+              height={60}
+              priority             // above the fold
+             
+              className="w-[160px] md:w-[220px] xl:w-[260px] h-auto object-contain filter-primary"
             />
           </Link>
 
           <CTA
             rippleColor="var(--color-white)"
-            hoverTextColor="var-(color-black)"
+            hoverTextColor="var(--color-black)"
             href="/kontakt"
             label="KONTAKTIRAJTE NAS"
-            containerClassName="py-4 lg:text-[1rem] mb-4 hidden md:block"
+            containerClassName="hidden md:block lg:text-[1rem]"
           />
         </div>
       </div>

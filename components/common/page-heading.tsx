@@ -24,7 +24,7 @@ export default function PageHeading({
   linksClassName,
 }: PageHeadingProps) {
   return (
-    <div className={cn("bg-black pt-[190px] pb-[90px] text-center text-white", containerClassName)}>
+    <div className={cn("bg-black pt-[150px] pb-[60px] text-center text-white", containerClassName)}>
       <div className="container">
 
         <h1 className={cn("title-before title-before-white mb-3 font-bold text-h1 uppercase", className)}>

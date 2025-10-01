@@ -108,7 +108,7 @@ export default function RippleLinkButton({
       onPointerUp={removeRipple}
       onPointerLeave={removeRipple}
       className={cn(
-        `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden rounded px-6 py-5 text-center font-bold tracking-wider uppercase shadow-md transition duration-[600ms] lg:text-[1.2rem]`,
+        `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden rounded px-6 py-5 text-center font-bold tracking-wider uppercase shadow-md transition-colors duration-[600ms] lg:text-[1.2rem]`,
         invert
           ? "text-primary-accent bg-white"
           : "bg-primary text-primary-accent text-white",

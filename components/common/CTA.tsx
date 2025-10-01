@@ -46,7 +46,7 @@ export default function CTA({
     rootMargin: "50px 0px 50px 0px",
   });
   return (
-    <div ref={ref} className="max-w-full">
+    <div ref={ref} className="max-w-full relative">
       <RippleLinkButton
         href={href}
         invert={invert}
@@ -61,7 +61,7 @@ export default function CTA({
         {label}
       </RippleLinkButton>
       {disclaimerText && (
-        <div className="flex h-[70px] items-end justify-center text-center sm:h-[40px]">
+        <div className="flex h-[70px]   items-end justify-center text-center sm:h-[40px]">
           {isInView && (
             <TextGenerateEffect
               className={disclaimerClassname}

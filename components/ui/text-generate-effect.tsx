@@ -51,7 +51,7 @@ export const TextGenerateEffect = ({
   };
 
   return (
-    <div className={cn("leading-snug font-bold tracking-wide", className)}>
+    <div className={cn("leading-snug font-bold  tracking-wide", className)}>
       {renderWords()}
     </div>
   );

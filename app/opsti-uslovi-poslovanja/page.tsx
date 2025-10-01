@@ -11,7 +11,7 @@ export default function TermsPage() {
   const LAST_UPDATED = "30.09.2025";
 
   return (
-    <section className="section-margin">
+    <section className="mb-[80px]">
       <PageHeading
         title="Opšti uslovi poslovanja"
         showHomeLink
