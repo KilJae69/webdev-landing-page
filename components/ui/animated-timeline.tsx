@@ -204,7 +204,7 @@ export function AnimatedTimeline({
   };
 
   return (
-    <div className={`relative py-4 ${className}`}>
+    <div className={`relative max-w-sm py-4 ${className}`}>
       {events.map((event, index) => (
         <div key={event.id} onClick={() => onEventClick?.(event)}>
           <TimelineItem

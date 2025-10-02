@@ -12,7 +12,10 @@ import {
 
 type Variant = "without" | "with";
 
-function mapTitlesToTimelineEvents(titles: string[], prefix: string): TimelineEvent[] {
+function mapTitlesToTimelineEvents(
+  titles: string[],
+  prefix: string,
+): TimelineEvent[] {
   return titles.map((title, i) => ({ id: `${prefix}-${i}`, title }));
 }
 
@@ -70,32 +73,45 @@ export function ListCardTimeline({
   return (
     <div
       className={cn(
-        "relative flex-1 rounded w-lg max-w-full lg:max-w-lg mx-auto shadow-lg px-2 py-12 md:px-6 lg:py-18",
+        "relative mx-auto w-lg max-w-full flex-1 rounded px-2 py-12 shadow-lg md:px-6 lg:max-w-lg",
         variant === "without" ? "bg-white text-black" : "bg-primary text-white",
         className,
       )}
       aria-label={ariaLabel}
     >
-      <div
+       <div
         className={cn(
-          "absolute -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full lg:-top-11 lg:size-22",
-          variant === "without" ? "bg-primary" : "bg-white",
+          "absolute z-10 -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full lg:-top-11 lg:size-22",
+          variant === "without" ? "bg-white" : "bg-primary",
         )}
       >
         <Image
-          src={variant === "without" ? "/icons/x-vector.svg" : "/icons/check-vector.svg"}
+          src={
+            variant === "without"
+              ? "/icons/x-vector.svg"
+              : "/icons/check-vector.svg"
+          }
           width={40}
           height={40}
           alt={variant === "without" ? "X badge" : "Check badge"}
-          className={variant === "without" ? "filter-white" : "filter-primary"}
+          className={variant === "without" ? "filter-primary" : "filter-white"}
         />
+      </div> 
+
+      <div
+        className={cn(
+          "absolute z-0 top-0 py-5 pt-14 left-0 w-full ",
+          variant === "without" ? "bg-primary text-white" : "bg-white text-primary",
+        )}
+      >
+        <h3 className="text-2xl text-center">
+          {variant === "without"
+            ? "Vaš biznis bez članaka u medijima:"
+            : "Vaš biznis sa medijskom prisutnošću:"}
+        </h3>
       </div>
 
-      <AnimatedTimeline
-        events={events}
-        className="mx-auto max-w-[48rem]"
-        styles={styles}
-      />
+      <AnimatedTimeline events={events} className="mx-auto pt-26" styles={styles} />
     </div>
   );
 }
