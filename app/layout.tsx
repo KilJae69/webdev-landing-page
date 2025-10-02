@@ -30,7 +30,7 @@ export default async function RootLayout({
   return (
     <html className="h-full" lang={"sr-Latn-RS"}>
       <body
-        className={`${roboto.variable} ${robotoCondensed.variable} relative flex min-h-full flex-col antialiased`}
+        className={`${roboto.variable} ${robotoCondensed.variable}  relative flex min-h-full flex-col antialiased`}
       >
         <NextIntlClientProvider>
           <Providers>
