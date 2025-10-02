@@ -1,33 +1,35 @@
-"use client";
-
 import CTA from "../../common/CTA";
 
 import BeamBenefits from "../../BeamBenefits";
 
 import { Highlighter } from "../../ui/highlighter";
-import { HeroDisplayTitle } from "./hero-display-title";
-import { AuroraBackground } from "@/components/ui/aurora-background";
 
-export default function HeroSection() {
+import Image from "next/image";
+import HeroDisplayTitleShell from "./hero-display-title-shell";
+
+
+export default function HeroMobile() {
   return (
-    <AuroraBackground>
-    <section
-    id="hero"
-    className="fullhd:pb-[200px] bg-black fullhd:pt-64 relative w-full overflow-hidden pt-16 pb-[200px] lg:pt-48 lg:pb-[275px]"
-    >
+   
+      <section
+        id="hero"
+        className=" xl:hidden pt-[200px] pb-[340px] relative w-full overflow-hidden "
+      >
+        <Image className="absolute inset-0 object-cover -z-20" fill alt="pozadinska slika" src={"/images/aurora-bg.png"}/>
+        <div className="absolute inset-0 bg-black/40 -z-10"/>
         {/* your hero content here */}
         <div className="container-wide mx-auto">
-          <div className="py-[150px] lg:pt-[100px]">
-            <HeroDisplayTitle />
+          <div className="space-y-12">
+            <HeroDisplayTitleShell className="text-h1 max-w-4xl mx-auto text-center font-black leading-[1.06]" />
 
-            <div className="mx-auto mt-[50px] max-w-4xl">
+            <div className="mx-auto space-y-8  max-w-3xl">
               <p className="text-hero-subtitle text-center">
                 Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
                 za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
                 poslovnu reputaciju.
               </p>
 
-              <div className="mt-15 flex justify-center text-white">
+              <div className=" flex justify-center text-white">
                 <div className="w-[475px] max-w-full">
                   <CTA
                     href="/kontakt"
@@ -55,6 +57,6 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
-  </AuroraBackground>
+  
   );
 }

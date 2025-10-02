@@ -22,7 +22,7 @@
   --space-container-max: 40px;    /* desktop gutter cap */
 
 
-  --text-h1: clamp(1.8rem, 1.7rem + 3.7583vw, 5.975rem);
+  --text-h1: clamp(1.6rem, 1.5rem + 3.1283vw, 5.975rem);
   --text-h2: clamp(2rem, 0.7708rem + 3.3958vw, 3.6875rem);
   --hero-subtitle: clamp(1rem, 0.5708rem + 1.3958vw, 1.5875rem);
   --text-subtitle: clamp(0.75rem, 0.6667rem + 0.4167vw, 1rem);
@@ -104,6 +104,7 @@
   font-size: var(--text-h1);
   line-height: 1.2;
   
+  
 }
 
 @utility text-h2 {
@@ -130,7 +131,7 @@
 
 /* 3) Example non-typography utilities */
 @utility text-gradient {
-  @apply bg-gradient-to-tr from-white via-gray-300 to-white bg-clip-text text-transparent;
+  @apply bg-gradient-to-tr from-white via-gray-300 to-white bg-clip-text !text-transparent;
 }
 
 
