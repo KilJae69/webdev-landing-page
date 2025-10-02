@@ -10,6 +10,7 @@ import ParallaxSection from "./parallax-section";
 import SectionHeading from "@/components/common/section-heading";
 import { Highlighter } from "@/components/ui/highlighter";
 import { FadeIn, FadeInStagger } from "@/components/common/FadeIn";
+import { ListCardTimeline } from "./list-card-timeline";
 
 type QA = { q: string; a: string };
 
@@ -98,50 +99,16 @@ export default function IncreaseTrustSection() {
               </Highlighter>
             </h3>
             <div className="mt-24 flex w-full flex-col justify-center gap-12 md:flex-row">
-              <div className="text-paragraph relative flex-1 rounded bg-white px-2 py-12 text-center text-black shadow-lg md:px-6 lg:py-18">
-                <FadeInStagger>
-                  <ul className="space-y-6">
-                    {withoutItems.map((item) => (
-                      <FadeIn key={item}>
-                        <li>
-                          <p>{item}</p>
-                        </li>
-                      </FadeIn>
-                    ))}
-                  </ul>
-                </FadeInStagger>
-                <div className="bg-primary absolute -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full lg:-top-11 lg:size-22">
-                  <Image
-                    src={"/icons/x-vector.svg"}
-                    width={40}
-                    height={40}
-                    className="filter-white"
-                    alt="check mark"
-                  />
-                </div>
-              </div>
-              <div className="bg-primary text-paragraph relative flex-1 rounded px-2 py-12 text-center text-white shadow-lg md:px-6 lg:py-18">
-                <FadeInStagger>
-                  <ul className="space-y-6">
-                    {withItems.map((item) => (
-                      <FadeIn key={item}>
-                        <li>
-                          <p>{item}</p>
-                        </li>
-                      </FadeIn>
-                    ))}
-                  </ul>
-                </FadeInStagger>
-                <div className="absolute -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full bg-white lg:-top-11 lg:size-22">
-                  <Image
-                    src={"/icons/check-vector.svg"}
-                    width={40}
-                    height={40}
-                    className="filter-primary"
-                    alt="check mark"
-                  />
-                </div>
-              </div>
+              <ListCardTimeline
+                items={withoutItems}
+                variant="without"
+                aria-label="Bez vidljivosti – stavke"
+              />
+              <ListCardTimeline
+                items={withItems}
+                variant="with"
+                aria-label="Sa vidljivošću – stavke"
+              />
             </div>
           </div>
 
@@ -159,7 +126,9 @@ export default function IncreaseTrustSection() {
       </section>
       <ParallaxSection imageUrl="/images/news-bcg.jpeg">
         {" "}
-        <h3 className="text-h2">Postanite brend o kome mediji pričaju — a klijenti veruju.</h3>
+        <h3 className="text-h2">
+          Postanite brend o kome mediji pričaju — a klijenti veruju.
+        </h3>
       </ParallaxSection>
       <MarqueeBanner />
     </>
