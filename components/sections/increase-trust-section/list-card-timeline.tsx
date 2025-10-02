@@ -1,22 +1,38 @@
-"use client";
+
 
 import * as React from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
-
-import {
-  AnimatedTimeline,
-  type TimelineEvent,
-  type TimelineStyles,
-} from "@/components/ui/animated-timeline";
 
 type Variant = "without" | "with";
 
-function mapTitlesToTimelineEvents(
-  titles: string[],
-  prefix: string,
-): TimelineEvent[] {
-  return titles.map((title, i) => ({ id: `${prefix}-${i}`, title }));
+// Inline icons
+function XIcon({ size = "0.95rem" }: { size?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden>
+      <path
+        d="M6 6l12 12M18 6l-12 12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon({ size = "0.95rem" }: { size?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden>
+      <path
+        d="M20 6L9 17l-5-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 export function ListCardTimeline({
@@ -24,94 +40,85 @@ export function ListCardTimeline({
   variant,
   className,
   "aria-label": ariaLabel = "list timeline",
-  dotSize = "clamp(1.3rem, 1rem + 1vw, 1.9rem)",
 }: {
   items: string[];
   variant: Variant;
   className?: string;
   "aria-label"?: string;
-  dotSize?: string;
 }) {
   const primary = "var(--color-primary)";
-  const red = "#ef4444";
-  const green = "#22c55e";
 
-  const styles: Partial<TimelineStyles> =
+  // Per-variant visual settings (hard-coded sizes)
+  const dotStyles =
     variant === "without"
-      ? {
-          // Without = full primary baseline, hover red; X icon stays white
-          lineColor: primary,
-          activeLineColor: red,
-          dotColor: primary,
-          activeDotColor: red,
-          dotIcon: "x",
-          dotIconColor: "#ffffff",
-          activeDotIconColor: "#ffffff",
-          dotIconSize: "clamp(0.75rem, 0.6rem + 0.4vw, 1rem)",
-          dotSize,
-          titleColor: "#111827",
-        }
-      : {
-          // With = full white baseline, hover green; check icon primary → white
-          lineColor: "#ffffff",
-          activeLineColor: green,
-          dotColor: "#ffffff",
-          activeDotColor: green,
-          dotIcon: "check",
-          dotIconColor: primary, // primary when inactive
-          activeDotIconColor: "#ffffff", // white when active
-          dotIconSize: "clamp(0.75rem, 0.6rem + 0.4vw, 1rem)",
-          dotSize,
-          titleColor: "#ffffff",
-        };
+      ? { bg: primary, iconColor: "#ffffff", Icon: XIcon }
+      : { bg: "#ffffff", iconColor: primary, Icon: CheckIcon };
 
-  const events = React.useMemo(
-    () => mapTitlesToTimelineEvents(items, variant),
-    [items, variant],
-  );
+  const BadgeIcon = variant === "without" ? XIcon : CheckIcon;
 
   return (
     <div
       className={cn(
-        "relative mx-auto w-lg max-w-full flex-1 rounded px-2 py-12 shadow-lg md:px-6 lg:max-w-lg",
+        // group so the badge can react to hover/focus of the card
+        "relative mx-auto w-lg group max-w-full flex-1 rounded px-2 py-12 shadow-lg md:px-6 lg:max-w-lg",
         variant === "without" ? "bg-white text-black" : "bg-primary text-white",
         className,
       )}
       aria-label={ariaLabel}
     >
-       <div
-        className={cn(
-          "absolute z-10 -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full lg:-top-11 lg:size-22",
-          variant === "without" ? "bg-white" : "bg-primary",
-        )}
-      >
-        <Image
-          src={
-            variant === "without"
-              ? "/icons/x-vector.svg"
-              : "/icons/check-vector.svg"
-          }
-          width={40}
-          height={40}
-          alt={variant === "without" ? "X badge" : "Check badge"}
-          className={variant === "without" ? "filter-primary" : "filter-white"}
-        />
-      </div> 
-
+      {/* Top badge — animated invert (bg + icon color) */}
       <div
         className={cn(
-          "absolute z-0 top-0 py-5 pt-14 left-0 w-full ",
-          variant === "without" ? "bg-primary text-white" : "bg-white text-primary",
+          "absolute z-10 -top-8 left-1/2 flex size-18 -translate-x-1/2 items-center justify-center rounded-full lg:-top-11 lg:size-22",
+          "transition-colors duration-500",
+          variant === "without"
+            ? // starts primary bg -> invert to white
+              "bg-[var(--color-primary)] group-hover:bg-white"
+            : // starts white bg -> invert to primary
+              "bg-white group-hover:bg-[var(--color-primary)]",
         )}
       >
-        <h3 className="text-2xl text-center">
-          {variant === "without"
-            ? "Vaš biznis bez članaka u medijima:"
-            : "Vaš biznis sa medijskom prisutnošću:"}
-        </h3>
+        <span
+          aria-hidden
+          className={cn(
+            "grid place-items-center transition-colors duration-300",
+            variant === "without"
+              ? // icon starts white -> invert to primary
+                "text-white group-hover:text-[var(--color-primary)]"
+              : // icon starts primary -> invert to white
+                "text-[var(--color-primary)] group-hover:text-white",
+          )}
+        >
+          <BadgeIcon size="1.9rem" />
+        </span>
       </div>
 
-      <AnimatedTimeline events={events} className="mx-auto pt-26" styles={styles} />
+      {/* Semantic list with custom dots (no line) */}
+      <ul className="mx-auto max-w-[22rem] space-y-5 pt-8 md:space-y-6 xl:space-y-8" role="list">
+        {items.map((title, i) => {
+          const ItemIcon = dotStyles.Icon;
+          return (
+            <li key={`${variant}-${i}`} className="flex items-start">
+              {/* dot */}
+              <span
+                className="mr-4 grid shrink-0 place-items-center rounded-full"
+                style={{
+                  width: "1.7rem",
+                  height: "1.7rem",
+                  backgroundColor: dotStyles.bg,
+                  color: dotStyles.iconColor, // icon uses currentColor
+                }}
+                aria-hidden
+              >
+                <ItemIcon />
+              </span>
+
+              {/* text */}
+              <p className="flex-1 leading-7">{title}</p>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
