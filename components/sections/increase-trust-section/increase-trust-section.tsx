@@ -1,7 +1,7 @@
 import CTA from "@/components/common/CTA";
 
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+
 import { HelpCircle, MessageSquare } from "lucide-react";
 
 import MarqueeBanner from "@/components/common/marquee-banner";
@@ -9,7 +9,7 @@ import MarqueeBanner from "@/components/common/marquee-banner";
 import ParallaxSection from "./parallax-section";
 import SectionHeading from "@/components/common/section-heading";
 import { Highlighter } from "@/components/ui/highlighter";
-import { FadeIn, FadeInStagger } from "@/components/common/FadeIn";
+
 import { ListCardTimeline } from "./list-card-timeline";
 
 type QA = { q: string; a: string };

@@ -114,7 +114,7 @@ export function ListCardTimeline({
               </span>
 
               {/* text */}
-              <p className="flex-1 leading-7">{title}</p>
+              <p className="flex-1 text-lg laptop:text-xl font-body font-semibold leading-7">{title}</p>
             </li>
           );
         })}

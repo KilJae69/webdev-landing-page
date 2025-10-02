@@ -1,4 +1,4 @@
-import { nav } from "motion/react-client";
+
 import Link from "next/link";
 const footerMenuData = [
   {
