@@ -4,6 +4,7 @@ import SocialRowDesktop from "@/components/layout/components/social-row-desktop"
 import CopyrightRow from "@/components/layout/components/copyright-row";
 import SocialRowMobile from "@/components/layout/components/social-row-mobile";
 import useLazyLoad from "@/hooks/use-lazy-load";
+import SpinningBadge from "../common/spinning-badge";
 
 
 const TextHoverEffect = dynamic(
@@ -22,10 +23,16 @@ export default function Footer() {
   });
 
   return (
-    <footer ref={ref} className="xs:pt-[25px] mt-auto relative bg-black pb-[25px]">
-      
+    <footer
+      ref={ref}
+      className="xs:pt-[50px] relative mt-auto bg-black pb-[25px]"
+    >
+       <div className="absolute top-0 right-[10%] z-10 -translate-y-1/2">
+        {isInView && <SpinningBadge href="/kontakt" />}
+      </div>
+
       <div className="container-wide">
-        <div className="h-[200px] overflow-hidden">
+        <div className="block h-[200px] overflow-hidden">
           {isInView && <TextHoverEffect />}
         </div>
         <SocialRowDesktop />

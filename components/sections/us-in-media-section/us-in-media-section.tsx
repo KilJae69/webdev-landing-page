@@ -11,7 +11,7 @@ const publications = [
     logoAlt: "GEWINNER Magazin logo",
     title: "GEWINNER magazin",
     description:
-      "Publishes success stories of well-known entrepreneurs and experts from DACH, with daily articles on business, policy, and the coaching market.",
+      "Objavljuje priče o uspehu poznatih preduzetnika i stručnjaka iz DACH-a, uz dnevne tekstove o biznisu, politici i tržištu koučinga.",
   },
   {
     coverSrc: "/images/untermenher-publication.png",
@@ -20,7 +20,7 @@ const publications = [
     logoAlt: "Unternehmer Journal logo",
     title: "UNTERNEHMER JOURNAL",
     description:
-      "Platform for digital German SMEs with interviews, strategies, and success stories, offering practical value to decision makers.",
+      "Platforma za digitalna nemačka MSP sa intervjuima, strategijama i pričama o uspehu, koja pruža praktičnu vrednost donosiocima odluka.",
   },
   {
     coverSrc: "/images/arbeitgeber-publication.png",
@@ -29,7 +29,7 @@ const publications = [
     logoAlt: "Consulting Magazin logo",
     title: "CONSULTINGMAGAZIN",
     description:
-      "Insights and features on consulting practices, leadership, and market trends from the DACH region.",
+      "Uvidi i reportaže o konsultantskim praksama, liderstvu i tržišnim trendovima iz DACH regiona.",
   },
 ];
 

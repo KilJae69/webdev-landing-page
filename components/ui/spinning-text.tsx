@@ -1,60 +1,58 @@
+// ui/spinning-text.tsx
 "use client"
 
-import React, { ComponentPropsWithoutRef } from "react"
-import { m, Transition, Variants } from "motion/react"
-
+import React from "react"
+import {
+  m,
+  type HTMLMotionProps,
+  type Transition,
+  type Variants,
+} from "motion/react"
 import { cn } from "@/lib/utils"
 
-interface SpinningTextProps extends ComponentPropsWithoutRef<"div"> {
+type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>
+
+interface SpinningTextProps
+  extends Omit<HTMLMotionProps<"div">, "children" | "style" | "variants"> {
   children: string | string[]
   duration?: number
   reverse?: boolean
-  radius?: number
+  radius?: string
   transition?: Transition
-  variants?: {
-    container?: Variants
-    item?: Variants
-  }
+  /** renamed to avoid clash with Framer's `variants` */
+  containerVariants?: Variants
+  itemVariants?: Variants
+  style?: CSSVars
+  textClassName?: string
 }
 
-const BASE_TRANSITION: Transition = {
-  repeat: Infinity,
-  ease: "linear",
-}
-
-const BASE_ITEM_VARIANTS: Variants = {
-  hidden: {
-    opacity: 1,
-  },
-  visible: {
-    opacity: 1,
-  },
-}
+const BASE_TRANSITION: Transition = { repeat: Infinity, ease: "linear" }
+const BASE_ITEM_VARIANTS: Variants = { hidden: { opacity: 1 }, visible: { opacity: 1 } }
 
 export function SpinningText({
   children,
   duration = 10,
   reverse = false,
-  radius = 5,
+  radius = "64px",
   transition,
-  variants,
+  containerVariants,
+  itemVariants,
   className,
+  textClassName,
   style,
+  ...props
 }: SpinningTextProps) {
   if (typeof children !== "string" && !Array.isArray(children)) {
     throw new Error("children must be a string or an array of strings")
   }
-
   if (Array.isArray(children)) {
-    // Validate all elements are strings
-    if (!children.every((child) => typeof child === "string")) {
+    if (!children.every((c) => typeof c === "string")) {
       throw new Error("all elements in children array must be strings")
     }
     children = children.join("")
   }
 
-  const letters = children.split("")
-  letters.push(" ")
+  const letters = [...children.split(""), " "]
 
   const finalTransition: Transition = {
     ...BASE_TRANSITION,
@@ -62,45 +60,45 @@ export function SpinningText({
     duration: (transition as { duration?: number })?.duration ?? duration,
   }
 
-  const containerVariants: Variants = {
+  const container: Variants = {
     visible: { rotate: reverse ? -360 : 360 },
-    ...variants?.container,
+    ...containerVariants,
   }
 
-  const itemVariants: Variants = {
+  const items: Variants = {
     ...BASE_ITEM_VARIANTS,
-    ...variants?.item,
+    ...itemVariants,
   }
+
+  const mergedStyle: CSSVars = { ...style, ["--radius"]: radius }
 
   return (
     <m.div
       className={cn("relative", className)}
-      style={{
-        ...style,
-      }}
+      style={mergedStyle}
       initial="hidden"
       animate="visible"
-      variants={containerVariants}
+      variants={container}
       transition={finalTransition}
+      {...props}
     >
       {letters.map((letter, index) => (
         <m.span
           aria-hidden="true"
           key={`${index}-${letter}`}
-          variants={itemVariants}
-          className="absolute top-1/2 left-1/2 inline-block"
+          variants={items}
+          className={cn("absolute left-1/2 top-1/2 inline-block", textClassName)}
           style={
             {
-              "--index": index,
-              "--total": letters.length,
-              "--radius": radius,
+              ["--index"]: index,
+              ["--total"]: letters.length,
               transform: `
-                  translate(-50%, -50%)
-                  rotate(calc(360deg / var(--total) * var(--index)))
-                  translateY(calc(var(--radius, 5) * -1ch))
-                `,
+                translate(-50%, -50%)
+                rotate(calc(360deg / var(--total) * var(--index)))
+                translateY(calc(var(--radius) * -1))
+              `,
               transformOrigin: "center",
-            } as React.CSSProperties
+            } as CSSVars
           }
         >
           {letter}

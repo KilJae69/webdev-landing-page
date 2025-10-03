@@ -40,7 +40,7 @@ export default function FaqSection() {
   const t = useTranslations();
   return (
     <section className="section-padding bg-linear bg-linear-25">
-      <div className="container">
+      <div className="container sm:pb-12">
         <SectionHeading
           title={t("FAQ.title")}
           subtitle={t("FAQ.subtitle")}
