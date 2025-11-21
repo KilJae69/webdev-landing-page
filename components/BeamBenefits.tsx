@@ -14,18 +14,18 @@ type Item = {
 
 const items: Item[] = [
   {
-    title: "Mediji o vašem radu",
-    body: "Stručni i vodeći mediji izveštavaju o Vašem radu i o tome šta Vi i Vaš biznis radite za svoje klijente.",
+    title: "Profesionalan prvi utisak",
+    body: "Vaša web stranica postaje centralno mjesto brenda – čista struktura, jasna poruka i moderan dizajn odmah pokazuju da ste ozbiljan partner, a ne još jedan “jeftin sajt”.",
     Icon: Newspaper,
   },
   {
-    title: "SEO vidljivost i kredibilitet",
-    body: "Potencijalni klijenti prilikom pretrage nailaze na SEO članke i izveštaje koji potvrđuju Vašu stručnost.",
+    title: "SEO vidljivost i autoritet",
+    body: "Optimiziramo strukturu, sadržaj i brzinu sajta tako da vas klijenti lakše pronađu na Google-u, a kvalitet prezentacije gradi autoritet u vašoj niši.",
     Icon: SearchCheck,
   },
   {
-    title: "Više upita, brže dogovaranje",
-    body: "Pojačano poverenje ciljne grupe dovodi do više upita i bržeg zaključivanja saradnje.",
+    title: "Više upita, jasniji proces prodaje",
+    body: "Svaka stranica je dizajnirana da vodi posjetioca do akcije – jasni pozivi na kontakt, jednostavni formulari i fokus na benefite donose više relevantnih upita, ne samo više posjeta.",
     Icon: Handshake,
   },
 ];

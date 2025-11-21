@@ -4,7 +4,8 @@ import SocialRowDesktop from "@/components/layout/components/social-row-desktop"
 import CopyrightRow from "@/components/layout/components/copyright-row";
 import SocialRowMobile from "@/components/layout/components/social-row-mobile";
 import useLazyLoad from "@/hooks/use-lazy-load";
-import SpinningBadge from "../common/spinning-badge";
+
+import { usePathname } from "next/navigation";
 
 
 const TextHoverEffect = dynamic(
@@ -17,10 +18,17 @@ const TextHoverEffect = dynamic(
   },
 );
 
+const DynamicSpinningBadge = dynamic(
+  () => import("@/components/common/spinning-badge"),
+
+  { ssr: false }, // 👈 important
+);
+
 export default function Footer() {
   const { ref, isInView } = useLazyLoad({
     rootMargin: "50px 0px 50px 0px",
   });
+  const pathname = usePathname();
 
   return (
     <footer
@@ -28,7 +36,9 @@ export default function Footer() {
       className="xs:pt-[50px] relative mt-auto bg-black pb-[25px]"
     >
        <div className="absolute top-0 right-[10%] z-10 -translate-y-1/2">
-        {isInView && <SpinningBadge href="/kontakt" />}
+       {isInView && pathname !== "/kontakt" && (
+          <DynamicSpinningBadge href="/kontakt" />
+        )}
       </div>
 
       <div className="container-wide">

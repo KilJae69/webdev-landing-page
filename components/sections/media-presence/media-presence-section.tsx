@@ -11,18 +11,18 @@ const mediaData = [
   {
     id: 1,
     title:
-      "Potencijalni klijenti istražuju i informišu se pre nego što stupe u kontakt s Vama.",
+      "Potencijalni klijenti istražuju prije nego što stupe u kontakt s vama.",
     icon: icoPrijava,
   },
   {
     id: 2,
     title:
-      "Ako pronađu pozitivne članke o Vama ili Vašem biznisu u stručnim i vodećim medijima, to im uliva dodatno poverenje.",
+      "Ako nađu jasan, moderan i uvjerljiv sajt, stiču povjerenje.",
     icon: icoAnaliza,
   },
   {
     id: 3,
-    title: "Kada se uvere u Vašu stručnost, postaju Vašu klijenti.",
+    title: "Kada se uvjere u vašu stručnost, postaju vaši klijenti.",
     icon: icoStrategija,
   },
 ];
@@ -45,25 +45,19 @@ export default function MediaPresenceSection() {
 
         <div className="mt-[40px] text-white xl:mt-[75px]">
           <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">
-            Ako ste prisutni u medijima koje Vaša ciljna grupa prati — i to kroz
-            pozitivne izveštaje — dobićete više upita. Istovremeno, biće Vam
-            potrebno znatno manje truda da prevaziđete primedbe, jer su ti
-            potencijalni klijenti već uvereni u Vašu vrednost.
+           Ako vaš sajt izgleda moderno, brzo radi i jasno komunicira šta radite, bićete prva opcija kada potencijalni klijent donosi odluku. Manje objašnjavanja, manje ubjeđivanja – više ljudi dolazi već zagrijano za saradnju.
           </p>
           <p className="text-paragraph mb-[15px] leading-relaxed md:leading-8">
-            Prijavite se sada za besplatan uvodni razgovor sa jednim od naših
-            stručnjaka za reputacioni menadžment i saznajte kako Vam možemo
-            pomoći da dospete u medije i izgradite veće poverenje kod svojih
-            klijenata.
+           Pošaljite upit za kratke besplatne konsultacije i zajedno ćemo vidjeti šta vašem sajtu konkretno treba da bi donio više kvalitetnih upita.
           </p>
         </div>
-        <div className="mt-[40px] flex justify-center xl:mt-[75px]">
+        <div className="mt-[40px] w-[475px] max-w-full mx-auto flex justify-center xl:mt-[75px]">
           <CTA
             href="/kontakt"
             label="Pošaljite upit za saradnju"
             rippleColor="var(--color-white)"
             hoverTextColor="var-(color-black)"
-            disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+            disclaimerText="Javljamo vam se u roku od 1–2 radna dana sa prijedlogom rješenja i okvirnim budžetom."
             disclaimerClassname="text-white"
           />
         </div>

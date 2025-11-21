@@ -68,9 +68,9 @@ export default function CompanyInMediaSection() {
             <div className="mt-10 flex justify-center lg:mt-16">
               <CTA
                 href="/kontakt"
-                label="PRIJAVITE SE ZA BESPLATNE KONSULTACIJE"
+                label="ZAKAŽITE BESPLATNE KONSULTACIJE"
                 rippleColor="var(--color-black)"
-                disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+                disclaimerText="U kratkom online pozivu prolazimo kroz vaše ciljeve, postojeći sajt (ako ga imate) i predlažemo konkretan, izvediv plan."
               />
             </div>
           </div>

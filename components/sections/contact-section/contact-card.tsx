@@ -11,11 +11,11 @@ const ContactCard = ({ item }: { item: ContactCardItem }) => {
   return (
     <div
       className={cn(
-        "laptop:px-[60px] laptop:py-[40px] laptop:h-[310px] flex h-[250px] max-w-[360px] flex-col rounded px-[30px] py-[20px] text-center shadow-2xl xl:h-[250px] xl:max-w-full xl:shadow-none",
+        "laptop:px-[60px] laptop:py-[40px] laptop:h-[360px] flex h-[320px] max-w-[360px] flex-col rounded px-[30px] py-[20px] text-center shadow-2xl  xl:max-w-full xl:shadow-none",
         item.id === 2 ? "bg-white text-black" : "bg-black text-white",
       )}
     >
-      <div className="bg-primary mx-auto mb-[15px] flex h-[60px] w-[60px] items-center justify-center rounded-full">
+      <div className="bg-primary mx-auto mb-[15px] flex size-[60px] shrink-0 items-center justify-center rounded-full">
         <Image
           src={item.icon}
           alt={item.title}
@@ -28,7 +28,7 @@ const ContactCard = ({ item }: { item: ContactCardItem }) => {
       <h3 className="laptop:text-2xl mb-[15px] text-xl leading-tight font-bold">
         {item.title}
       </h3>
-      <p className="laptop:text-lg leading-tight font-light">{item.text}</p>
+      <p className=" leading-tight font-light">{item.text}</p>
     </div>
   );
 };

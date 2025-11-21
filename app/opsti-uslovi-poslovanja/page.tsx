@@ -5,151 +5,196 @@ import PageHeading from "@/components/common/page-heading";
 export const metadata: Metadata = metaTerms();
 
 export default function TermsPage() {
-  const AGENCY = "Vaša PR agencija d.o.o."; // prilagodi
+  const AGENCY = "Vaša web agencija d.o.o."; // prilagodi
   const CONTACT_EMAIL = "office@vasadomena.com"; // prilagodi
-  const CONTACT_ADDRESS = "Ulica i broj, 11000 Beograd, Srbija"; // prilagodi
+  const CONTACT_ADDRESS = "Ulica i broj, Grad, Država"; // prilagodi
   const LAST_UPDATED = "30.09.2025";
 
   return (
     <section className="mb-[80px]">
       <PageHeading
-        title="Opšti uslovi poslovanja"
+        title="Opći uslovi poslovanja"
         showHomeLink
         showContactLink
       />
       <div className="prose prose-neutral prose-lg lg:prose-xl container mx-auto max-w-3xl px-6 py-12">
         <p className="text-sm text-neutral-500">
-          Poslednje ažuriranje: {LAST_UPDATED}
+          Posljednje ažuriranje: {LAST_UPDATED}
         </p>
 
         <h2>1. Uvod</h2>
         <p>
-          Ovi Opšti uslovi poslovanja („Uslovi“) uređuju korišćenje sajta,
-          slanje upita i pružanje usluga koje nudi {AGENCY} („Mi“, „Nas“,
-          „Naše“). Korišćenjem naših usluga prihvatate ove Uslove.
+          Ovi Opći uslovi poslovanja (&quot;Uslovi&quot;) uređuju korištenje
+          web stranice, slanje upita i pružanje usluga koje nudi {AGENCY} (
+          &quot;mi&quot;, &quot;nas&quot;, &quot;naše&quot;). Korištenjem naše
+          web stranice i usluga, smatrat će se da ste upoznati s ovim Uslovima i
+          da ih prihvatate.
         </p>
 
         <h2>2. Opis usluga</h2>
         <p>
-          Pružamo usluge odnosa s javnošću, komunikacijske strategije, sadržaja
-          i savetovanja. Konkretnu specifikaciju, rokove i cenu definišemo u
-          ponudi/ugovoru.
+          {AGENCY} pruža usluge dizajna i razvoja web stranica, dorade i
+          redizajna postojećih stranica, integracije sa odabranim alatima trećih
+          strana (npr. analitika, newsletter, CMS) te povezane savjetodavne
+          usluge. Konkretan opseg usluga, rokovi i cijena definišu se u
+          ponudi/ugovoru za pojedinačni projekat.
         </p>
 
         <h2>3. Ponuda i ugovor</h2>
         <ul>
           <li>
-            Ponude su informativne i važe 15 dana, osim ako nije drugačije
-            navedeno.
+            Ponude su informativne i, osim ako nije drugačije navedeno, važe
+            15 dana od datuma slanja.
           </li>
-          <li>Ugovor nastaje prihvatanjem ponude ili potpisivanjem ugovora.</li>
           <li>
-            Izmene obima posla zahtevaju pisanu saglasnost i mogu uticati na
-            rok/cenu.
+            Ugovor nastaje prihvatanjem ponude (pisanim putem ili elektronski) i
+           /ili potpisivanjem posebnog ugovora.
+          </li>
+          <li>
+            Svaka promjena obima posla nakon prihvatanja ponude zahtijeva
+            pisanu saglasnost i može uticati na rok isporuke i ukupnu cijenu.
           </li>
         </ul>
 
         <h2>4. Obaveze klijenta</h2>
         <ul>
           <li>
-            Obezbediti tačne informacije, materijale i blagovremene povratne
-            informacije.
+            Dostaviti tačne i potpune informacije, materijale (tekst, slike,
+            logotip, sadržaj) i blagovremene povratne informacije.
           </li>
-          <li>Imati ovlašćenja za korišćenje dostavljenih sadržaja/žigova.</li>
-          <li>Poštovati rokove plaćanja i komunikacione procedure.</li>
+          <li>
+            Osigurati da ima sva potrebna prava za korištenje dostavljenih
+            materijala (npr. autorska prava, žigovi, licence).
+          </li>
+          <li>
+            Poštovati dogovorene rokove za dostavljanje sadržaja i odobravanje
+            faza, kao i rokove plaćanja.
+          </li>
         </ul>
 
         <h2>5. Naknada i plaćanje</h2>
         <ul>
           <li>
-            Fiksna cena, mesečni honorar ili po projektu – prema ponudi/ugovoru.
+            Usluge se naplaćuju kao fiksna cijena, mjesečni honorar ili po
+            projektu – u skladu sa ponudom/ugovorom.
           </li>
           <li>
-            Rok plaćanja je 7 ili 14 dana od datuma fakture, osim ako nije
-            drugačije dogovoreno.
+            Rok plaćanja (npr. 7 ili 14 dana od datuma fakture) definira se u
+            ponudi/ugovoru, osim ako nije drugačije dogovoreno.
           </li>
           <li>
-            Kašnjenje plaćanja može suspendovati rad i povlači zakonsku zateznu
-            kamatu.
+            Zakašnjelo plaćanje može dovesti do zastoja ili privremene obustave
+            rada na projektu, kao i do obračuna zateznih kamata prema važećim
+            propisima.
           </li>
         </ul>
 
         <h2>6. Rokovi i isporuke</h2>
         <p>
-          Rokovi se računaju od dana prijema svih potrebnih informacija i uplate
-          akontacije (ako je predviđena). Nepredviđeni događaji mogu uticati na
-          rokove – o tome pravovremeno obaveštavamo.
+          Rokovi iz ponude računaju se od trenutka kada primimo sve potrebne
+          informacije i materijale te eventualnu avansnu uplatu (ako je
+          predviđena). Nepredviđeni događaji (npr. kašnjenje u dostavi
+          sadržaja, tehnički problemi kod trećih strana) mogu uticati na rokove,
+          o čemu ćemo vas blagovremeno obavijestiti.
         </p>
 
-        <h2>7. Intelektualna svojina</h2>
+        <h2>7. Intelektualno vlasništvo</h2>
         <ul>
           <li>
-            Autorska prava nad kreiranim sadržajem pripadaju nama do potpunog
-            izmirenja obaveza. Po uplati, klijentu se dodeljuje licenca/pravna
-            prerada prema ugovoru.
+            Autorska prava nad izrađenom web stranicom, dizajnom i kodom
+            zadržavamo do potpunog izmirenja svih finansijskih obaveza prema
+            nama.
           </li>
           <li>
-            Treća lica (stock, fontovi, muzika) podležu sopstvenim licencama.
+            Nakon potpune uplate, klijentu se dodjeljuje pravo korištenja
+            izrađenog rješenja u skladu s ugovorom (npr. neograničeno
+            korištenje za vlastite potrebe).
           </li>
           <li>
-            Pravo na portfolio: možemo prikazati urađeni rad u referencama, osim
-            ako ugovorom nije isključeno.
+            Elementi trećih strana (npr. stock fotografije, fontovi, dodaci,
+            biblioteke) mogu biti predmet posebnih licenci koje ostaju u
+            vlasništvu nosilaca tih prava.
+          </li>
+          <li>
+            Zadržavamo pravo da završene ili djelimično završene projekte, u
+            mjeri u kojoj ne otkrivaju povjerljive informacije, prikažemo u
+            našem portfoliju, na web stranici i marketinškim materijalima, osim
+            ako ugovorom nije izričito drugačije dogovoreno.
           </li>
         </ul>
 
         <h2>8. Ograničenje odgovornosti</h2>
         <p>
-          Ne garantujemo rezultate koji zavise od trećih strana (mediji,
-          platforme, algoritmi). Naša ukupna odgovornost ograničena je na iznos
-          stvarno plaćenih naknada za poslednjih 12 meseci.
+          Trudimo se da web stranice budu tehnički ispravne i optimizirane,
+          ali ne možemo garantovati rezultate koji zavise od trećih strana
+          (npr. algoritmi pretraživača, platforme, hosting provajderi,
+          oglašivačke mreže). Naša ukupna odgovornost po bilo kom osnovu
+          ograničena je na iznos stvarno plaćenih naknada u posljednjih 12
+          mjeseci za uslugu u vezi s kojom je nastao zahtjev za naknadu štete.
         </p>
 
-        <h2>9. Poverljivost</h2>
+        <h2>9. Povjerljivost</h2>
         <p>
-          Obaveze poverljivosti važe tokom saradnje i 2 godine nakon prestanka,
-          osim kad je otkrivanje neophodno po zakonu ili uz vašu pisanu
-          saglasnost.
+          Sve informacije koje dobijemo od klijenta tretiramo kao povjerljive i
+          koristimo ih isključivo u svrhu realizacije projekta. Obaveza
+          povjerljivosti važi tokom trajanja saradnje i određeni period nakon
+          njenog završetka, osim u slučajevima kada smo zakonom dužni otkriti
+          određene informacije ili kada klijent da pisanu saglasnost.
         </p>
 
         <h2>10. Raskid i pauza</h2>
         <ul>
           <li>
-            Svaka strana može raskinuti ugovor uz otkazni rok (npr. 30 dana) ako
-            je ugovorom predviđeno.
+            Svaka strana može raskinuti ugovor pod uslovima definisanim u
+            pojedinačnom ugovoru (npr. otkazni rok od 30 dana).
           </li>
-          <li>Do datuma raskida obračunavaju se izvršeni radovi i troškovi.</li>
-          <li>Značajno kršenje Uslova daje pravo na hitan raskid.</li>
+          <li>
+            U slučaju raskida, klijent je dužan platiti sve do tada izvršene
+            radove i nastale troškove u skladu s ugovorom.
+          </li>
+          <li>
+            U slučaju značajnog kršenja ovih Uslova ili ugovora od strane
+            klijenta, zadržavamo pravo na hitan raskid i obustavu dalje
+            saradnje.
+          </li>
         </ul>
 
         <h2>11. Zaštita podataka</h2>
         <p>
-          Obradu ličnih podataka vršimo u skladu sa Politikom privatnosti.
-          Molimo da je pažljivo pročitate.
+          Obradu ličnih podataka vršimo u skladu s našom Politikom privatnosti.
+          Molimo vas da je pažljivo pročitate, jer je sastavni dio ovih Uslova.
         </p>
 
-        <h2>12. Merenje rezultata i garancije</h2>
+        <h2>12. Mjerenje rezultata i garancije</h2>
         <p>
-          PR aktivnosti zavise od brojnih eksternih faktora; stoga ne
-          garantujemo medijsku objavu/rezultat osim ako izričito nije ugovoreno.
+          Optimiziramo web stranice za bolje korisničko iskustvo i tehničke
+          performanse, ali ne možemo garantovati određene pozicije na
+          pretraživačima, broj posjetilaca, upita ili prodaja, budući da ti
+          rezultati zavise od niza faktora koji su izvan našeg direktnog
+          utjecaja (npr. konkurencija, sadržaj, budžeti za oglase).
         </p>
 
         <h2>13. Viša sila</h2>
         <p>
-          Strane ne odgovaraju za kašnjenje/nenačinjenu štetu izazvanu
-          okolnostima van razumnog uticaja (npr. kvarovi, prekidi usluga trećih
-          strana, elementarne nepogode).
+          Strane ne odgovaraju za kašnjenja ili neizvršenje obaveza uzrokovano
+          okolnostima izvan razumnog utjecaja (npr. tehnički kvarovi širih
+          razmjera, prekidi internet usluga, elementarne nepogode, ozbiljni
+          sigurnosni incidenti kod trećih strana).
         </p>
 
-        <h2>14. Izmene uslova</h2>
+        <h2>14. Izmjene uslova</h2>
         <p>
-          Uslove možemo povremeno izmeniti. Nova verzija važi od objave na ovoj
-          stranici.
+          Ove Uslove možemo povremeno izmijeniti. Nova verzija stupa na snagu
+          danom objave na ovoj stranici, uz ažurirani datum posljednjeg
+          ažuriranja. Preporučujemo da povremeno provjerite ovu stranicu.
         </p>
 
-        <h2>15. Merenje prava i nadležnost</h2>
+        <h2>15. Mjerodavno pravo i nadležnost</h2>
         <p>
-          Ovi Uslovi tumače se prema pravu Republike Srbije. Za sporove je
-          nadležan sud u Beogradu, osim ako ugovorom nije drugačije određeno.
+          Na ove Uslove primjenjuje se mjerodavno pravo i nadležnost suda
+          kako je definisano u pojedinačnom ugovoru između nas i klijenta. U
+          slučaju nepostojanja posebne odredbe, strane će nastojati spor riješiti
+          mirnim putem prije pokretanja bilo kakvog postupka.
         </p>
 
         <h2>16. Kontakt</h2>

@@ -93,7 +93,7 @@ export const TextHoverEffect = ({
           fontSize: "48px",
         }}
       >
-        avelon.
+        spark.
       </text>
 
       {/* Animated stroke text */}
@@ -119,7 +119,7 @@ export const TextHoverEffect = ({
           ease: "easeInOut",
         }}
       >
-        avelon.
+        spark.
       </motion.text>
 
       {/* Gradient masked text */}
@@ -138,7 +138,7 @@ export const TextHoverEffect = ({
           fontSize: "48px",
         }}
       >
-        avelon.
+        spark.
       </text>
     </svg>
   );

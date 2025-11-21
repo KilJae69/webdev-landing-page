@@ -4,15 +4,14 @@ import type { Metadata } from "next";
 import { metaImpressum } from "@/lib/metadata";
 export const metadata: Metadata = metaImpressum();
 
-
 export default function ImpressumPage() {
-  const AGENCY = "Vaša PR agencija d.o.o."; // pravni naziv
-  const LEGAL_ID = "MB: 12345678 | PIB: 109876543"; // prilagodi
+  const AGENCY = "Vaša web agencija d.o.o."; // pravni naziv (primjer)
+  const LEGAL_ID = "ID broj kompanije: 12345678 | Porezni broj: 109876543"; // prilagodi ili ukloni
   const CONTACT_EMAIL = "office@vasadomena.com";
-  const PHONE = "+381 11 123 45 67"; // prilagodi
-  const ADDRESS = "Ulica i broj, 11000 Beograd, Srbija";
+  const PHONE = "+00 000 000 000"; // prilagodi
+  const ADDRESS = "Ulica i broj, Grad, Država"; // prilagodi
   const RESPONSIBLE_PERSON = "Ime Prezime, direktor"; // odgovorno lice
-  const HOSTING = "Naziv hosting provajdera, grad, država"; // opcionalno
+  const HOSTING = "Naziv hosting provajdera, država"; // opcionalno
   const LAST_UPDATED = "30.09.2025";
 
   return (
@@ -20,7 +19,7 @@ export default function ImpressumPage() {
       <PageHeading title="Impressum" showHomeLink showContactLink />
       <div className="prose-lg lg:prose-xl prose prose-neutral container mx-auto max-w-3xl px-6 py-12">
         <p className="text-sm text-neutral-500">
-          Poslednje ažuriranje: {LAST_UPDATED}
+          Posljednje ažuriranje: {LAST_UPDATED}
         </p>
 
         <h2>Pravni podaci</h2>
@@ -42,10 +41,11 @@ export default function ImpressumPage() {
         <h2>Odgovorno lice</h2>
         <p>{RESPONSIBLE_PERSON}</p>
 
-        <h2>Delatnost</h2>
+        <h2>Djelatnost</h2>
         <p>
-          Odnosi s javnošću, komunikacijske strategije, digitalni PR i srodne
-          usluge.
+          Dizajn i razvoj web stranica, dorada i redizajn postojećih rješenja,
+          integracija sa sistemima trećih strana te povezane konsultantske
+          usluge u oblasti web razvoja i digitalne komunikacije.
         </p>
 
         <h2>Hosting</h2>
@@ -53,17 +53,19 @@ export default function ImpressumPage() {
 
         <h2>Napomena</h2>
         <p>
-          Sadržaji na ovom sajtu služe informativnoj svrsi. Trudimo se da
+          Sadržaji na ovoj web stranici služe informativnoj svrsi. Trudimo se da
           informacije budu tačne i ažurne, ali ne preuzimamo odgovornost za
-          eventualne greške ili izostavljanja. Za pravno obavezujuće informacije
-          obratite nam se direktno.
+          eventualne greške ili propuste. Za pravno obavezujuće informacije
+          preporučujemo da nas kontaktirate direktno.
         </p>
 
         <h2>Autorska prava</h2>
         <p>
-          Svi tekstovi, grafike, logo i drugi sadržaji su zaštićeni autorskim
-          pravima i ne mogu se koristiti bez prethodne saglasnosti {AGENCY},
-          osim u meri dozvoljenoj zakonom.
+          Svi tekstovi, grafike, logo i ostali sadržaji na ovoj stranici
+          zaštićeni su autorskim pravima i ne mogu se kopirati, mijenjati niti
+          koristiti u komercijalne svrhe bez prethodne pisane saglasnosti{" "}
+          {AGENCY}, osim u mjeri u kojoj je to izričito dozvoljeno primjenjivim
+          propisima.
         </p>
       </div>
     </section>

@@ -8,7 +8,7 @@ import AboutUsSection from "@/components/sections/about-us/about-us-section";
 
 import MediaPresenceSection from "@/components/sections/media-presence/media-presence-section";
 
-import UsInMediaSection from "@/components/sections/us-in-media-section/us-in-media-section";
+// import UsInMediaSection from "@/components/sections/us-in-media-section/us-in-media-section";
 import TurningClientsSection from "@/components/sections/turning-clients-section/turning-clients-section";
 import IncreaseTrustSection from "@/components/sections/increase-trust-section/increase-trust-section";
 import HeroDesktop from "@/components/sections/hero-section/hero-desktop";
@@ -22,7 +22,7 @@ export default function Home() {
 
       <CompanyInMediaSection />
       <IncreaseTrustSection />
-      <UsInMediaSection />
+      {/* <UsInMediaSection /> */}
 
       <TurningClientsSection />
 

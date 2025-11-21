@@ -10,20 +10,20 @@ import SectionHeading from "@/components/common/section-heading";
 const contactData = [
   {
     id: 1,
-    title: "Prijava",
-    text: "U prvom koraku popunjavate formular kako bismo se što bolje pripremili za razgovor.",
+    title: "Upit",
+    text: "U prvom koraku popunjavate kratku formu i dijelite osnovne informacije o svom biznisu, ciljnoj grupi i tome šta želite da vaš sajt postigne (više upita, bolji imidž, novi proizvod itd.). Na osnovu toga se pripremamo za razgovor.",
     icon: icoPrijava,
   },
   {
     id: 2,
-    title: "Analiza potencijala za medijsku prisutnost",
-    text: "U drugom koraku zajedno procenjujemo da li Vaš biznis ima potencijal da se plasira u medije.",
+    title: "Analiza potencijala sajta",
+    text: "U drugom koraku radimo brzu analizu vašeg postojećeg sajta (ili ideje, ako ga još nemate). Procjenjujemo gdje trenutno gubite posjetioce, šta je dobro i koje promjene bi mogle donijeti najviše efekta u kratkom roku.",
     icon: icoAnaliza,
   },
   {
     id: 3,
     title: "Strategija",
-    text: "U trećem koraku razgovaramo o tome kako na najbolji način predstaviti Vašu ponudu i biznis u medijima.",
+    text: "U trećem koraku, kroz kratak online poziv, prolazimo kroz nalaze analize i predlažemo strategiju: strukturu sajta, ključne sekcije, okvirni opseg posla, rokove i budžet. Na kraju znate tačno šta dobijate i da li želite da nastavimo saradnju.",
     icon: icoStrategija,
   },
 ];

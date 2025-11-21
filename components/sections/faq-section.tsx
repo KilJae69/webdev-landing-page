@@ -6,33 +6,33 @@ import SectionHeading from "@/components/common/section-heading";
 const faqData = [
   {
     id: 1,
-    question: "Kako mogu da kontaktiram korisničku podršku?",
+    question: "Koliko vremena je potrebno za izradu web stranice?",
     answer:
-      "Možete nas kontaktirati putem email adrese support@example.com, pozivom na broj 011/123-456 ili kroz kontakt formu na našoj web stranici. Naš tim je dostupan radnim danima od 09:00 do 17:00 časova.",
+      "Za jednostavnije web stranice (do nekoliko ključnih stranica) rok je obično 1–3 sedmica, dok projekti sa više jezika, blogom ili posebnim funkcionalnostima mogu trajati 3–5 sedmica. Tačan rok dobijate nakon što zajedno definišemo opseg posla.",
   },
   {
     id: 2,
-    question: "Koliko vremena je potrebno za dostavu?",
+    question: "Koliko unaprijed moram pripremiti sadržaj (tekstove i slike)?",
     answer:
-      "Standardna dostava traje 2-5 radnih dana za teritoriju Srbije. Za Beograd i Novi Sad nudimo express dostavu u roku od 24 časa. Dostava je besplatna za porudžbine preko 5.000 dinara.",
+      "Idealno je da imate osnovne tekstove i materijale prije početka dizajna, ali ako nemate – pomažemo vam da ih strukturišete. Kroz proces definišemo šta je potrebno za svaku sekciju, a vi možete postepeno dostavljati sadržaj.",
   },
   {
     id: 3,
-    question: "Da li mogu da vratim proizvod ako nisam zadovoljan?",
+    question: "Da li je sajt kasnije moguće lako proširiti (npr. blog, novi jezik, nove stranice)?",
     answer:
-      "Da, imate pravo da vratite proizvod u roku od 14 dana od dana kupovine. Proizvod mora biti neoštećen i u originalnoj ambalaži. Troškove povraćaja snosi kupac, osim u slučaju greške sa naše strane.",
+      "Da. Sajt gradimo tako da se može lako širiti – dodavanje novih stranica, sekcija, jezika ili bloga ne zahtijeva kompletan redizajn, već samo doradu postojeće strukture i dizajna.",
   },
   {
     id: 4,
-    question: "Koje načine plaćanja prihvatate?",
+    question: "Da li pomažete oko hostinga, domene i tehničkog dijela?",
     answer:
-      "Prihvatamo plaćanje karticama (Visa, MasterCard, Dina), plaćanje pouzećem, kao i online banking preko većine banaka u Srbiji. Takođe omogućavamo i plaćanje na rate kroz naše partnere.",
+      "Da, možemo preporučiti provjerene hosting provajdere, pomoći pri povezivanju domene i postaviti početnu konfiguraciju. Ako već imate hosting, prilagođavamo se vašem postojećem rješenju gdje je to moguće.",
   },
   {
     id: 5,
-    question: "Da li imate fizičke prodavnice?",
+    question: "Šta je sa održavanjem i manjim izmjenama nakon lansiranja?",
     answer:
-      "Trenutno poslujemo samo online, ali planiramo otvaranje prve fizičke prodavnice u Beogradu tokom 2024. godine. Svi proizvodi su dostupni kroz našu web prodavnicu sa detaljnim opisima i slikama.",
+      "Nakon lansiranja nudimo mogućnost tehničkog održavanja i manjih sadržajnih izmjena, kao i dogovor za dodatne sate rada kada želite veće funkcionalne ili dizajnerske promjene.",
   },
 ];
 

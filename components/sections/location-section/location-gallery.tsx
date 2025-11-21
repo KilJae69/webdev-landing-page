@@ -1,7 +1,7 @@
 "use client";
 import { useLazyPhotoSwipe } from "@/hooks/use-lazy-photo-swipe";
 import Image from "next/image";
-import locationMain from "@/public/images/location.jpg";
+import locationMain from "@/public/images/location-main.jpg";
 import location2 from "@/public/images/location2.jpg";
 import location3 from "@/public/images/location3.jpg";
 

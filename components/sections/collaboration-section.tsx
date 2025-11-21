@@ -12,28 +12,28 @@ interface CollaborationItemType {
 const data = [
   {
     id: 1,
-    title: "Zajedno analiziramo Vašu ponudu i poslovanje",
-    desc: "Procenićemo potencijal Vašeg biznisa za prisustvo u medijima i definisati prave teme koje privlače pažnju.",
+    title: "Zajedno analiziramo vaš biznis i postojeći sajt",
+    desc: "Procjenjujemo trenutnu online prisutnost, ciljnu grupu i ciljeve – šta želite da sajt radi za vas i koje vrste upita su vam najvažnije.",
   },
   {
     id: 2,
-    title: "Naši urednici osmišljavaju Vašu jedinstvenu priču",
-    desc: "Kreiramo sadržaj koji autentično prikazuje Vašu stručnost i vrednost za klijente.",
+    title: "Planiramo strukturu sadržaja i ključne poruke",
+    desc: "Definišemo glavne stranice, sekcije, naslove i pozive na akciju, tako da posjetioci brzo razumiju šta nudite, za koga radite i zašto ste bolji od konkurencije.",
   },
   {
     id: 3,
-    title: "Predstavljamo Vaš biznis našoj novinarskom mrežom",
-    desc: "Kroz kontakte sa više od 70 novinara plasiramo Vašu priču u relevantne medije.",
+    title: "Pripremamo UX/UI dizajn usklađen s vašim brendom",
+    desc: "Kreiramo dizajn koji je moderan, lako čitljiv i prilagođen mobilnim uređajima – sa fokusom na preglednost i vođenje posjetioca ka kontaktu ili upitu.",
   },
   {
     id: 4,
-    title: "Vaš biznis se pojavljuje u medijima + jaki SEO članci na Google-u",
-    desc: "Osiguravamo online prisustvo koje gradi poverenje i poboljšava Vašu poziciju u pretragama.",
+    title: "Razvijamo sajt u Next.js-u i spajamo sve tehničke dijelove",
+    desc: "Implementiramo dizajn u kod, povezujemo sa CMS-om, podešavamo osnovni SEO, brzinu učitavanja, formu za kontakt i integracije koje su vam potrebne (newsletter, analitika, itd.).",
   },
   {
     id: 5,
-    title: "Primate više upita i lakše zaključujete saradnje",
-    desc: "Zainteresovani Vam već veruju – što znači manje ubeđivanja i više konverzija.",
+    title: "Lansiranje, testiranje i dalje unapređenje",
+    desc: "Nakon lansiranja provjeravamo kako se sajt ponaša u realnim uslovima, pratimo analitiku i, po potrebi, uvodimo dorade – nove sekcije, dodatne jezike ili landing stranice za kampanje.",
   },
 ];
 

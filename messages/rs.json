@@ -1,77 +1,81 @@
 {
   "Meta": {
     "home": {
-      "title": "Avelon — PR agencija",
-      "description": "Strateške komunikacije, reputacioni menadžment i PR.",
-      "ogTitle": "Avelon — PR agencija",
+      "title": "Spark — Agencija za web razvoj agencija",
+      "description": "Strateške komunikacije, reputacioni menadžment i Agencija za web razvoj.",
+      "ogTitle": "Spark — Agencija za web razvoj agencija",
       "ogDescription": "Pomažemo brendovima da izgrade i zaštite reputaciju."
     },
     "contact": {
-      "title": "Kontakt — Avelon",
+      "title": "Kontakt — Spark",
       "description": "Pošaljite upit, javlja se tim u roku od 2–3 radna dana.",
-      "ogTitle": "Kontaktirajte Avelon",
+      "ogTitle": "Kontaktirajte Spark",
       "ogDescription": "Brz odgovor i jasni sledeći koraci."
     },
     "thankYou": {
-      "title": "Hvala na upitu — Avelon",
+      "title": "Hvala na upitu — Spark",
       "description": "Vaša poruka je uspešno poslata.",
       "ogTitle": "Hvala na upitu",
       "ogDescription": "Uskoro ćemo vam se javiti."
     },
     "privacy": {
-      "title": "Politika privatnosti — Avelon",
+      "title": "Politika privatnosti — spark",
       "description": "Saznajte kako štitimo i obrađujemo vaše podatke.",
       "ogTitle": "Politika privatnosti",
       "ogDescription": "Transparentnost u prikupljanju i obradi podataka."
     },
     "terms": {
-      "title": "Opšti uslovi poslovanja — Avelon",
+      "title": "Opšti uslovi poslovanja — spark",
       "description": "Pravila saradnje, plaćanja i odgovornosti.",
       "ogTitle": "Opšti uslovi poslovanja",
       "ogDescription": "Sve što treba da znate pre saradnje."
     },
     "impressum": {
-      "title": "Impressum — Avelon",
+      "title": "Impressum — spark",
       "description": "Pravni podaci i kontakt informacije kompanije.",
       "ogTitle": "Impressum",
-      "ogDescription": "Pravni podaci o Avelon d.o.o."
+      "ogDescription": "Pravni podaci o Spark d.o.o."
     }
   },
   "Footer": {
-    "copy": "© Avelon. 2025"
+    "copy": "© spark. 2025"
+  },
+  "CTA": {
+    "label": "PRIJAVITE SE ZA BESPLATNE KONSULTACIJE",
+    "disclaimer": "Javljamo se u roku od 2–3 radna dana u vezi sa Vašim upitom."
   },
   "FAQ": {
     "title": "Često postavljana pitanja",
-    "subtitle": "Pronađite odgovore na najčešća pitanja o našim uslugama"
+    "subtitle": "Pronađite odgovore na najčešća pitanja o izradi i redizajnu web stranica."
   },
   "ContactSection": {
     "title": "KONTAKTIRAJTE NAS",
-    "subtitle": "Kako možete aplicirati za saradnju? Zbog velike potražnje, nažalost nismo u mogućnosti da prihvatimo sve zainteresovane. Zato je potrebno da prođete sledeće korake kako biste se kvalifikovali za saradnju:"
+    "subtitle": "Kako izgleda prvi korak ka novom sajtu? Zbog ograničenog broja projekata na kojima radimo paralelno, važno nam je da od starta razumijemo vaše ciljeve i da li smo pravi tim za vas. Zato smo proces kontaktiranja sveli na tri jednostavna koraka:"
   },
   "Collaboration": {
     "title": "KAKO IZGLEDA SARADNJA SA NAMA",
-    "subtitle": "Kroz naš proveren proces u 5 koraka, zajedno razvijamo jasnu strategiju kako bismo Vaš biznis plasirali u relevantne medije i time Vam obezbedili više upita, veću vidljivost i jači kredibilitet na tržištu."
+    "subtitle": "Kroz naš provjeren proces u 5 koraka, zajedno razvijamo jasnu strategiju, strukturu i dizajn kako bismo vaš sajt pretvorili u modernu web prezentaciju koja gradi povjerenje i donosi više upita."
   },
   "About": {
-    "title": "KO STOJI IZA avelon?",
-    "subtitle": "Upoznajte tim Avelon-a kroz lični razgovor i saznajte više o ljudima koji stoje iza najbrže rastuće kompanije za reputacioni menadžment u Jugoistočnoj Evropi."
+    "title": "KO STOJI IZA OVAKVIH WEB PROJEKATA?",
+    "subtitle": "Upoznajte tim koji spaja strategiju, dizajn i development kako bi vaša web stranica izgledala moderno, radila brzo i imala jasan fokus na upite i klijente."
   },
   "CompanyInMediaSection": {
-    "title": "VAŠ BIZNIS U MEDIJIMA",
-    "subtitle": "Lansiramo Vaše ime, lice i priču u relevantne stručne i opšte medije – digitalne, štampane, kao i na radio i televiziju.",
-    "intro": "Iskoristite našu mrežu od +40 novinara i naše kontakte u svetu medija i štampe najrelevantnijih stručnih i vodećih medija u regionu kako bi objavili članke, portrete i intervjue koji će Vas i Vaš biznis predstaviti širokoj ciljnoj publici.",
+    "title": "VAŠ BIZNIS ONLINE",
+    "subtitle": "Uz Spark Studio vaš sajt postaje centralna tačka komunikacije – jasna priča, moderan dizajn i tehnička osnova spremna za marketing kampanje i rast.",
+    "intro": "Umjesto generičnih predložaka, gradimo prilagođene Next.js web stranice optimizovane za brzinu, SEO i konverzije. Od prve verzije do kasnijeg skaliranja, vaš sajt je spreman za kampanje, blog, više jezika i dugoročni rast brenda.",
     "bullets": {
       "expert": {
-        "title": "Stručni članci i intervjui:",
-        "body": "Predstavite se kao ekspert kojeg traže vodeći mediji i na taj način pridobijte više klijenata."
+        "title": "Struktura sadržaja koja vodi do upita",
+        "body": "Jasne sekcije, naslovi i pozivi na akciju pomažu posjetiocima da odmah razumiju šta nudite i kako da stupe u kontakt."
       },
       "platforms": {
-        "title": "Primeri platformi:",
-        "body": "NTV.de, Forbes.com, BusinessInsider.de, Focus Online, WallstreetOnline i mnoge druge."
+        "title": "Tehnologije koje koristimo",
+        "body": "Next.js, React, Tailwind CSS, headless CMS rješenja i provjereni hosting partneri – moderna osnova umjesto zastarjelih “kutija za sajtove”."
       },
       "seo": {
-        "title": "Neke od naših sopstvenih platformi za SEO članke:",
-        "body": "GEWINNERmagazin.de, UnternehmerJournal.de i OnlineMarketingMagazin.de, CEO-magazin.rs, Trend.com …"
+        "title": "Šta još dobijate",
+        "body": "Pripremu za više jezika, blog i case study sekcije, integraciju sa analitikom i osnovnu on-page SEO optimizaciju – spremno za dalje kampanje"
       }
     }
   },
@@ -79,32 +83,33 @@
     "title": "POVEĆAJ POVERENJE SVOJIH POTENCIJALNIH KLIJENATA",
 
     "intro": {
-      "q1": "Zašto neki biznisi lako pridobiju nove klijente i unapređuju svoje poslovanje, dok drugi imaju velike poteškoće da povećaju svoje prihode?",
-      "why": "Razlika se krije u poverenju potencijalnih klijenata. U većini slučajeva, ključ je u tome koliko klijent veruje i kojim argumentima opravdava svoju kupovinu i saradnju.",
-      "q2": "Ali, kako možete povećati poverenje svoje ciljne grupe?",
-      "how": "Jedan od najboljih načina da izgradite veće poverenje kod potencijalnih klijenata, ali i budućih zaposlenih, jeste prisustvo u poznatim stručnim i opštim medijima. Kada ste tamo prisutni sa svojim biznisom i ekspertizom, ljudi iz Vaše ciljne grupe će Vam znatno više verovati i lakše će postati Vaši zadovoljni klijenti."
+      "q1": "Zašto neki biznisi online izgledaju ozbiljno i skupo, dok drugi djeluju kao privremeno rješenje – iako nude slične usluge?",
+      "why": "Razlika je u prvom utisku koji ostavlja web stranica. Ako je sajt spor, nejasan ili dizajnerski zastario, potencijalni klijent nesvjesno zaključuje da je i usluga iza njega takva. Modern, jasan i uredan sajt odmah šalje poruku povjerenja.",
+      "q2": "Kako možete povećati povjerenje svoje ciljne grupe kroz web stranicu?",
+      "how": "Jedan od najefikasnijih načina je da imate sajt koji jasno objašnjava šta radite, za koga radite i koje rezultate postižete – uz moderan dizajn, preglednu strukturu, testimonials i jednostavan način da vas kontaktiraju. Tako ista usluga djeluje sigurnije, profesionalnije i vrijednija za klijenta."
     },
 
     "compare": {
       "without": {
         "title": "Vaš biznis bez članaka u medijima:",
         "items": [
-          "Skoro nikakva vidljivost u Vašoj ciljnoj grupi",
-          "Loši ili nikakvi rezultati u Google pretragama",
-          "Potencijalnim klijentima nedostaje poverenje",
-          "Vaši potencijalni klijenti odlaze konkurenciji",
-          "Teško pronalazite nove zaposlene",
-          "Ne možete da skalirate Vaš biznis"
+          "Zastario ili generički dizajn koji ne odražava kvalitet vaših usluga",
+          "Spora stranica i loše iskustvo na mobilnim uređajima",
+          "Posjetioci ne razumiju jasno šta je vaša glavna ponuda",
+          "Malo ili gotovo nimalo upita preko sajta",
+          "Teško pratite rezultate marketing kampanja",
+          "Ne možete lako skalirati biznis jer sajt nije spreman za blog, više jezika i nove sadržaje"
         ]
       },
       "with": {
         "title": "Vaš biznis sa medijskom prisutnošću:",
         "items": [
-          "Visoka vidljivost u ciljnoj grupi",
-          "SEO članci sa vrhunskim pozicijama u pretragama",
-          "Potencijalni klijenti Vam veruju",
-          "Više upita od ljudi koji su već uvereni u Vas i Vaš biznis",
-        "Klijenti spremni da plate više"
+          "Moderan dizajn usklađen sa vašim brendom",
+          "Brz, tehnički optimizovan sajt koji odlično radi na mobilnim uređajima",
+          "Jasna struktura sadržaja koja vodi posjetioca do kontakt forme ili ponude",
+          "Više kvalitetnih upita i manje “radoznalih turista” među posjetiocima",
+        "Jasna analitika – znate odakle dolaze upiti i šta funkcioniše",
+        "Sajt spreman za buduće kampanje, blog, case study sekcije i više jezika"
         ]
       }
     },
@@ -119,32 +124,32 @@
     }
   },
   "MediaPresence": {
-    "title": "VIŠE UPITA ZAHVALJUJUĆI MEDIJSKOJ PRISUTNOSTI",
-    "subtitle": "Kada bolje razmislite — kako potencijalni klijent dolazi do Vas?\nKroz medijsku prisutnost povećavate poverenje svojih klijenata i primate više upita."
+    "title": "VIŠE UPITA ZAHVALJUJUĆI MODERNOJ WEB PREZENTACIJI",
+    "subtitle": "Kada bolje razmislite – kako potencijalni klijent danas dolazi do vas? Kroz web stranicu stiče prvi utisak, provjerava vašu stručnost i odlučuje da li će vam poslati upit."
   },
   "UsInMediaSection":{
     "title": "MI U MEDIJIMA"
   },
   "TurningClientsSection": {
-    "title":"PRETVARAMO ZAINTERESOVANE U VERNE KLIJENTE",
-    "subtitle":"Tri razloga zbog kojih Vaši zainteresovani klijenti NE postaju klijenti:",
+    "title":"PRETVARAMO POSJETIOCE U KLIJENTE",
+    "subtitle":"Tri najčešća razloga zašto ljudi koji dođu na vaš sajt NE postanu klijenti:",
     "mainReasons": {
       "reason1":{
-        "title":"Vi i Vaš biznis niste vidljivi:",
-        "explaination":"Bilo da je u pitanju internet (SEO) ili štampani mediji – mnogi potencijalni klijenti ni ne znaju da postojite."
+        "title":"Vaš sajt ne šalje poruku povjerenja",
+        "explaination":"Spor, zastario ili generički dizajn ostavlja utisak da je i usluga iza njega takva. Posjetioci brzo zatvaraju stranicu ili odlaze konkurenciji koja izgleda ozbiljnije."
       },
       "reason2":{
-        "title":"Potencijalni klijenti ne pronalaze ozbiljne izvore informacija:",
-        "explaination":"Klijenti pre nego što prihvate ponudu često pretražuju na Google-u. Ako ne naiđu na pouzdane članke i izveštaje, odustaju od pretrage ili odlaze konkurenciji."
+        "title":"Nije jasno šta nudite i za koga radite",
+        "explaination":"Ako posjetilac u prvih nekoliko sekundi ne shvati koju vrijednost dobija, gubi fokus. Nejasne poruke, previše teksta ili loša struktura sadržaja ubijaju svaki potencijalni upit."
       },
       "reason3":{
-        "title":"Vaša stručnost se ne ističe u odnosu na druge ponuđače:",
-        "explaination":"Šta radite bolje od konkurencije i kako se razlikujete od drugih? Samo ako Vaši potencijalni klijenti to jasno razumeju, postaće stvarni klijenti."
+        "title":"Nedostaje jasan put do sljedećeg koraka",
+        "explaination":"Bez istaknutih poziva na akciju, jednostavne kontakt forme ili jasnog procesa (npr. “zakažite poziv”), i oni koji su zainteresovani često odustanu – jer ne znaju šta treba da urade dalje."
       }
     },
     "conclusion":{
       "title": "Zaključak:",
-      "explaination":"Vaši potencijalni klijenti odlučuju se za drugog ponuđača jer nemaju poverenje u Vas i ne prepoznaju Vas kao eksperta kakav zaista jeste."
+      "explaination":"Bez moderne, jasno strukturisane web prezentacije trošite posjete koje već plaćate (preporuke, društvene mreže, oglasi), a gubite klijente koji su bili spremni da vam se jave."
     }
   },
   "cta":"POŠALJITE UPIT ZA SARADNJU"

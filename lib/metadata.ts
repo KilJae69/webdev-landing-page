@@ -15,7 +15,7 @@ export const siteOrigin =
 
 export const baseOpenGraph = {
   type: "website",
-  siteName: "Avelon",
+  siteName: "spark",
   locale: "sr_RS"
 } as const;
 

@@ -1,32 +1,40 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import Link, { LinkProps } from "next/link";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { useCallback, useRef, useState } from "react";
 
-interface RippleLinkButtonProps extends Omit<LinkProps, "ref"> {
-  href: string; // keep as string; change to LinkProps['href'] if you want UrlObject too
+
+interface BaseRippleButtonProps {
   children: React.ReactNode;
   invert?: boolean;
   className?: string;
-  onClick?: () => void;
 
-  /** Color overrides (any valid CSS color string) */
-  bgColor?: string; // default: from Tailwind classes
-  hoverBgColor?: string; // default: no change
-  borderColor?: string; // default: from Tailwind classes
-  textColor?: string; // default: from Tailwind classes
-  hoverTextColor?: string; // default: white
-  rippleColor?: string; // default: #E26A2C
+  
+  bgColor?: string;
+  hoverBgColor?: string;
+  borderColor?: string;
+  textColor?: string;
+  hoverTextColor?: string;
+  rippleColor?: string;
 }
 
-export default function RippleLinkButton({
-  href,
+type RippleLinkProps = BaseRippleButtonProps & {
+  href: string;
+  onClick?: never;
+};
+
+type RippleButtonProps = BaseRippleButtonProps & {
+  href?: never;
+  onClick: () => void;
+};
+
+type RippleLinkButtonProps = RippleLinkProps | RippleButtonProps;
+
+export default function RippleButton({
   invert = false,
   children,
   className,
-  onClick,
   bgColor,
   hoverBgColor,
   borderColor,
@@ -35,34 +43,31 @@ export default function RippleLinkButton({
   rippleColor,
   ...props
 }: RippleLinkButtonProps) {
-  const anchorRef = useRef<HTMLAnchorElement>(null);
+  const elementRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   const rippleRef = useRef<HTMLSpanElement>(null);
   const [isRippling, setIsRippling] = useState(false);
 
-  const createRipple = useCallback(
-    (event: React.PointerEvent<HTMLAnchorElement>) => {
-      if (event.pointerType === "mouse" || event.type === "pointerdown") {
-        const btn = anchorRef.current;
-        const ripple = rippleRef.current;
-        if (!btn || !ripple) return;
-        setIsRippling(true);
+  const createRipple = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "mouse" || event.type === "pointerdown") {
+      const btn = elementRef.current;
+      const ripple = rippleRef.current;
+      if (!btn || !ripple) return;
+      setIsRippling(true);
 
-        const rect = btn.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height) * 2;
-        const x = event.clientX - rect.left - size / 2;
-        const y = event.clientY - rect.top - size / 2;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
 
-        ripple.style.width = `${size}px`;
-        ripple.style.height = `${size}px`;
-        ripple.style.left = `${x}px`;
-        ripple.style.top = `${y}px`;
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
 
-        ripple.classList.remove("ripple-leave");
-        ripple.classList.add("ripple-enter");
-      }
-    },
-    [],
-  );
+      ripple.classList.remove("ripple-leave");
+      ripple.classList.add("ripple-enter");
+    }
+  }, []);
 
   const removeRipple = useCallback(() => {
     const ripple = rippleRef.current;
@@ -80,9 +85,9 @@ export default function RippleLinkButton({
   }, []);
 
   const handleMove = useCallback(
-    (event: React.PointerEvent<HTMLAnchorElement>) => {
+    (event: React.PointerEvent<HTMLElement>) => {
       if (!isRippling || event.pointerType !== "mouse") return;
-      const btn = anchorRef.current;
+      const btn = elementRef.current;
       const ripple = rippleRef.current;
       if (!btn || !ripple) return;
 
@@ -97,45 +102,45 @@ export default function RippleLinkButton({
     [isRippling],
   );
 
-  return (
-    <Link
-      onClick={onClick}
-      href={href}
-      ref={anchorRef}
-      onPointerEnter={createRipple}
-      onPointerDown={createRipple}
-      onPointerMove={handleMove}
-      onPointerUp={removeRipple}
-      onPointerLeave={removeRipple}
-      className={cn(
-        `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden rounded px-6 py-5 text-center font-bold tracking-wider uppercase shadow-md transition-colors duration-[600ms] lg:text-[1.2rem]`,
-        invert
-          ? "text-primary-accent bg-white"
-          : "bg-primary text-primary-accent text-white",
-        // keep Tailwind fallbacks; CSS vars below will override if provided
-        className,
-      )}
-      style={
-        {
-          backgroundColor: bgColor,
-          borderColor,
-          color: textColor,
-          ["--btn-hover-bg" as any]: hoverBgColor,
-          ["--btn-hover-text" as any]: hoverTextColor,
-          ["--ripple-color" as any]: rippleColor,
-        } as React.CSSProperties
-      }
-      {...props}
-    >
+  const sharedClassName = cn(
+    `ripple-btn relative flex cursor-pointer items-center justify-center overflow-hidden rounded px-6 py-5 text-center font-bold tracking-wider uppercase shadow-md transition-colors duration-[600ms] lg:text-[1.2rem]`,
+    invert
+      ? "text-primary-accent bg-white"
+      : "bg-primary text-primary-accent text-white",
+    className,
+  );
+
+  const sharedStyle = {
+    backgroundColor: bgColor,
+    borderColor,
+    color: textColor,
+    ["--btn-hover-bg" as any]: hoverBgColor,
+    ["--btn-hover-text" as any]: hoverTextColor,
+    ["--ripple-color" as any]: rippleColor,
+  } as React.CSSProperties;
+
+  const sharedEventHandlers = {
+    onPointerEnter: createRipple,
+    onPointerDown: createRipple,
+    onPointerMove: handleMove,
+    onPointerUp: removeRipple,
+    onPointerLeave: removeRipple,
+  };
+
+  const rippleContent = (
+    <>
       <span className="relative z-[2]">{children}</span>
       <span ref={rippleRef} className="ripple" />
 
-      {/* Component-scoped styles using CSS variables so props can override */}
       <style>{`
         .ripple-btn:hover,
         .ripple-btn:active {
           color: var(--btn-hover-text, #fff);
-          background-color: var(--btn-hover-bg, initial);
+        }
+        
+        .ripple-btn[style="--btn-hover-bg"]:hover,
+        .ripple-btn[style*="--btn-hover-bg"]:active {
+          background-color: var(--btn-hover-bg);
         }
 
         .ripple {
@@ -158,6 +163,33 @@ export default function RippleLinkButton({
           to   { transform: scale(0); opacity: 1; }
         }
       `}</style>
-    </Link>
+    </>
+  );
+
+  if ("href" in props && props.href) {
+    return (
+      <Link
+        href={props.href}
+        ref={elementRef as React.RefObject<HTMLAnchorElement>}
+        className={sharedClassName}
+        style={sharedStyle}
+        {...sharedEventHandlers}
+      >
+        {rippleContent}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={props.onClick}
+      ref={elementRef as React.RefObject<HTMLButtonElement>}
+      className={sharedClassName}
+      style={sharedStyle}
+      {...sharedEventHandlers}
+    >
+      {rippleContent}
+    </button>
   );
 }

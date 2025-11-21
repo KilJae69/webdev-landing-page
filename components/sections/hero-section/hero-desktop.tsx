@@ -16,23 +16,21 @@ export default function HeroDesktop() {
       >
         {/* your hero content here */}
         <div className="container-wide mx-auto">
-          <div className=" mx-auto space-y-12 mb-[50px]">
-            <HeroDisplayTitleShell className="text-h1 max-w-5xl fullhd:max-w-6xl mx-auto text-center font-black leading-[1.06]" />
-            <div className="max-w-4xl mx-auto space-y-8">
+          <div className=" mx-auto space-y-12 mb-[50px] pb-12">
+            <HeroDisplayTitleShell className="text-h1 max-w-5xl fullhd:max-w-5xl mx-auto text-center font-black leading-[1.06]" />
+            <div className="max-w-4xl mx-auto space-y-8 ">
               <p className="text-hero-subtitle text-center">
-                Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
-                za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
-                poslovnu reputaciju.
+                Gradimo brze, premium web stranice koje izgledaju vrhunski, rangiraju bolje na Google-u i pretvaraju posjetioce u upite i klijente.
               </p>
 
               <div className=" flex justify-center text-white">
                 <div className="w-[475px] max-w-full">
                   <CTA
                     href="/kontakt"
-                    label="Želim da saznam više"
+                    label="ŽELIM MODERNU WEB STRANICU"
                     rippleColor="var(--color-white)"
                     hoverTextColor="var(--color-black)"
-                    disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+                    disclaimerText="U roku od 1–2 radna dana javljamo vam se sa prijedlogom rješenja i okvirnim budžetom."
                   />
                 </div>
               </div>
@@ -44,7 +42,7 @@ export default function HeroDesktop() {
             <div className="">
               <h2 className="mb-17 px-4 text-lg font-semibold text-white lg:text-3xl">
                 <Highlighter action="underline" color="var(--color-primary)">
-                  Šta medijska prisutnost donosi Vašem biznisu?
+                 Šta moderna web prezentacija donosi vašem biznisu?
                 </Highlighter>{" "}
               </h2>
 

@@ -5,6 +5,8 @@ import Image, { StaticImageData } from "next/image";
 import team1 from "@/public/images/team1.jpg";
 import team2 from "@/public/images/team2.jpg";
 import team3 from "@/public/images/team3.jpg";
+import team4 from "@/public/images/team4.jpg";
+import team5 from "@/public/images/team5.jpg";
 
 interface TeamMemberType {
   id: number;
@@ -16,33 +18,33 @@ interface TeamMemberType {
 const teamMembers: TeamMemberType[] = [
   {
     id: 1,
-    name: "Milica Jovanović",
-    position: "Prodaja",
+    name: "Laura Meyer",
+    position: "Strategija & vođenje projekata",
     image: team1,
   },
   {
     id: 2,
-    name: "Stefan Nikolić",
-    position: "Novinar",
+    name: "Jonas Keller",
+    position: "Lead developer",
     image: team2,
   },
   {
     id: 3,
-    name: "Marija Stojanović",
-    position: "CEO",
+    name: "Marta Rossi",
+    position: "UX/UI dizajn",
     image: team3,
   },
   {
     id: 4,
-    name: "Petar Milosavljević",
-    position: "Prodaja",
-    image: team3,
+    name: "John Doe",
+    position: "Bekend developer",
+    image: team4,
   },
   {
     id: 5,
-    name: "Ana Dimitrijević",
-    position: "Novinar",
-    image: team1,
+    name: "Emma Kowalski",
+    position: "Developer",
+    image: team5,
   },
 ];
 

@@ -8,10 +8,10 @@ export default function Header() {
     <header className="absolute inset-x-0 top-0 z-50 py-8">
       <div className="container-wide h-full">
         <div className="flex size-full items-center justify-center md:justify-between">
-          <Link href="/" className="block" aria-label="Avelon home">
+          <Link href="/" className="block" aria-label="Spark home">
             <Image
-              src="/avelon.svg"
-              alt="avelon logo"
+              src="/spark-logo.svg"
+              alt="spark logo"
               width={270}
               height={60}
               priority
@@ -19,13 +19,16 @@ export default function Header() {
             />
           </Link>
 
-          <CTA
-            rippleColor="var(--color-white)"
-            hoverTextColor="var(--color-black)"
-            href="/kontakt"
-            label="KONTAKTIRAJTE NAS"
-            containerClassName="py-4 lg:text-[1rem] mb-4 hidden md:block"
-          />
+          <div className="w-[280px] max-w-full">
+            <CTA
+              rippleColor="var(--color-white)"
+              hoverTextColor="var(--color-black)"
+              href="/kontakt"
+              label="KONTAKTIRAJTE NAS"
+              containerClassName="py-4 lg:text-[1rem] mb-4 hidden md:block"
+              showDisclaimer={false}
+            />
+          </div>
         </div>
       </div>
     </header>

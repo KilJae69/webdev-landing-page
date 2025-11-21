@@ -22,14 +22,12 @@ export default function HeroMobile() {
       <div className="absolute inset-0 z-20 bg-black/40" />
       {/* your hero content here */}
       <div className="container-wide mx-auto">
-        <div className="relative z-30 space-y-12">
+        <div className="relative z-30 space-y-12 pb-24">
           <HeroDisplayTitleShell className="text-h1 mx-auto max-w-4xl text-center leading-[1.06] font-black" />
 
           <div className="mx-auto max-w-3xl space-y-8">
             <p className="text-hero-subtitle text-center">
-              Lansiramo Vaš biznis, kompaniju ili lice preduzetnika u medije –
-              za veću vidljivost, maksimalnu prepoznatljivost i besprekornu
-              poslovnu reputaciju.
+              Gradimo brze, premium web stranice koje izgledaju vrhunski, rangiraju bolje na Google-u i pretvaraju posjetioce u upite i klijente.
             </p>
 
             <div className="flex justify-center text-white">
@@ -40,6 +38,7 @@ export default function HeroMobile() {
                   rippleColor="var(--color-white)"
                   hoverTextColor="var(--color-black)"
                   disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+                  disclaimerClassname="text-white"
                 />
               </div>
             </div>
@@ -51,7 +50,7 @@ export default function HeroMobile() {
           <div className="">
             <h2 className="mb-17 px-4 text-lg font-semibold text-white lg:text-3xl">
               <Highlighter action="underline" color="var(--color-primary)">
-                Šta medijska prisutnost donosi Vašem biznisu?
+               Šta moderna web prezentacija donosi vašem biznisu?
               </Highlighter>{" "}
             </h2>
 

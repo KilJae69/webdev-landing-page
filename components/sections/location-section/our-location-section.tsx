@@ -1,4 +1,4 @@
-import locationMain from "@/public/images/location.jpg";
+import locationMain from "@/public/images/building.jpg";
 import headq from "@/public/ico_headq.svg";
 import phone from "@/public/ico_phone.svg";
 import time from "@/public/ico_time.svg";
@@ -32,9 +32,9 @@ export default function OurLocationSection() {
                   Lokacija
                 </h3>
                 <p className="text-sm lg:text-lg text-black/70">
-                  Kneza Mihaila 33, sprat 33
+                  Ulica i broj, sprat X
                 </p>
-                <p className="text-sm lg:text-lg text-black/70">Beograd, R.Srbija</p>
+                <p className="text-sm lg:text-lg text-black/70">Grad, Država</p>
               </div>
             </div>
             <div className="flex items-start gap-[10px] p-[10px] md:p-[20px]">
@@ -51,7 +51,7 @@ export default function OurLocationSection() {
                     Info stol:
                   </span>
                   <a href="tel:0004444444" className="text-primary">
-                    +381 555 4785
+                    +00 000 000
                   </a>
                 </p>
                 <p className="text-sm lg:text-lg text-black/70">
@@ -59,7 +59,7 @@ export default function OurLocationSection() {
                     Prodaja:
                   </span>
                   <a href="tel:0004444444" className="text-primary">
-                    +381 555 4785
+                   +00 000 000
                   </a>
                 </p>
               </div>
@@ -77,16 +77,16 @@ export default function OurLocationSection() {
                   <span className="inline-block min-w-[95px] md:min-w-[110px]">
                     Info stol:
                   </span>
-                  <a href="mailto:info@avelon.com" className="text-primary">
-                    info@avelon.com
+                  <a href="mailto:info@company.com" className="text-primary">
+                   info@company.com
                   </a>
                 </p>
                 <p className="text-sm lg:text-lg text-black/70 whitespace-nowrap">
                   <span className="inline-block min-w-[95px] md:min-w-[110px]">
                     Prodaja:
                   </span>
-                  <a href="mailto:prodaja@avelon.com" className="text-primary">
-                    prodaja@avelon.com
+                  <a href="mailto:info@company.com" className="text-primary">
+                    info@company.com
                   </a>
                 </p>
               </div>
@@ -102,15 +102,15 @@ export default function OurLocationSection() {
               <div className="space-y-2">
                 <p className="text-sm lg:text-lg text-black/70">
                   <span className="inline-block min-w-[95px] md:min-w-[120px]">
-                    Radno vreme:
+                    Radno vrijeme:
                   </span>
-                  <span className="text-primary">09:00 - 17:00</span>
+                  <span className="text-primary ml-2">09:00 - 17:00</span>
                 </p>
                 <p className="text-sm lg:text-lg text-black/70">
                   <span className="inline-block min-w-[95px] md:min-w-[120px]">
-                    Prodaja:
+                    Podrška:
                   </span>
-                  <span className="text-primary">Celu godinu</span>
+                  <span className="text-primary">24/7</span>
                 </p>
               </div>
             </div>

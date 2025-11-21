@@ -11,7 +11,7 @@ type Props = {
 
 export default function HeroDisplayTitleShell({ className }: Props) {
   const text =
-    "VIŠE POVERENJA I UPITA KLIJENATA KROZ PRISUSTVO U MEDIJIMA";
+    "VIŠE POVJERENJA I KLIJENATA KROZ MODERNU WEB PREZENTACIJU";
 
   return (
     <div className="relative">
@@ -30,7 +30,7 @@ export default function HeroDisplayTitleShell({ className }: Props) {
       <div className="absolute inset-0">
         <TextGenerateHeadline
           text={text}
-          primaryWords={["POVERENJA", "I", "UPITA"]}
+          primaryWords={["POVJERENJA", "I", "KLIJENATA"]}
           className={cn("text-balance", className)}
           gradientClassName="text-gradient"
           primaryClassName="text-primary"

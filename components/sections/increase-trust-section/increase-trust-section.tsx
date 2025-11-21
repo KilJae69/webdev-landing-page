@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { HelpCircle, MessageSquare } from "lucide-react";
 
-import MarqueeBanner from "@/components/common/marquee-banner";
+// import MarqueeBanner from "@/components/common/marquee-banner";
 
 import ParallaxSection from "./parallax-section";
 import SectionHeading from "@/components/common/section-heading";
@@ -95,19 +95,19 @@ export default function IncreaseTrustSection() {
             <h3 className="text-center text-4xl">
               Da li je bitna{" "}
               <Highlighter color="var(--color-primary)">
-                vidljivost u medijima?
+                moderna web prezentacija?
               </Highlighter>
             </h3>
             <div className="mt-24 flex w-full flex-col justify-center gap-12 md:flex-row">
               <ListCardTimeline
                 items={withoutItems}
                 variant="without"
-                aria-label="Bez vidljivosti – stavke"
+                aria-label="Bez moderne stranice – stavke"
               />
               <ListCardTimeline
                 items={withItems}
                 variant="with"
-                aria-label="Sa vidljivošću – stavke"
+                aria-label="Sa modernom stranicom – stavke"
               />
             </div>
           </div>
@@ -116,21 +116,21 @@ export default function IncreaseTrustSection() {
           <div className="mt-10 flex justify-center lg:mt-16">
             <CTA
               href="/kontakt"
-              label="PRIJAVITE SE ZA BESPLATNE KONSULTACIJE"
+              label="ZAKAŽITE BESPLATNE KONSULTACIJE"
               rippleColor="var(--color-white)"
               hoverTextColor="var(--color-black)"
-              disclaimerText="Javljamo se u roku od 2–3 radna dana u vezi sa vašim upitom."
+              disclaimerText="U kratkom online pozivu prolazimo kroz vaše ciljeve, postojeći sajt (ako ga imate) i predlažemo konkretan, izvediv plan."
             />
           </div>
         </div>
       </section>
-      <ParallaxSection imageUrl="/images/news-bcg.jpeg">
+      <ParallaxSection imageUrl="/images/person-working-html-computer.jpg">
         {" "}
         <h3 className="text-h2">
-          Postanite brend o kome mediji pričaju — a klijenti veruju.
+          Postanite brend čiji sajt radi posao — a klijenti vam vjeruju.
         </h3>
       </ParallaxSection>
-      <MarqueeBanner />
+      {/* <MarqueeBanner /> */}
     </>
   );
 }
