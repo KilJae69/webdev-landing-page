@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import location1 from "@/public/images/location.jpg";
+import location1 from "@/public/images/building.jpg";
 import AnimatedArrow from "@/components/sections/contact-section/animated-arrow";
 import SectionHeading from "@/components/common/section-heading";
 
